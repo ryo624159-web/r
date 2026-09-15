@@ -379,11 +379,9 @@ function spawnCandidates(){
   // 通常生成で実際に出現し得る値を、通常生成の基準値そのものから判定する。
   // 抽出中は実際の生成値が4倍になるため、その倍率もここで反映する。
   let ordinaryGeneratedValues=new Set(normalBase.map(x=>skills.extraction?x*4:x));
-  let greedBase=greedRecord, greedHalf=greedBase/2, greedQuarter=greedBase/4;
-  let blockOuroboros=skills.greed&&greedBase>0&&ordinaryGeneratedValues.has(greedHalf)&&ordinaryGeneratedValues.has(greedQuarter);
   let normal=normalBase.filter(x=>x>minSpawnValue);
   if(normal.length)return normal;
-  if(skills.ouroboros&&minSpawnValue>0&&!blockOuroboros)return [minSpawnValue*2];
+  if(skills.ouroboros&&minSpawnValue>0)return [minSpawnValue*2];
   return normal
 }
 
@@ -1446,6 +1444,20 @@ function available(){
     if(floor%2===1&&x[3]==='level')return false;
     if(floor%2===0&&x[3]!=='level')return false;
     if(x[3]==='card'&&owned(x[2]))return false;
+
+    // 強欲の基準値の1/2と1/4が通常生成可能になったら、
+    // ウロボロス自体をスキル候補から除外する。
+    if(x[2]==='ouroboros'){
+      let ordinaryGeneratedValues=new Set([2,2,2,2,2,2,2,2,2,4].map(v=>skills.extraction?v*4:v));
+      let greedBase=greedRecord;
+      let greedHalf=greedBase/2;
+      let greedQuarter=greedBase/4;
+      let blockOuroboros=skills.greed&&greedBase>0
+        &&ordinaryGeneratedValues.has(greedHalf)
+        &&ordinaryGeneratedValues.has(greedQuarter);
+      if(blockOuroboros)return false;
+    }
+
     return true
   })
 }
