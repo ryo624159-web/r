@@ -361,8 +361,8 @@ blessing:['あいつにも同じ痛みを','Let them feel it too.','毎ターン
 backwater:['もっと追い込め','Push me further.','戦闘開始時のHPが10%に。敵から受けるダメージを通常の30%に軽減。','Start battles at 10% HP. Take 30% of normal enemy damage.'],
 emperor:['朕が国家なり','I am the state.','最大値と同じタイルでも発動。対象を1枚作るごとに盤面の合計値を基礎攻撃力に加算。','Matching the maximum also triggers the effect. Add the board total to base ATK per qualifying tile.'],
 grudge:['募る','It festers.','受けたダメージを基礎攻撃力に加算。','Add damage taken to base ATK.'],
-hunger:['飢餓の民よ','O starving masses.','移動後、同じ数字のタイルを1組自動で合体させる。追加攻撃は発生しない。','After moving, automatically merge one matching pair without an extra attack.'],
-mummy:['ミイラ取り','Into the tomb.','与ダメージが4倍に。','Damage rises to 4×.'],
+hunger:['飢餓の民よ','O starving masses.','与ダメージの倍率が空きマスの数×0.4になる。','Damage multiplier becomes the number of empty spaces × 0.4.'],
+mummy:['ミイラ取り','Into the tomb.','移動後、同じ数字のタイルを1組自動で合体させる。追加攻撃は発生しない。','After moving, automatically merge one matching pair without an extra attack.'],
 greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.03倍にする。','Consume one more tile per trigger for an additional 1.03× combo multiplier.'],
 accumulation:['溜めて溜めて放つ','Charge, charge, release.','攻撃せずに移動するたび、次の攻撃が2倍、3倍、4倍…と強くなる。','Each consecutive move without attacking boosts the next attack to 2×, 3×, 4× and so on.'],
 gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率をそれぞれ2乗し、0.01倍・0.25倍・1倍・4倍・9倍に変更。','Square each multiplier. Possible rolls become 0.01×, 0.25×, 1×, 4× and 9×.'],
@@ -446,9 +446,9 @@ function rescue(){
 }
 function prime(){
  armed=up('extraction')&&(skills.chaos||skills.mummy||spawnCount%2===0);
- if(armed)noise(.045,3100,.017);
+ if(armed)noise(.045,3100,.095);
 }
-function soft(hz,duration){tone(hz,duration,'sine',.012)}
+function soft(hz,duration){tone(hz,duration,'sine',hz<220 ? .052 : duration>=.4 ? .032 : .042)}
 function noise(duration,freq,gain,rise=false){
  try{
  const a=ensureAudio();if(!a)return;
@@ -463,8 +463,8 @@ function noise(duration,freq,gain,rise=false){
  }catch{}
 }
 function whoosh(n){
- noise(.19+n*.045,220+n*62,.026+n*.006,true);
- for(let j=1;j<=n;j++)tone(85*(1+j*.5),.12+n*.035,'triangle',.005);
+ noise(.19+n*.045,220+n*62,.075+n*.012,true);
+ for(let j=1;j<=n;j++)tone(85*(1+j*.5),.12+n*.035,'triangle',.023/Math.sqrt(n));
 }
 const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function transient(x,y,style,frames,duration,text=''){
@@ -488,9 +488,18 @@ function greedyLights(i){
  const a=cellRect(i),b=$('mult').getBoundingClientRect();if(!a)return;
  const x=a.left+a.width/2,y=a.top+a.height/2;
  for(let j=0;j<24;j++){
- const t=j*Math.PI/12;
- dust(x,y,'#ffe680',[{opacity:.4},{transform:'translate('+Math.cos(t)*28+'px,'+Math.sin(t)*28+'px)',opacity:1,offset:.26},
- {transform:'translate('+(b.left+b.width/2-x)+'px,'+(b.top+b.height/2-y)+'px)',opacity:0}],480+j*5)
+ const t=j*2.39996+i, radius=a.width*(.32+.47*((j*7)%13)/12);
+ const size=Math.min(34,Math.max(9,a.width*.29))*[1,.43,.68,.34,.8,.52][j%6];
+ const dx=Math.cos(t)*radius,dy=Math.sin(t)*radius;
+ const tx=b.left+b.width/2-x,ty=b.top+b.height/2-y;
+ const color=['#faff72','#bbff50','#ffdc52'][j%3];
+ const pos=(u,v,z)=>'translate('+u+'px,'+v+'px) scale('+z+')';
+ transient(x-size/2,y-size/2,'width:'+size+'px;height:'+size+'px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff 4%,#ffffbc 23%,'+color+' 52%,#96ed4599 69%,transparent 76%);box-shadow:0 0 '+size*.6+'px '+color+'99;filter:blur(.8px)',
+ [{opacity:0,transform:pos(0,0,.3)},
+ {opacity:1,transform:pos(dx,dy,1),offset:.26},
+ {opacity:.96,transform:pos(dx*.82,dy*.82,1.06),offset:.41},
+ {opacity:.92,transform:pos(tx*.93+dx*.07,ty*.93+dy*.07,.62),offset:.9},
+ {opacity:0,transform:pos(tx,ty,.12)}],510+j*7)
  }
 }
 function wisps(el,c){
@@ -515,7 +524,7 @@ function sacrificeFx(i){
  soft(1047,.42);setTimeout(()=>soft(1568,.55),95)
 }
 function rebirth(){
- noise(.65,390,.033,true);[523,659,784].forEach(hz=>setTimeout(()=>soft(hz,.65),320));
+ noise(.65,390,.095,true);[523,659,784].forEach(hz=>setTimeout(()=>soft(hz,.65),320));
  if(!motionOK())return;
  vortex();document.querySelector('.wrap').animate?.([{},{transform:'rotate(18deg) scale(.8)',offset:.2},{transform:'rotate(120deg) scale(.24)',offset:.4},{transform:'none',offset:.52},{}],1100);
  transient(0,0,'width:100vw;height:100dvh;z-index:100010;background:#fff',[{opacity:0},{opacity:1,offset:.36},{opacity:1,offset:.55},{opacity:0}],1150);
@@ -1081,7 +1090,6 @@ book.addEventListener('change',e=>{if(e.target.id==='sort46'){order=e.target.val
 
 function enterBattle(){
  offers=null;
- spread();
  if(!canMoves()&&!rescue()){$('upgrade').style.display='none';render();gameOver();return}
  $('upgrade').style.display='none';
  render();
@@ -1597,7 +1605,7 @@ function move(dir){
   const merges=turnNewTiles.slice();
   best('tile',Math.max(...board));
   crown(g,Math.max(...before));
-  if(up('hunger'))autoPair();
+  if(up('mummy'))autoPair();
   recordRaised(before);
 
   if(mageTarget>=0){
@@ -1621,22 +1629,22 @@ function move(dir){
   if(skills.chaos)removeRandom();
 
   if(g.length){
-    if(skills.embryo)embryoTimeBonus+=50;
-    combo+=skills.embryo?g.length:1;
+    if(skills.embryo){
+      embryoTimeBonus+=50;
+      combo+=g.length;
+      if(up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
+    }else combo++;
     deadline=Date.now()+timeLimit();
     frozenRemaining=0;
     startTimer();
     comboVisual(combo);
 
     if(skills.dependence&&combo>=2){baseAttack+=6;if(up('dependence'))baseAttack*=1.01}
-    if(up('embryo')){
-      playerHp=Math.min(maxHp,playerHp+combo*mult());
-      merges.forEach(t=>ascend(t.i,t.v))
-    }
+    if(up('embryo'))playerHp=Math.min(maxHp,playerHp+combo*mult());
     processEmperor();
 
     let sum=board.reduce((a,v)=>a+v,0),
-        h=skills.hunger?board.filter(v=>v===0).length*.25:1,
+        h=skills.hunger?board.filter(v=>v===0).length*(up('hunger') ? 0.4 : 0.25):1,
         damage=Math.floor(baseAttack*sum*mult()*h);
 
     if(enemy.type==='golem'){
@@ -1646,7 +1654,7 @@ function move(dir){
 
     const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
     if(explosive)damage*=up('overreaction')?10:3;
-    if(skills.mummy)damage*=up('mummy')?4:2;
+    if(skills.mummy)damage*=2;
     if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?4:2;
     if(up('colored'))damage*=10;
     if(up('accumulation'))damage*=1+charge;
@@ -1712,11 +1720,11 @@ function move(dir){
     }else{
       playComboSound(combo);
     }
-    if(up('mummy')){noise(.13,680,.035);soft(88,.15)}else playHitSound();
+    if(up('mummy')){noise(.13,680,.125);soft(88,.15)}else playHitSound();
     if(up('colored'))soft(1320,.15);
-    if(armed){noise(.12,1850,.045);soft(85,.09)}
+    if(armed){noise(.12,1850,.11);soft(85,.09)}
     if(up('chainCannon'))setTimeout(()=>soft(135,.09),60);
-    if(explosive&&up('overreaction'))noise(.18,460,.04);
+    if(explosive&&up('overreaction'))noise(.18,460,.15);
     triggerGreed();
     setLog(`合体攻撃！ ${fmtDamage(damage)}ダメージ ×${attacks}回 / ${combo}コンボ`,`Merge attack! ${fmtDamage(damage)} damage ×${attacks} attacks / ${combo} Combo`)
   }else{
@@ -2246,8 +2254,11 @@ function choose(s){
 function finishChoose(s){
   turnNewTiles=[];
   const id=s[2],boost=s[3]==='card'&&owned(id);
+  if(boost)unlocked.add(id);
+  if(id==='multiplication')skills.multiplication=true;
+  spread();
+  turnNewTiles=[];
   if(boost){
-    unlocked.add(id);
     setLog(s[0]+'を強化！',skillName(s[0])+' enhanced!');
   }else{
     apply(id);
@@ -2258,6 +2269,7 @@ function finishChoose(s){
   enterBattle();
 }
 function skipSkill(){
+  spread();
   setLog('今回はスキルを取得しなかった！',LANG.ui.noSkill);
   enterBattle();
 }
