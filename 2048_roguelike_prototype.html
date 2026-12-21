@@ -203,8 +203,65 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 #side{grid-template-columns:minmax(0,1fr)}
 #side .badge{overflow-wrap:anywhere}
 }
+</style><style>#board,#practice{position:relative;isolation:isolate}</style><style>
+#debut{padding:56px 12px 12px;z-index:26000}
+#debut .modal{max-height:calc(100dvh - 72px);overflow:auto;text-align:center}
+#debut h2{font-size:26px;margin:6px 0}
+#debut p{font-size:15px;line-height:1.6;text-align:left;margin:10px 0}
+#debut small{font-weight:800;letter-spacing:1px;color:var(--ink)}
+#debut #foeDemo{padding:0;overflow:hidden;background:radial-gradient(ellipse at center,#253744,#101720)}
+#foeDemo svg{width:100%;display:block}
+#foeDemo .sprout{animation:sprout 1.7s infinite}
+#foeDemo .healBar{animation:recover 1.7s infinite}
+@keyframes hpSweep{0%,29%{transform:scaleX(0);opacity:0}31%{opacity:1}57%{transform:scaleX(1);opacity:1}72%,100%{transform:scaleX(1);opacity:0}}
+#foeDemo .hpSweep{transform-origin:84px 141px;animation:hpSweep 1.7s infinite}
+#foeDemo .healPlus{animation:healRise 1.7s infinite}
+@keyframes sprout{0%,25%,100%{transform:scale(0);opacity:0}37%{transform:scale(1.12);opacity:1}44%,90%{transform:scale(1);opacity:1}}
+@keyframes recover{0%,29%,100%{width:157px;opacity:0}40%{opacity:1}57%,90%{width:160px;opacity:1;filter:drop-shadow(0 0 5px #77ffac)}}
+@keyframes healRise{0%,30%{opacity:0;transform:translateY(8px)}45%,68%{opacity:1;transform:translateY(-2px)}88%,100%{opacity:0;transform:translateY(-12px)}}
+#debut .hint{border-left:3px solid var(--ink);padding:8px 12px;background:#ffffff09;font-size:14px}
+#board .hunterZero{position:relative}
+.hunterZero .hunterTimer{animation:zeroFade .38s forwards;color:#ffbb61}
+@keyframes zeroFade{65%{opacity:1}to{opacity:0;visibility:hidden}}
+</style><style>#upgrade .modal,#discard .modal{max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain}
+#upgrade,#discard{padding-top:52px}
+.choice.enhanced,.badge.enhanced{border:2px solid #ff5365;box-shadow:inset 0 0 15px #e7314425,0 0 6px #ff344227;background:linear-gradient(120deg,#46212c,#272632);color:#fff}
+.choice.enhanced b{display:flex;align-items:center;gap:9px;color:#fff}
+.choice.enhanced em{font:800 11px system-ui;color:#fff;background:#bc2742;border-radius:5px;padding:2px 6px}
+.choice.enhanced i{display:block;font:600 12px/1.35 system-ui;color:#ffafbc;margin-top:6px}
+.choice.enhanced:hover,.choice.enhanced:focus-visible{border-color:#ffb6be;background:#532231}
+.badge.enhanced{padding:3px 6px}
+#board{z-index:0}
+body{overflow-x:clip}
+#flames{position:absolute;pointer-events:none;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);z-index:2}
+body.dependent{animation:pulseBg 2.1s infinite}
+@keyframes pulseBg{0%,38%,100%{background-color:#0d1117}12%,26%{background-color:#1c1621}18%{background-color:#11131b}}
+body.heroic::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 38px #f22a38aa,inset 0 0 7px #ff4034;animation:heroWave 2.4s ease-in-out infinite alternate}
+@keyframes heroWave{from{opacity:.48}to{opacity:.85}}
+body.cornered #playerHpFill{background:#fa394a}
+body.cornered .playerPanel{animation:dangerBeat 1.4s ease-in-out infinite}
+@keyframes dangerBeat{0%,38%,100%{scale:1}12%,25%{scale:1.015;box-shadow:0 0 13px #f43d5355;border-color:#de4856}18%{scale:1}}
+.grudgeMist{position:relative;isolation:isolate;overflow:hidden}
+.grudgeMist::before{content:"";position:absolute;inset:-50%;z-index:-1;background:radial-gradient(ellipse at 40% 40%,#8428aa,transparent 43%),radial-gradient(ellipse at 70% 60%,#4c0674,transparent 50%),#1a0d2b;animation:mistRoll 5s infinite alternate ease-in-out}
+.grudgeMist .label{color:#f3deff}
+@keyframes mistRoll{to{transform:translateX(-12%) rotate(165deg)}}
+.prism .boardShell::after,.lucky .comboPanel::after{content:"";pointer-events:none;position:absolute;inset:-2px;z-index:3;border-radius:17px;padding:4px;background:linear-gradient(120deg,#ff4056,#ffcf36,#73ff7c,#36eafa,#6e74ff,#ff47df,#ff4056) 0 0/240% 100%;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:prismatic 2s linear infinite alternate}
+.lucky .comboPanel{box-shadow:0 0 14px #9e71ffa6}
+@keyframes prismatic{to{background-position:100% 0}}
+.dmg.blast{background:#d20822;color:#ffec38;border-color:#ffac29;animation:pop 1.08s forwards,quiver .08s 8}
+@keyframes quiver{0%,100%{translate:-2px 1px}50%{translate:2px -2px}}
+.fx43{pointer-events:none;position:fixed;z-index:8;user-select:none}
+#upgrade .modal,#discard .modal{scrollbar-width:thin}
+#upgrade .choice small,#discard .choice small{font-size:13px}
+#upgrade .choice i,#discard .choice i{letter-spacing:.02em}
+@media(max-height:680px){#upgrade .choice,#discard .choice{padding:8px}#upgrade .modal,#discard .modal{padding:12px}}
+@media(prefers-reduced-motion:reduce){.grudgeMist::before,body.heroic::after,body.dependent,body.cornered .playerPanel,.prism .boardShell::after,.lucky .comboPanel::after{animation:none}}
 </style></head>
 <body>
+<div class="overlay" id="debut" role="dialog" aria-modal="true" aria-labelledby="foeTitle"><div class="modal">
+<small id="foeFloor"></small><h2 id="foeTitle"></h2><p id="foeRule"></p>
+<div id="foeDemo" class="demo"></div><p id="foeTip" class="hint"></p>
+<button id="foeNext" class="primary"></button></div></div>
 <button id="langBtn" type="button">English</button>
 <div class="wrap">
 <button class="pauseBtn" id="pauseBtn">⏸ 一時停止</button>
@@ -229,8 +286,246 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 <script>
 'use strict';
 
+// Per-run unlocks are independent of the five equipped slots.
+const unlocked=new Set();
+const up=id=>unlocked.has(id)&&owned(id);
+const upgrades={
+sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死時に基礎攻撃力も2倍。手詰まり時は盤面とウロボロスを初期化して復活。','Double base ATK on lethal hits. Reset the board and Ouroboros when stuck.'],
+berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','被ダメージを基礎攻撃力に加算。HP75%以下で与ダメージ4倍。','Add damage taken to base ATK. Deal 4× damage at 75% HP or below.'],
+chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','合体1回につき追加攻撃1回。','One extra attack per merge.'],
+overreaction:['破壊的反応を観測','Destructive reaction detected.','前の最大値以上を合体で作るとダメージ10倍。','Deal 10× damage when a merge matches or beats the previous maximum.'],
+multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','報酬選択後に最小タイルを倍化して最大3枚複製。','After rewards, double the smallest tiles and create up to three copies.'],
+dependence:['もっと……もっと！','More… more!','2コンボ以上で基礎攻撃力+6、さらに+1%。受付時間の減少量半減。','At 2+ combo, gain 6 base ATK then 1% more. Halve the timer penalty.'],
+embryo:['膨れ上がった細胞はあなたの傷をも治す','Swelling cells mend your wounds.','発動時、コンボ数×コンボ倍率分のHPを回復。','Heal for combo count × combo multiplier on activation.'],
+blessing:['あいつにも同じ痛みを','Let them feel it too.','毎ターン基礎攻撃力+6%。自分は最大HPの4%、敵は最大HPの2%を失う。','Each turn: +6% base ATK. Lose 4% of max HP and drain 2% of enemy max HP.'],
+backwater:['もっと追い込め','Push me further.','開始HP10%。敵の攻撃を30%に軽減。背水の火力補正は維持。','Start at 10% HP. Take 30% of enemy damage. Keep the low-HP bonus.'],
+emperor:['朕が国家なり','I am the state.','最大値以上のタイルを作るたび、1枚につき盤面合計を基礎攻撃力に加算。','Add the board sum to base ATK for each new tile matching or exceeding the maximum.'],
+grudge:['募る','It festers.','被ダメージ時の+1%に加え、受けた値を基礎攻撃力に加算。','Also add damage taken to base ATK.'],
+hunger:['飢餓の民よ','O starving masses.','移動後に同値の1組を自動合体。追加攻撃なし。','After moving, combine one matching pair without an extra attack.'],
+mummy:['ミイラ取り','Into the tomb.','与ダメージ4倍。タイル生成条件は維持。','Deal 4× damage. Keep Mummy spawning rules.'],
+greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動ごとにもう1枚消し、さらにコンボ倍率×1.03。','Consume one extra tile per trigger for another ×1.03 combo boost.'],
+accumulation:['溜めて溜めて放つ','Charge, charge, release.','連続で攻撃しなかったターン数＋1倍の威力で次の攻撃を放つ。','Next attack deals ×(1 + consecutive non-attack turns).'],
+gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率を2乗。0.01・0.25・1・4・9倍。','Square the rolled multiplier: 0.01, 0.25, 1, 4 or 9×.'],
+colored:['苦行の果てにあなたは大いなる力を手に入れた','From hardship comes great power.','与ダメージは常に10倍。被ダメージ固定を解除。','Deal 10× damage. Incoming damage is no longer fixed.'],
+extraction:['抽出中……','Extracting…','タイル生成ターンの与ダメージ1.5倍。','Deal 1.5× damage on tile-spawn turns.'],
+hero:['勇ましく、美しい','Brave and beautiful.','毎ターン基礎攻撃力も1%上昇。','Also gain 1% base ATK every turn.']
+};
+let offers=null,charge=0,spreadPending=false,armed=false;
+function decorate(b,s,held=false){
+ const id=s[2],en=currentLang==='en',data=upgrades[id];
+ if(!data||!(unlocked.has(id)||(!held&&owned(id))))return;
+ const tag=unlocked.has(id)?(en?'Enhanced':'強化済み'):(en?'Enhance':'強化');
+ b.classList.add('enhanced');
+ b.innerHTML='<b>'+skillName(s[0])+'<em>'+tag+'</em></b><small>'+data[en?3:2]+'</small><i>「'+data[en?1:0]+'」</i>';
+}
+function drawOffers(){
+ const pool=available();
+ for(let i=0;i<Math.min(3,pool.length);i++){
+   const k=i+Math.floor(Math.random()*(pool.length-i));
+   [pool[i],pool[k]]=[pool[k],pool[i]];
+ }
+ return pool.slice(0,3);
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const indices=pred=>board.map((v,i)=>pred(v)?i:-1).filter(i=>i>=0);
+function crown(created,oldMax){
+ if(!up('emperor'))return;
+ const n=created.filter(v=>v>0&&v>=oldMax).length;
+ if(!n)return;
+ const bonus=n*board.reduce((a,v)=>a+v,0);
+ emperorBonus+=bonus;baseAttack+=bonus;
+ wisps($('atk').parentElement,'#ffe798');
+ soft(660,.22);
+}
+function autoPair(){
+ const vals=[...new Set(board.filter(v=>v&&board.indexOf(v)!==board.lastIndexOf(v)))];
+ if(!vals.length)return;
+ const v=pick(vals),ids=indices(x=>x===v),a=pick(ids),b=pick(ids.filter(i=>i!==a)),mx=Math.max(...board);
+ board[a]=0;board[b]*=2;turnNewTiles.push({i:b,v:board[b]});
+ queueTileEffect([b],'up');crown([board[b]],mx);soft(190,.1);
+}
+function spread(){
+ if(!spreadPending)return;
+ spreadPending=false;
+ if(!skills.multiplication||!board.some(Boolean))return;
+ const before=board.slice(),min=Math.min(...board.filter(Boolean));
+ const ids=indices(v=>v===min),free=indices(v=>!v);
+ const enhanced=up('multiplication');
+ if(enhanced)ids.forEach(i=>board[i]*=2);
+ const value=min*(enhanced?2:1)*(skills.extraction?4:1);
+ if(value>minSpawnValue)for(let k=0;k<3&&free.length;k++){
+   const i=free.splice(Math.floor(Math.random()*free.length),1)[0];board[i]=value;
+ }
+ turnNewTiles=[];recordRaised(before);queueBoardDiff(before,board);
+ crown(turnNewTiles.map(t=>t.v),Math.max(...before));processEmperor();triggerGreed();ensureBoardNotEmpty();soft(494,.13);
+}
+function hurt(d,enemyHit){
+ if(d<=0)return;
+ playerHp=Math.max(0,playerHp-d);
+ if(enemyHit&&skills.grudge)baseAttack*=1.01;
+ baseAttack+=d*(Number(up('berserker'))+Number(up('grudge')));
+ if(playerHp>0||!skills.sacrifice)return;
+ const v=board.filter(Boolean);
+ if(up('sacrifice'))baseAttack*=2;
+ if(v.length<3)return;
+ const m=Math.max(...v),i=board.indexOf(m);
+ if(up('sacrifice'))sacrificeFx(i);
+ board[i]=0;playerHp=Math.min(maxHp,m);
+ setLog('生贄！ '+fmt(m)+'を犠牲に復活！','Sacrifice! Revived by sacrificing '+fmt(m)+'!');
+}
+function rescue(){
+ if(!up('sacrifice')||playerHp<=0||canMoves())return false;
+ board=empty();skills.ouroboros=0;minSpawnValue=0;greedUroborosUsed=false;
+ mageTarget=hunterTarget=-1;pendingTileEffects=[];turnNewTiles=[];
+ spawnTileAt(0);spawnTileAt(15);previousMax=Math.max(...board);
+ rebirth();setLog('生贄！ 盤面を再生した。','Sacrifice! Board restored.');
+ return true;
+}
+function prime(){
+ armed=up('extraction')&&(skills.chaos||skills.mummy||spawnCount%2===0);
+ if(armed)noise(.045,3100,.017);
+}
+function soft(hz,duration){tone(hz,duration,'sine',.012)}
+function noise(duration,freq,gain,rise=false){
+ try{
+ const a=ensureAudio();if(!a)return;
+ const buf=a.createBuffer(1,Math.ceil(a.sampleRate*duration),a.sampleRate),v=buf.getChannelData(0);
+ for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;
+ const node=a.createBufferSource(),filter=a.createBiquadFilter(),vol=a.createGain(),t=a.currentTime;
+ node.buffer=buf;filter.type='bandpass';filter.frequency.value=freq;
+ filter.frequency.exponentialRampToValueAtTime(freq*(rise?3:.3),t+duration);
+ vol.gain.value=.0001;vol.gain.linearRampToValueAtTime(gain,t+duration*(rise?.52:.04));
+ vol.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ node.connect(filter).connect(vol).connect(a.destination);node.start()
+ }catch{}
+}
+function whoosh(n){
+ noise(.19+n*.045,220+n*62,.026+n*.006,true);
+ for(let j=1;j<=n;j++)tone(85*(1+j*.5),.12+n*.035,'triangle',.005);
+}
+const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function transient(x,y,style,frames,duration,text=''){
+ if(!motionOK()||!document.body.animate)return;
+ const d=document.createElement('div');d.className='fx43';d.textContent=text;
+ d.style.cssText='left:'+x+'px;top:'+y+'px;'+style;
+ document.body.append(d);
+ const a=d.animate(frames,{duration,easing:'ease-out',fill:'forwards'});
+ a.onfinish=a.oncancel=()=>d.remove()
+}
+function dust(x,y,c,frames,ms,size=4){
+ transient(x,y,'border-radius:50%;background:'+c+';box-shadow:0 0 8px '+c+';width:'+size+'px;height:'+size+'px',frames,ms)
+}
+function cellRect(i){return $('board').children[i]?.getBoundingClientRect()}
+function ascend(i,v){
+ const r=cellRect(i);if(!r)return;
+ transient(r.left,r.top,'display:grid;place-items:center;color:white;background:#b5ffff61;border:2px solid #d4ffff;border-radius:10px;font-weight:900;width:'+r.width+'px;height:'+r.height+'px;font-size:'+r.width*.32+'px',
+ [{opacity:0},{opacity:.8,offset:.2},{opacity:0,transform:'translateY(-85px) scale(.7)'}],620,fmt(v))
+}
+function greedyLights(i){
+ const a=cellRect(i),b=$('mult').getBoundingClientRect();if(!a)return;
+ const x=a.left+a.width/2,y=a.top+a.height/2;
+ for(let j=0;j<8;j++){
+ const t=j*Math.PI/4;
+ dust(x,y,'#ffe680',[{opacity:.4},{transform:'translate('+Math.cos(t)*28+'px,'+Math.sin(t)*28+'px)',opacity:1,offset:.26},
+ {transform:'translate('+(b.left+b.width/2-x)+'px,'+(b.top+b.height/2-y)+'px)',opacity:0}],480+j*16)
+ }
+}
+function wisps(el,c){
+ const r=el.getBoundingClientRect();
+ for(let j=0;j<7;j++)transient(r.left+r.width*j/7,r.top,'width:20px;height:26px;filter:blur(6px);background:'+c+';border-radius:50%',
+ [{opacity:.65},{opacity:0,transform:'translate('+Math.sin(j)*17+'px,-56px) scale(1.6)'}],650+j*42)
+}
+function curseFlash(){
+ if(!motionOK())return;
+ $('enemyHp').animate?.([{background:'#4c006d'},{background:'#77099c',offset:.75},{background:getComputedStyle($('enemyHp')).backgroundColor}],380);
+ $('enemyHp').parentElement.animate?.([{translate:'-2px'},{translate:'2px'},{translate:'0px'}],{duration:82,iterations:3})
+}
+function sacrificeFx(i){
+ const r=cellRect(i),b=$('board').getBoundingClientRect();if(!r)return;
+ for(let j=0;j<32;j++){
+ const t=j*2.4;
+ dust(r.left+r.width/2,r.top+r.height/2,'#fffbd0',[{opacity:1},{opacity:0,transform:'translate('+Math.cos(t)*95+'px,'+Math.sin(t)*95+'px)'}],430+j*9,5);
+ dust(b.left+Math.random()*b.width,b.top,'#ffe89e',[{opacity:0},{opacity:1,offset:.21},{opacity:0,transform:'translate(10px,'+b.height*.8+'px)'}],680+j*17)
+ }
+ soft(1047,.42);setTimeout(()=>soft(1568,.55),95)
+}
+function rebirth(){
+ noise(.65,390,.033,true);[523,659,784].forEach(hz=>setTimeout(()=>soft(hz,.65),320));
+ if(!motionOK())return;
+ vortex();document.querySelector('.wrap').animate?.([{},{transform:'rotate(18deg) scale(.8)',offset:.2},{transform:'rotate(120deg) scale(.24)',offset:.4},{transform:'none',offset:.52},{}],1100);
+ transient(0,0,'width:100vw;height:100dvh;z-index:100010;background:#fff',[{opacity:0},{opacity:1,offset:.36},{opacity:1,offset:.55},{opacity:0}],1150);
+ transient(innerWidth/2,innerHeight/2,'margin:-85vmax;width:170vmax;height:170vmax;border-radius:50%;background:repeating-conic-gradient(#fff0 0deg,#fff7ad 16deg,#fff0 38deg);filter:blur(15px);z-index:100009',[{opacity:0,transform:'rotate(0) scale(.4)'},{opacity:.85,offset:.45},{opacity:0,transform:'rotate(245deg) scale(1)'}],850)
+}
+let flameCanvas,fireFrame=0,fireLast=0;
+function syncFx(){
+ const c=document.body.classList;
+ c.toggle('dependent',!!up('dependence'));c.toggle('heroic',!!up('hero'));
+ c.toggle('cornered',!!up('backwater'));c.toggle('prism',!!up('colored'));
+ c.toggle('lucky',!!up('gambler')&&combo>=20);
+ $('atk').parentElement.classList.toggle('grudgeMist',!!up('grudge'));
+ if(!fireFrame&&motionOK()&&(charge||up('berserker')))fireFrame=requestAnimationFrame(fire);
+}
+function fire(t){
+ fireFrame=0;
+ const red=up('berserker')&&playerHp<=maxHp*.75,blue=up('accumulation')?Math.min(5,charge):0;
+ if(!red&&!blue){if(flameCanvas)flameCanvas.hidden=true;return}
+ fireFrame=requestAnimationFrame(fire);
+ if(t-fireLast<33)return;fireLast=t;
+ if(!flameCanvas){
+ flameCanvas=document.createElement('canvas');flameCanvas.id='flames';
+ document.querySelector('.boardShell').append(flameCanvas)
+ }
+ flameCanvas.hidden=false;
+ const w=flameCanvas.clientWidth,h=flameCanvas.clientHeight;
+ if(!w||!h)return;
+ if(w!==flameCanvas.width||h!==flameCanvas.height){flameCanvas.width=w;flameCanvas.height=h}
+ const ctx=flameCanvas.getContext('2d');ctx.clearRect(0,0,w,h);
+ for(let edge=0;edge<4;edge++){
+ ctx.save();ctx.translate([32,w-32,w-32,32][edge],[32,32,h-32,h-32][edge]);ctx.rotate(edge*Math.PI/2);
+ const len=(edge%2?h:w)-64;
+ for(let x=9;x<len-6;x+=7){
+ const phase=x*1.31+edge*17+t*.005,lean=Math.sin(phase)*4;
+ const r=red?14+7*Math.sin(phase*.73):0,b=blue?(6+blue*3.7)*(.72+.28*Math.cos(phase*1.42)):0;
+ const plume=(height,col)=>{
+ if(height<=0)return;
+ ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-7,0);
+ ctx.bezierCurveTo(x-6,-height*.6,x+lean,-height*.52,x+lean*1.6,-height);
+ ctx.quadraticCurveTo(x+7,-height*.41,x+7,0);ctx.fill()
+ };
+ plume(r,'#ff3926c4');plume(b,'#2086ffcc');plume(Math.min(r,b),'#b438ffe8');
+ plume(Math.max(r,b)*.38,red&&blue?'#f0c3ff':red?'#ffbf50':'#a1f4ff');
+ if(Math.sin(phase*1.3)>.83){ctx.fillStyle=red&&blue?'#da96ff':red?'#ff984a':'#78eaff';ctx.fillRect(x,-Math.max(r,b)-4,2,2)}
+ }
+ ctx.restore()
+ }
+}
+// Radial displacement rotates inner pixels more than the perimeter.
+function vortex(){
+ if(!document.createElementNS)return;
+ const size=128,c=document.createElement('canvas');c.width=c.height=size;
+ const g=c.getContext('2d');if(!g)return;
+ const pixels=g.createImageData(size,size);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=(x+.5)/size-.5,v=(y+.5)/size-.5;
+  const angle=Math.pow(Math.max(0,1-1.7*Math.hypot(u,v)),2)*5;
+  const a=Math.cos(angle)-1,b=Math.sin(angle),idx=4*(x+y*size);
+  pixels.data[idx]=255*(.5+u*a-v*b);
+  pixels.data[idx+1]=255*(.5+u*b+v*a);
+  pixels.data[idx+3]=255
+ }
+ g.putImageData(pixels,0,0);
+ const ns='http://www.w3.org/2000/svg',fx=document.createElementNS(ns,'svg');
+ fx.style.cssText='position:fixed;width:0;height:0;pointer-events:none';
+ const key='swirl'+Math.round(performance.now());
+ fx.innerHTML='<filter id="'+key+'" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="'+c.toDataURL()+'" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" from="0" to="1" dur="0.39s" fill="freeze"/></feDisplacementMap></filter>';
+ document.body.append(fx);
+ const wrap=document.querySelector('.wrap');wrap.style.filter='url(#'+key+')';
+ fx.querySelector('animate')?.beginElement?.();
+ setTimeout(()=>{if(wrap.style.filter.includes(key))wrap.style.filter='';fx.remove()},460)
+}
+
 const S=4;
-let board=[],playerHp=40,maxHp=40,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,audioCtx=null,enemyTurn=0,enemyCharge=false,mageTarget=-1,hunterTarget=-1,hunterTargetValue=0,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,pendingTileEffects=[];
+let board=[],playerHp=40,maxHp=40,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,audioCtx=null,enemyTurn=0,mageTarget=-1,hunterTarget=-1,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,pendingTileEffects=[];
 
 let skills={regen:0,maxHp:0,comboTime:0,baseUp:0,comboUp:0,sacrifice:false,magician:false,ouroboros:false,mushroom:false,devil:false,chaos:false,weakling:false,berserker:false,chainCannon:false,overreaction:false,multiplication:false,dependence:false,embryo:false,blessing:false,backwater:false,emperor:false,grudge:false,hunger:false,mummy:false,greed:false,lust:false,accumulation:0,alchemist:0,reversal:0,gluttony:0,reaper:0,gambler:0,bomb:0,anger:0};
 
@@ -244,7 +539,7 @@ const LANG={
     '狂戦士':['Berserker','Deal 2× damage when HP is 75% or lower.'],
     '連鎖砲':['Chain Cannon','3 simultaneous merges add 1 extra attack. 5 simultaneous merges add another extra attack.'],
     '過剰反応':['Overreaction','If a tile created this turn is equal to or greater than the previous turn’s maximum value, deal 3× damage.'],
-    '増殖':['Multiplication','When an enemy is defeated, generate 3 tiles with the minimum value on the board in random empty spaces.'],
+    '増殖':['Multiplication','After choosing or skipping a skill, create up to 3 copies of the current smallest tile in random empty spaces.'],
     '依存':['Dependence','During a Combo, Base Attack increases by 6 each turn. The Combo timer is slightly reduced.'],
     '胚':['Embryo','Increase Combo by the number of merges made in one turn. The Combo timer increases whenever a skill activates.'],
     '呪福':['Cursed Blessing','Increase Base Attack by 6% every turn, taking damage equal to 2% of Max HP each time.'],
@@ -279,7 +574,7 @@ const LANG={
     '憤怒':['Anger','Multiply Base Attack by half of the current Combo multiplier. Reset the Combo timer, Combo multiplier, and Combo count to their initial values.']
   },
   enemies:{
-    'スライム':'Slime','オーガ':'Ogre','ゴーレム':'Golem','魔術師':'Mage','ハンター':'Hunter'
+    'ゴブリン':'Goblin','スライム':'Slime','オーガ':'Ogre','ゴーレム':'Golem','魔術師':'Mage','ハンター':'Hunter'
   },
   ui:{
     pause:'Pause',resume:'Resume',paused:'Paused',resumed:'Game resumed!',
@@ -308,6 +603,8 @@ function setLog(textJa,textEn){
 function setLanguage(lang){
   currentLang=lang==='en'?'en':'ja';
   document.documentElement.lang=currentLang;
+  if(enemy)$('enemyName').textContent=enemyDisplayName(enemy.name);
+  if($('debut').style.display==='flex')showEncounter();
   $('langBtn').textContent=currentLang==='ja'?'English':'日本語';
   $('pauseBtn').textContent=paused?(currentLang==='en'?'▶ Resume':'▶ 再開'):(currentLang==='en'?'⏸ Pause':'⏸ 一時停止');
 
@@ -338,7 +635,7 @@ function setLanguage(lang){
       const jp=defs.find(x=>x[0]===b.dataset.skill);
       if(jp){
         b.querySelector('b').textContent=skillName(jp[0]);
-        b.querySelector('small').textContent=skillDesc(jp[0]);
+        b.querySelector('small').textContent=skillDesc(jp[0]);decorate(b,jp,true);
       }
     });
   }
@@ -349,12 +646,18 @@ function setLanguage(lang){
 
 
 const enemies=[
-{name:'スライム',atk:3,type:'slime',desc:'3ターンごとに回復し、空きマスへ分裂する。'},
-{name:'オーガ',atk:5,type:'ogre',desc:'力を溜め、次の攻撃を2倍にする。'},
-{name:'ゴーレム',atk:4,type:'golem',desc:'120÷コンボ数%のダメージを軽減（100%を上限）。'},
-{name:'魔術師',atk:7,type:'mage',desc:'2ターンごとに盤面のタイルを変化させる。'},
-{name:'ハンター',atk:6,type:'hunter',desc:'狙いを定めてから5ターン待ち、対象が変化していなければ最大値タイルを奪う。'}
+ {name:'ゴブリン',type:'goblin'},
+ {name:'スライム',type:'slime'},
+ {name:'オーガ',type:'ogre'},
+ {name:'ゴーレム',type:'golem'},
+ {name:'ハンター',type:'hunter'},
+ {name:'魔術師',type:'mage'}
 ];
+function encounter(n){
+ const last=Math.min(Math.floor(n/10),enemies.length-1);
+ const offset=n-last*10;
+ return {foe:enemies[(last+offset)%(last+1)],debut:last>0&&offset===0};
+}
 
 const defs=[
 ['生贄','致死ダメージを受けたとき、盤面の最大値のタイルを1つを生贄にして復活。','sacrifice','card'],
@@ -362,7 +665,7 @@ const defs=[
 ['狂戦士','HPが75%以下なら与ダメージ2倍。','berserker','card'],
 ['連鎖砲','同時に3合体で攻撃を追加1回、5合体でさらに追加1回攻撃。','chainCannon','card'],
 ['過剰反応','そのターン生まれた数字に前ターンの最大値以上があればダメージ3倍。','overreaction','card'],
-['増殖','敵撃破時、最小値のタイルを3つランダムな空きマスに生成。','multiplication','card'],
+['増殖','スキル選択後（スキップ時も含む）、その時点の最小タイルを空きマスに最大3枚生成。','multiplication','card'],
 ['依存','コンボ中、毎ターン基礎攻撃力+6。コンボ受付時間微減。','dependence','card'],
 ['胚','1ターンの合体数だけコンボ増加。スキルが発動するたびコンボ受付時間増加。','embryo','card'],
 ['呪福','毎ターン基礎攻撃力を6%上昇し、その度に最大体力の2%のダメージを受ける。','blessing','card'],
@@ -426,7 +729,7 @@ function spawnTileAt(i){
   if(!c.length)return false;
   let v=c[Math.floor(Math.random()*c.length)];
   if(v<=minSpawnValue)return false;
-  board[i]=v;
+  const mx=Math.max(...board);board[i]=v;crown([v],mx);
   turnNewTiles.push({i,v});
   return true
 }
@@ -467,7 +770,7 @@ function spawnMummyMinTile(){
   let v=Math.min(...vals);
   if(v<=minSpawnValue)return false;
   let i=e[Math.floor(Math.random()*e.length)];
-  board[i]=v;
+  const oldMax=Math.max(...board);board[i]=v;crown([v],oldMax);
   turnNewTiles.push({i,v,mummy:true,noExtraction:true});
   return true
 }
@@ -489,7 +792,7 @@ function ensureBoardNotEmpty(){
 }
 
 function processEmperor(){
-  if(!skills.emperor)return 0;
+  if(!skills.emperor||up('emperor'))return 0;
   let vals=board.filter(Boolean),mx=vals.length?Math.max(...vals):0;
   if(mx>previousMax){
     baseAttack+=mx;
@@ -520,6 +823,15 @@ function triggerGreed(){
       seen.add(x.i)
     }
   }
+  if(removed&&up('greed')){
+    const targets=indices(Boolean);
+    const count=Math.min(removed,targets.length);
+    for(let j=0;j<count;j++){
+      const i=targets.splice(Math.floor(Math.random()*targets.length),1)[0];
+      seen.add(i);board[i]=0;removed++;
+    }
+    seen.forEach(greedyLights);soft(880,.12);
+  }
   if(removed){
     greedMultiplier*=Math.pow(1.03,removed);
     setLog(`強欲！基準値${fmt(greedRecord)}を超えた増加タイルを${removed}個消去、コンボ倍率×${Math.pow(1.03,removed).toFixed(2)}`,`Greed! Removed ${removed} boosted tile${removed===1?'':'s'} above threshold ${fmt(greedRecord)}. Combo ×${Math.pow(1.03,removed).toFixed(2)}`);
@@ -528,12 +840,107 @@ function triggerGreed(){
   return removed
 }
 
-function spawnEnemy(){
-  let t=enemies[(floor-1)%enemies.length],
-      hp=floor===1?1000:Math.round(enemy.maxHp*(floor>100?floor/50:1.4)),
-      atk=t.atk;
+function encounterArt(kind,en){
+  const tr=(ja,english)=>en?english:ja;
+  const svg=(label,inside)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-label="${label}" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="900">${inside}</svg>`;
+  const txt=(x,y,t,size=18,color='#fff')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}">${t}</text>`;
+  if(kind==='ogre'||kind==='golem'){
+    const rage=kind==='ogre';
+    const sword='<g transform="translate(53 141) rotate(-43)" stroke="#101b30" stroke-width="5" stroke-linejoin="round"><path fill="#ed8f46" d="M0 -8H44V8H0Z"/><path fill="#dceeff" d="M44 -14H146L172 0 146 14H44Z"/><path fill="#88b7e3" stroke="none" d="M47 0H166L145 11H47Z"/><path fill="#ffca44" d="M34 -32H48L54 0 48 32H34L38 0Z"/><circle r="10" fill="#ffce4d"/><circle cx="45" r="8" fill="#f3635c"/></g>';
+    const shield='<g transform="translate(199 92) rotate(10)" stroke="#101b30" stroke-width="5" stroke-linejoin="round"><path d="M0 -68Q25 -51 60 -48Q62 33 0 68Q-62 33 -60 -48Q-25 -51 0 -68Z" fill="#ffd367"/><path d="M0 -51L44 -36Q43 20 0 50Q-43 20 -44 -36Z" fill="#5773dc"/><path d="M0 -48L40 -34Q38 18 0 46Z" fill="#8cafff" stroke="none"/><path d="M0 -30L9 -8 28 -4 9 5 0 27 -9 5 -28 -4 -9 -8Z" fill="white" stroke="none"/></g>';
+    const badge=rage?`<g transform="translate(287 86) rotate(-9)">
+    <path d="M-98 -7L-72 -17 -92 -49 -44 -40 -36 -72 -8 -48 19 -69 30 -42 79 -58 68 -26 101 -16 78 4 98 36 56 32 53 67 15 44 -12 69 -25 44 -67 58 -62 32 -109 44 -78 11Z" fill="#ffcd46" stroke="#210f17" stroke-width="6" stroke-linejoin="round"/>
+    <text y="18" font-size="52" fill="#981e12" stroke="#fff6cb" stroke-width="6" paint-order="stroke">×1.5</text></g>`:
+    `<g transform="translate(306 125) rotate(-8) skewX(-10)"><text font-size="44" stroke="#1e123c" stroke-width="10" fill="#fff6ac" paint-order="stroke">Block!</text></g>`;
+    return svg(rage?tr('剣と攻撃力×1.5','Sword, attack ×1.5'):tr('盾で剣を防ぐ','Shield blocks sword'),sword+(rage?'':shield)+badge)
+  }
+  const box=(x,y,w,h,c,r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const square=(v,c='#eee4da')=>box(-34,-34,68,68,c)+txt(0,12,v,33,'#352a24');
+  if(kind==='slime')return svg(tr('空きマスに2が出現しHPが回復','A 2 appears and HP recovers'),
+   `
+   <g transform="translate(200 65)">${box(-34,-34,68,68,'#3b454d')}<g class="sprout">${square(2)}</g></g>
+   
+   ${txt(60,147,'HP',17,'#8ef4be')}${box(84,134,262,14,'#35454c',7)}
+   ${box(84,134,157,14,'#47d895',7)}<rect class="healBar" x="84" y="134" width="160" height="14" rx="7" fill="#6df7b1"/>
+   <rect class="hpSweep" x="84" y="134" width="160" height="14" rx="7" fill="#cdffe3"/><g class="healPlus">${txt(256,128,'+10',21,'#8ef4be')}</g>`);
+  const hunt=kind==='hunter',accent=hunt?'#ffb84d':'#72b7ff';
+  const rays=Array.from({length:40},(_,i)=>`<path transform="rotate(${9*i})" d="M${53+i%4*4} 0L230 -${i%3+2}V${i%3+2}Z" fill="${i%3?accent:'#fff'}"/>`).join('');
+  const from=hunt?64:32;
+  const label=hunt?tr('残り5','5 turns left'):tr('指定時','Marked');
+  const after=hunt?tr('残り0','At zero'):tr('次の一手の後','After moving');
+  return svg(label+' '+from+' → '+after+' 16',
+    '<g transform="translate(308 105)">'+rays.replaceAll('230','73')+'</g>'+
+    txt(92,29,label,18,accent)+txt(308,29,after,18,accent)+
+    '<g transform="translate(92 105)">'+box(-40,-40,80,80,accent,15)+square(from,'#ffac78')+'</g>'+
+    '<path d="M163 99H212V85L238 105 212 125V111H163Z" fill="'+accent+'"/>'+
+    '<g transform="translate(308 105)">'+box(-40,-40,80,80,accent,15)+square(16,'#ffca88')+'</g>');
+}
+const metFoes=new Set();
+function met(type){
+ if(metFoes.has(type))return true;
+ try{return localStorage.getItem('2048rogue.met.'+type)==='1'}catch{return false}
+}
+function enterBattle(){
+ offers=null;
+ spread();
+ if(!canMoves()&&!rescue()){$('upgrade').style.display='none';render();gameOver();return}
+ $('upgrade').style.display='none';
+ render();
+ if(enemy.type!=='goblin'&&!met(enemy.type)){showEncounter();return}
+ resumeBattle();
+}
+function resumeBattle(){
+ if(freezeStarted&&deadline)deadline+=Date.now()-freezeStarted;
+ freezeStarted=0;frozenRemaining=0;canMove=true;prime();
+ if(combo)startTimer()
+}
+function reducedTile(v,divisor){
+ const result=Math.floor(v/divisor);
+ return result>minSpawnValue&&result>=(skills.extraction?8:2)?result:0;
+}
+function showEncounter(){
+  canMove=false;
+  const en=currentLang==='en',L=(ja,eng)=>en?eng:ja;
+  const examples={
+    slime:['#83e5a7',L('3ターンごとに最大HPの1%を回復し、空きマスに最小タイルをコピーします。','Every 3 turns, it heals 1% of max HP and copies the smallest tile into an empty square.'),
 
-  if(skills.backwater)playerHp=Math.max(0,maxHp/2);
+      L('増えたタイルを合体させて反撃しましょう。','Merge the new pair to strike back.')],
+    ogre:['#ff927e',L('毎ターン、同じ階の通常攻撃力の1.5倍で攻撃します。','Every turn, the Ogre attacks with 1.5× normal ATK for this floor.'),
+
+      L('一撃が重いので、残りHPに気をつけましょう。','Each hit hurts. Keep an eye on your HP.')],
+    golem:['#bdb3ff',L('1コンボではダメージをすべて防ぎます。コンボが続くほど防御が弱まります。','It blocks the first hit. Each additional combo reduces its protection.'),
+
+      L('合体を続けて防御を突破しましょう。','Chain merges to break through.')],
+    hunter:['#ffb84d',L('最大タイルのマスを狙います。5ターン後、残り0でそのマスにある数字を4分の1にします。','It marks the square of the largest tile. After 5 turns, at zero, it quarters the value on that square.'),
+
+      L('オレンジの枠が標的です。別の数字に入れ替えても当たります。枠を空にすれば回避できます。','The orange square stays targeted even if the tile changes. Leave it empty to dodge.')],
+    mage:['#72b7ff',L('2ターンごとにマスを指定し、次の移動後にそのマスの数字を半分にします。','Every 2 turns, the Mage marks a square. After your next move, it halves the value there.'),
+
+      L('次の一手で青い枠を空けましょう。','Clear the blue square on your next move.')]
+  };
+  const [color,rule,tip]=examples[enemy.type];
+  $('debut').style.setProperty('--ink',color);
+  $('foeFloor').textContent='FLOOR '+floor+'  /  '+L('新しい敵','NEW ENEMY');
+  $('foeTitle').textContent=enemyDisplayName(enemy.name);
+  $('foeRule').textContent=rule;
+  $('foeDemo').className='demo '+enemy.type;
+  $('foeDemo').innerHTML=encounterArt(enemy.type,en);
+  $('foeTip').textContent=tip+(['mage','hunter'].includes(enemy.type)?L(' 減少後の値が出現下限を下回ると、タイルは消滅します。',' Tiles below the minimum spawn value disappear.'):'');
+  $('foeNext').textContent=L('戦闘開始','Start battle');
+  $('foeNext').onclick=()=>{
+    metFoes.add(enemy.type);
+    try{localStorage.setItem('2048rogue.met.'+enemy.type,'1')}catch{}
+    $('debut').style.display='none';resumeBattle()
+  };
+  $('debut').style.display='flex';
+  $('foeNext').focus({preventScroll:true});
+}
+function spawnEnemy(){
+  let {foe:t,debut}=encounter(floor),
+      hp=floor===1?1000:Math.round(enemy.maxHp*(floor>100?floor/50:1.4)),
+      atk=3;
+
+  if(skills.backwater)playerHp=up('backwater')?Math.max(1,maxHp/10):maxHp/2;
 
   for(let f=2;f<=floor;f++){
     if(f<=100){
@@ -546,12 +953,13 @@ function spawnEnemy(){
     }
   }
 
-  enemy={name:t.name,hp,maxHp:hp,atk,type:t.type,desc:t.desc};
+  if(t.type==='ogre')atk*=1.5;
+  enemy={name:t.name,hp,maxHp:hp,atk,type:t.type,debut};
 
   if(skills.reaper)enemy.atk*=Math.pow(2,level('reaper'));
 
   enemyTurn=0;
-  enemyCharge=false
+
 }
 
 function fmt(n){
@@ -602,6 +1010,10 @@ function render(){
       if(types.includes('devil'))d.classList.add('tileFxDevil');
     }
     d.textContent=v?fmt(v):'';
+    if(fx.some(e=>e.type==='zero')){
+      d.classList.add('hunterZero');
+      const zero=document.createElement('span');zero.className='hunterTimer';zero.textContent='0';d.appendChild(zero);
+    }
     if(i===hunterTarget&&hunterTarget>=0){
       let turns=Math.max(1,6-(enemyTurn%6));
       let badge=document.createElement('span');
@@ -638,12 +1050,16 @@ function renderSkills(){
     d.className='badge '+(x[3]==='level'?'blue':x[3]==='repeat'?'green':'gold');
     d.textContent=skillName(x[0])+(x[3]==='level'?` Lv${level(x[2])}`:'');
     d.title=skillDesc(x[0]);
+    if(up(x[2])){
+      d.classList.add('enhanced');
+      const data=upgrades[x[2]];d.title=data[currentLang==='en'?3:2]+' 「'+data[currentLang==='en'?1:0]+'」';
+    }
     box.appendChild(d)
   })
 }
 
 function timeLimit(){
-  let t=1900+skills.comboTime*300-Math.max(0,combo-1)*240-skills.dependence*10-skills.gambler*30;
+  let t=1900+skills.comboTime*300-Math.max(0,combo-1)*240-(up('dependence')?5:skills.dependence*10)-skills.gambler*30;
   if(skills.magician)t*=.4;
   t+=embryoTimeBonus;
   return Math.max(0.01,t)
@@ -657,6 +1073,7 @@ function mult(){
 }
 
 function updateComboDisplay(){
+  syncFx();
   $('combo').textContent=combo;
   $('mult').textContent='×'+mult().toFixed(2)
 }
@@ -721,10 +1138,57 @@ function startTimer(){
   },50)
 }
 
+
+// Map the source indices produced by slide to board coordinates.
+function collectTravel(paths,indices,result){
+  for(const {from,to} of result.travel)paths.push([indices[from],indices[to]]);
+}
+function showTravel(grid,paths,previous){
+  if(!grid || !grid.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const tiles=Array.from(grid.children).slice(0,16);
+  if(tiles.length!==16)return;
+  const positions=tiles.map(t=>[t.offsetLeft,t.offsetTop,t.offsetWidth,t.offsetHeight]);
+  const groups=Array.from({length:16},()=>[]);
+  for(const [from,to] of paths)groups[to].push(from);
+  const timing={duration:78,easing:'cubic-bezier(.18,.7,.32,1)'};
+  groups.forEach((sources,to)=>{
+    const tile=tiles[to];
+    if(!sources.length){
+      if(tile.textContent)tile.animate([{opacity:.25},{opacity:1}],{duration:80});
+      return;
+    }
+    const [x,y,w,h]=positions[to];
+    if(sources.length===1){
+      const from=sources[0];
+      if(from===to||!tile.textContent)return;
+      const [a,b]=positions[from];
+      tile.animate([{translate:(a-x)+'px '+(b-y)+'px',zIndex:1},{translate:'0px 0px',zIndex:1}],timing);
+      return;
+    }
+    // Only temporary faces move. The logical board is already ready for input.
+    for(const from of sources){
+      const [a,b]=positions[from];
+      const face=document.createElement('div');
+      face.className='tile t'+previous[from];
+      face.textContent=fmt(previous[from]);
+      face.setAttribute('aria-hidden','true');
+      Object.assign(face.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',pointerEvents:'none',zIndex:2});
+      grid.append(face);
+      const fx=face.animate([{translate:(a-x)+'px '+(b-y)+'px',opacity:1},{translate:'0px 0px',opacity:1,offset:.8},{translate:'0px 0px',opacity:0}],{...timing,easing:'ease-out',fill:'forwards'});
+      fx.onfinish=fx.oncancel=()=>face.remove();
+    }
+    tile.animate([{opacity:0,scale:'.96'},{opacity:0,scale:'.96',offset:.48},{opacity:1,scale:'1.045',offset:.72},{opacity:1,scale:'1'}],{duration:112});
+  });
+}
 function slide(a,rev){
+  const travel=[],index=i=>rev?3-i:i;
+  const occupied=a.map((v,i)=>index(i)).filter(i=>a[i]);
   let x=rev?[...a].reverse():[...a],c=x.filter(Boolean),r=[],g=[],m=[];
   for(let i=0;i<c.length;i++){
+    const to=index(r.length);
+    travel.push({from:occupied[i],to});
     if(i+1<c.length&&c[i]===c[i+1]){
+      travel.push({from:occupied[i+1],to});
       r.push(c[i]*2);
       g.push(c[i]*2);
       m.push(r.length-1);
@@ -733,7 +1197,7 @@ function slide(a,rev){
   }
   while(r.length<4)r.push(0);
   if(rev)m=m.map(i=>3-i);
-  return {v:rev?r.reverse():r,g,m}
+  return {v:rev?r.reverse():r,g,m,travel}
 }
 
 function ensureAudio(){
@@ -855,10 +1319,11 @@ function comboVisual(c){
   p.classList.add('comboBarShake')
 }
 
-function bubble(n,type='enemy'){
+function bubble(n,type='enemy',explosive=false){
   let p=type==='player'?$('playerDamageStage'):$('damageStage'),d=document.createElement('div');
   d.className='dmg '+(type==='player'?'pdmg':'');
   d.textContent='-'+fmtDamage(n);
+  if(explosive)d.classList.add('blast');
   p.appendChild(d);
   setTimeout(()=>d.remove(),1100)
 }
@@ -907,31 +1372,37 @@ function move(dir){
   if(!canMove||paused)return;
   ensureAudio();
 
-  let before=board.slice(),g=[];
+  let before=board.slice(),g=[],paths=[];
+  function paintMove(){render();showTravel($('board'),paths,before)}
   turnNewTiles=[];
 
   for(let l=0;l<4;l++){
     let idx=[];
     for(let k=0;k<4;k++)idx.push((dir==='left'||dir==='right')?l*4+k:k*4+l);
     let r=slide(idx.map(i=>board[i]),dir==='right'||dir==='down');
+    collectTravel(paths,idx,r);
     idx.forEach((i,k)=>board[i]=r.v[k]);
     r.m.forEach(k=>{if(r.v[k])turnNewTiles.push({i:idx[k],v:r.v[k]})});
     g.push(...r.g)
   }
 
   if(board.every((v,i)=>v===before[i]))return;
+  const merges=turnNewTiles.slice();
+  crown(g,Math.max(...before));
+  if(up('hunger'))autoPair();
   recordRaised(before);
 
   if(mageTarget>=0){
     let i=mageTarget;
     if(board[i]!==0){
-      let next=Math.floor(board[i]/2);
-      if(next>=2&&next>minSpawnValue){
+      let next=reducedTile(board[i],2);
+      if(next){
         board[i]=next;
         queueTileEffect([i],'down'); queueTileEffect([i],'mage');
         setLog('魔術師が指定したマスを半分にした！','The Mage halved the selected tile!')
       }else{
-        setLog('魔術師の攻撃は無効になった！','The Mage’s attack was nullified!')
+        board[i]=0;queueTileEffect([i],'mage');
+        setLog('魔術師の攻撃でタイルが消滅！','The Mage destroyed the tile!')
       }
       mageTarget=-1
     }else mageTarget=-1
@@ -949,7 +1420,11 @@ function move(dir){
     startTimer();
     comboVisual(combo);
 
-    if(skills.dependence&&combo>=2)baseAttack+=6;
+    if(skills.dependence&&combo>=2){baseAttack+=6;if(up('dependence'))baseAttack*=1.01}
+    if(up('embryo')){
+      playerHp=Math.min(maxHp,playerHp+combo*mult());
+      merges.forEach(t=>ascend(t.i,t.v))
+    }
     processEmperor();
 
     let sum=board.reduce((a,v)=>a+v,0),
@@ -961,9 +1436,14 @@ function move(dir){
       damage=Math.floor(damage*(1-cut))
     }
 
-    if(skills.overreaction&&g.some(v=>v>=previousMax))damage*=3;
-    if(skills.mummy)damage*=2;
-    if(skills.berserker&&playerHp<=maxHp*.75)damage*=2;
+    const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
+    if(explosive)damage*=up('overreaction')?10:3;
+    if(skills.mummy)damage*=up('mummy')?4:2;
+    if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?4:2;
+    if(up('colored'))damage*=10;
+    if(up('accumulation'))damage*=1+charge;
+    charge=0;
+    if(armed)damage*=1.5;
     if(skills.backwater)damage*=maxHp/Math.max(1,playerHp)/2;
 
     let gamblerMultiplier=1;
@@ -992,11 +1472,11 @@ function move(dir){
         acc+=weights[i];
         if(roll<acc){gamblerMultiplier=values[i];break}
       }
-      damage*=gamblerMultiplier;
+      damage*=up('gambler')?Math.round(gamblerMultiplier**2*100)/100:gamblerMultiplier;
     }
     damage=Math.max(0,Math.round(damage));
 
-    let attacks=g.length+(skills.chainCannon&&g.length>=3?1:0)+(skills.chainCannon&&g.length>=5?1:0);
+    let attacks=up('chainCannon')?g.length*2:g.length+(skills.chainCannon&&g.length>=3?1:0)+(skills.chainCannon&&g.length>=5?1:0);
 
     for(let i=0;i<attacks;i++){
       enemy.hp-=damage;
@@ -1004,7 +1484,8 @@ function move(dir){
       if(enemy.hp<=0)break
     }
 
-    bubble(damage);
+    bubble(damage,'enemy',explosive&&up('overreaction'));
+    if(damage>0&&up('blessing'))curseFlash();
     if(skills.gambler){
       if(gamblerMultiplier===0.1){
         gamblerFlash('dark');
@@ -1023,11 +1504,16 @@ function move(dir){
     }else{
       playComboSound(combo);
     }
-    playHitSound();
+    if(up('mummy')){noise(.13,680,.035);soft(88,.15)}else playHitSound();
+    if(up('colored'))soft(1320,.15);
+    if(armed){noise(.12,1850,.045);soft(85,.09)}
+    if(up('chainCannon'))setTimeout(()=>soft(135,.09),60);
+    if(explosive&&up('overreaction'))noise(.18,460,.04);
     triggerGreed();
     setLog(`合体攻撃！ ${fmtDamage(damage)}ダメージ ×${attacks}回 / ${combo}コンボ`,`Merge attack! ${fmtDamage(damage)} damage ×${attacks} attacks / ${combo} Combo`)
   }else{
     if(skills.accumulation)baseAttack*=1.01;
+    if(up('accumulation')&&++charge<=5)whoosh(charge);
     setLog('スライド！','Slide!')
   }
 
@@ -1048,16 +1534,24 @@ function move(dir){
     setLog('盤面が空になったため、通常の出現ルールで数字を配置！','The board was cleared, so tiles were spawned using the normal rules!')
   }
 
-  if(!board.every(v=>v===0)&&!canMoves()){
-    render();
+  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
+    paintMove();
     gameOver();
     return
   }
 
+  if(up('hero'))baseAttack*=1.01;
+  if(up('blessing')){
+    baseAttack*=1.06;
+    hurt(Math.ceil(maxHp*.04),false);
+    if(enemy.hp>0){enemy.hp-=Math.ceil(enemy.maxHp*.02);curseFlash()}
+    if(playerHp<=0){paintMove();gameOver();return}
+  }
+  if(up('hero'))heroBonus+=.01;
   if(enemy.hp<=0){
     canMove=false;
     if(combo&&deadline&&!freezeStarted){freezeStarted=Date.now();frozenRemaining=Math.max(0,deadline-Date.now())};
-    render();
+    paintMove();
     playEnemyDefeatSound();
     enemyDefeatVisual();
     setTimeout(()=>win(),420);
@@ -1066,15 +1560,15 @@ function move(dir){
 
   enemyAttack();
 
-  if(skills.hero)heroBonus+=.01;
+  if(skills.hero&&!up('hero'))heroBonus+=.01;
 
-  if(skills.blessing){
+  if(playerHp>0&&skills.blessing&&!up('blessing')){
     baseAttack*=1.06;
-    playerHp=Math.max(0,playerHp-Math.max(1,Math.ceil(maxHp*0.02)));
+    hurt(Math.max(1,Math.ceil(maxHp*0.02)),false);
   }
 
-  if(isDead())gameOver();
-  render()
+  if(isDead()&&!rescue())gameOver();else if(canMove)prime();
+  paintMove()
 }
 
 function enemyAttack(){
@@ -1091,25 +1585,16 @@ function enemyAttack(){
       let splitValue=Math.min(...board.filter(Boolean));
       if(splitValue>minSpawnValue){
         let i=e[Math.floor(Math.random()*e.length)];
-        board[i]=splitValue;
+        const oldMax=Math.max(...board);board[i]=splitValue;crown([splitValue],oldMax);
         turnNewTiles.push({i,v:splitValue})
       }
       action=currentLang==='en'?`The Slime split! HP +${fmt(heal)}`:`スライムが分裂！HP+${fmt(heal)}`
     }
   }
 
-  if(enemy.type==='ogre'&&enemyTurn%3===0){
-    enemyCharge=true;
-    action=currentLang==='en'?'The Ogre is charging power!':'オーガが力を溜めている！'
-  }
 
   let d=Math.max(1,Math.round(enemy.atk*(0.8+Math.random()*0.2)));
 
-  if(enemy.type==='ogre'&&enemyCharge&&enemyTurn%3!==0){
-    d*=2;
-    enemyCharge=false;
-    action=currentLang==='en'?'The Ogre delivers a powerful strike!':'オーガの強烈な一撃！'
-  }
 
   if(enemy.type==='mage'&&enemyTurn%2===0){
     let ids=board.map((v,i)=>v?i:-1).filter(i=>i>=0),vals=board.filter(Boolean);
@@ -1122,55 +1607,47 @@ function enemyAttack(){
   if(enemy.type==='hunter'&&enemyTurn%6===1){
     let vals=board.filter(Boolean);
     if(vals.length){
-      hunterTargetValue=Math.max(...vals);
-      hunterTarget=board.indexOf(hunterTargetValue);
+      hunterTarget=board.indexOf(Math.max(...vals));
       action=currentLang==='en'?'The Hunter is taking aim!':'ハンターが狙いを定めた！'
     }
   }
 
   if(enemy.type==='hunter'&&enemyTurn%6===0){
     let i=hunterTarget;
-    if(i>=0&&board[i]===hunterTargetValue){
-      let mx=board[i],next=Math.floor(mx/4);
-      if(next>=2&&next>minSpawnValue){
+    if(i>=0)queueTileEffect([i],"zero");
+    if(i>=0&&board[i]>0){
+      let mx=board[i],next=reducedTile(mx,4);
+      if(next){
         board[i]=next;
         queueTileEffect([i],'down'); queueTileEffect([i],'hunter');
-        action=currentLang==='en'?`The Hunter quartered the maximum tile (${mx})!`:`ハンターが最大値 ${mx} を4分の1にした！`
+        action=currentLang==='en'?`Hunter · 0 · ${mx} → ${next}`:`ハンター 残り0！ ${mx} → ${next}`
       }else{
-        action=currentLang==='en'?'The Hunter’s attack was nullified!':'ハンターの攻撃は無効になった！'
+        board[i]=0;queueTileEffect([i],'hunter');
+        action=currentLang==='en'?'The Hunter destroyed the tile!':'ハンターの攻撃でタイルが消滅！'
       }
     }else if(i>=0){
       action=currentLang==='en'?'The Hunter missed!':'ハンターの狙いが外れた！'
     }
     hunterTarget=-1;
-    hunterTargetValue=0
+
   }
 
-  if(triggerGreed()&&board.every(v=>v===0))ensureBoardNotEmpty();
+  triggerGreed();
+  ensureBoardNotEmpty();
 
-  if(skills.colored)d=Math.ceil(maxHp/2);
+  if(skills.colored&&!up('colored'))d=Math.ceil(maxHp/2);
   if(skills.hero)d=Math.ceil(d*1.3);
 
-  playerHp=Math.max(0,playerHp-d);
-
+  if(up('backwater'))d=Math.ceil(d*.3);
   if(d){
     bubble(d,'player');
     playPlayerHitSound();
     shake();
-    if(skills.grudge)baseAttack*=1.01;
+
     setLog((action?action+' ':'')+`敵の攻撃！ ${fmtDamage(d)}ダメージ`,(action?action+' ':'')+`Enemy attack! ${fmtDamage(d)} damage`)
   }
 
-  if(playerHp<=0&&skills.sacrifice){
-    let v=board.filter(Boolean);
-    if(v.length>=3){
-      let m=Math.max(...v),i=board.indexOf(m);
-      board[i]=0;
-      playerHp=Math.min(maxHp,m);
-      setLog(`生贄！ ${fmt(m)}を犠牲に復活！`,`Sacrifice! Revived by sacrificing ${fmt(m)}.`)
-    }
-  }
-
+  hurt(d,true);
   queueBoardDiff(beforeEnemyAttack,board);
 
   if(playerHp<=0){
@@ -1189,27 +1666,12 @@ function enemyAttack(){
 function win(){
   mageTarget=-1;
   hunterTarget=-1;
-  hunterTargetValue=0;
 
-  if(skills.multiplication){
-    const currentValues=board.filter(Boolean);
-    const spawnMin=currentValues.length?Math.min(...currentValues):0;
-    let e=board.map((x,i)=>x?-1:i).filter(i=>i>=0);
 
-    if(spawnMin>minSpawnValue&&e.length){
-      let n=Math.min(3,e.length);
+  // Resolve ownership and the minimum only after the reward is settled.
+  spreadPending=true;
 
-      for(let z=0;z<n;z++){
-        let k=Math.floor(Math.random()*e.length),i=e.splice(k,1)[0];
-        const spawnedValue=spawnMin*(skills.extraction?4:1);
-        if(spawnedValue<=minSpawnValue)continue;
-        board[i]=spawnedValue;
-        turnNewTiles.push({i,v:spawnedValue})
-      }
-    }
-  }
-
-  if(!board.every(v=>v===0)&&!canMoves()){
+  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
     render();
     gameOver();
     return
@@ -1217,7 +1679,7 @@ function win(){
 
   if(triggerGreed()&&board.every(v=>v===0))ensureBoardNotEmpty();
 
-  if(!board.every(v=>v===0)&&!canMoves()){
+  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
     render();
     gameOver();
     return
@@ -1281,8 +1743,7 @@ function apply(id){
 
   if(id==='emperor'){
     let v=board.filter(Boolean),mx=v.length?Math.max(...v):0;
-    baseAttack+=mx;
-    emperorBonus+=mx;
+    if(!up('emperor')){baseAttack+=mx;emperorBonus+=mx;}
     previousMax=mx
   }
 
@@ -1388,6 +1849,7 @@ function apply(id){
   }
 
   if(id==='reaper'){
+    if(up('blessing'))curseFlash();
     enemy.hp=Math.max(1,Math.floor(enemy.hp/2));
     enemy.atk*=2
   }
@@ -1458,6 +1920,10 @@ function apply(id){
     // ウロボロスの使用状態は憤怒ではリセットしない。
   }
 
+  if(up('emperor')&&['reversal','lust','devil','mushroom'].includes(id)){
+    const mx=Math.max(...beforeApply);
+    crown(board.filter((v,i)=>v>beforeApply[i]),mx)
+  }
   recordRaised(beforeApply);
   queueBoardDiff(beforeApply,board);
   processEmperor();
@@ -1471,7 +1937,7 @@ function available(){
   return defs.filter(x=>{
     if(floor%2===1&&x[3]==='level')return false;
     if(floor%2===0&&x[3]!=='level')return false;
-    if(x[3]==='card'&&owned(x[2]))return false;
+    if(x[3]==='card'&&up(x[2]))return false;
 
     // 強欲の基準値の1/2と1/4が通常生成可能になったら、
     // ウロボロス自体をスキル候補から除外する。
@@ -1513,12 +1979,12 @@ function showUpgrade(){
   let box=$('choices');
   box.innerHTML='';
 
-  available().sort(()=>Math.random()-.5).slice(0,3).forEach(s=>{
+  (offers??=drawOffers()).forEach(s=>{
     let b=document.createElement('button');
     b.className='choice '+(s[3]==='level'?'blueChoice':s[3]==='repeat'?'greenChoice':'goldChoice');
     let countText=s[3]==='level'?` Lv${level(s[2])+1}`:s[3]==='repeat'?` ×${level(s[2])+1}`:'';
     b.dataset.skill=s[0]; b.innerHTML=`<b>${skillName(s[0])}${countText}</b><small>${skillDesc(s[0])}</small>`;
-    b.onclick=()=>choose(s);
+    decorate(b,s);b.onclick=()=>choose(s);
     box.appendChild(b)
   });
 
@@ -1530,11 +1996,12 @@ function showUpgrade(){
     box.appendChild(skip)
   }
 
-  $('upgrade').style.display='flex'
+  $('upgrade').style.display='flex';
+  document.querySelector('#upgrade .modal').scrollTop=0;
 }
 
 function choose(s){
-  if(s[3]==='card'&&defs.filter(x=>x[3]==='card'&&owned(x[2])).length>=5){
+  if(s[3]==='card'&&!owned(s[2])&&defs.filter(x=>x[3]==='card'&&owned(x[2])).length>=5){
     let box=$('discardChoices');
     box.innerHTML='';
 
@@ -1543,7 +2010,10 @@ function choose(s){
       b.className='choice goldChoice';
       b.dataset.skill=d[0]; b.innerHTML=`<b>${skillName(d[0])}</b><small>${skillDesc(d[0])}</small>`;
 
+      decorate(b,d,true);
       b.onclick=()=>{
+        if(d[2]==='accumulation')charge=0;
+        if(d[2]==='backwater'&&up('backwater'))playerHp=maxHp;
         if(d[2]==='emperor')baseAttack-=emperorBonus,emperorBonus=0;
         if(d[2]==='greed')greedRecord=0,greedMultiplier=1,greedUroborosUsed=false;
         skills[d[2]]=false;
@@ -1562,31 +2032,21 @@ function choose(s){
 }
 
 function finishChoose(s){
-  apply(s[2]);
-
-  if(freezeStarted&&deadline)deadline+=Date.now()-freezeStarted;
-  freezeStarted=0;
-  frozenRemaining=0;
-
-  $('upgrade').style.display='none';
-  canMove=true;
-  render();
-  setLog(`${s[0]}を獲得！`,`${skillName(s[0])} acquired!`);
-
-  if(combo)startTimer()
+  turnNewTiles=[];
+  const id=s[2],boost=s[3]==='card'&&owned(id);
+  if(boost){
+    unlocked.add(id);
+    setLog(s[0]+'を強化！',skillName(s[0])+' enhanced!');
+  }else{
+    apply(id);
+    setLog(s[0]+'を獲得！',skillName(s[0])+' acquired!');
+  }
+  if(id==='backwater'&&up(id))playerHp=Math.max(1,maxHp/10);
+  enterBattle();
 }
-
 function skipSkill(){
-  if(freezeStarted&&deadline)deadline+=Date.now()-freezeStarted;
-  freezeStarted=0;
-  frozenRemaining=0;
-
-  $('upgrade').style.display='none';
-  canMove=true;
-  render();
   setLog('今回はスキルを取得しなかった！',LANG.ui.noSkill);
-
-  if(combo)startTimer()
+  enterBattle();
 }
 
 $('discardBack').onclick=()=>{
@@ -1708,8 +2168,8 @@ new MutationObserver(records=>{
 </script><style>
 #lesson{z-index:25000;padding:56px 8px 8px}
 #lesson .modal{max-height:calc(100dvh - 68px);overflow:auto;width:min(96vw,430px);padding:15px}
-#enemyTips>div{padding:10px 0;border-bottom:1px solid #424b57;font-size:14px;line-height:1.5}
-#enemyTips b{color:#ffce7a}
+
+
 #lesson header,#lesson .readout{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
 #lesson header{color:#ffca69;font-weight:800;letter-spacing:1px}
 #lesson p{font-size:15px;line-height:1.6;margin:12px 0}
@@ -1749,11 +2209,11 @@ function closeLesson(){
 $('learn').onclick=openLesson;$('exitLesson').onclick=closeLesson;
 function draw(){
  const en=currentLang==='en';
- if(step===4){showEnemies(chosen);return}
+
  if(step===3){finish(chosen);return}
- if(en)$('lessonStep').textContent=['01 / 04   Merge & attack','02 / 04   Combos','03 / 04   Skills'][step];
+ if(en)$('lessonStep').textContent=['01 / 03   Merge & attack','02 / 03   Combos','03 / 03   Skills'][step];
  else 
- $('lessonStep').textContent=['01 / 04　合体と攻撃','02 / 04　コンボ','03 / 04　スキル選択','練習クリア'][step];
+ $('lessonStep').textContent=['01 / 03　合体と攻撃','02 / 03　コンボ','03 / 03　スキル選択','練習クリア'][step];
  if(step<2){
 if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
  $('practice').innerHTML=cells.map((v,i)=>'<div class="tile t'+v+([0,step?4:1].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('');
@@ -1764,30 +2224,10 @@ if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 5
  defs.slice(0,3).forEach(([name,desc])=>{
  const btn=document.createElement('button');btn.className='choice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
  btn.onclick=()=>{
- showEnemies(name);
+ finish(name);
  };guide.append(btn);
  });
  }
- guide.parentElement.scrollTop=0;
-}
-function showEnemies(name){
- chosen=name;step=4;
- const en=currentLang==='en';
- $('lessonStep').textContent=en?'04 / 04   Enemies':'04 / 04　敵の特徴';
- const tips={
- slime:['3ターンごとに少し回復し、空きマスに最小タイルを増やすことがあります。','Every 3 turns, it heals a little and may copy the smallest tile into an empty space.'],
- ogre:['力を溜めた次の攻撃は威力が2倍になります。','Its next attack after charging deals double damage.'],
- golem:['1コンボでは攻撃を防がれます。コンボをつなぐほどダメージが通ります。','It blocks the first hit. Keep your combo going to break through its defense.'],
- mage:['狙われたマスの数字を半分にします。次の一手でそのマスを空けましょう。','It halves the number on the marked square. Clear that square on your next move.'],
- hunter:['最大タイルを狙います。5ターン後も同じマスに同じ数字があると奪われます。','It targets the highest tile. After 5 turns, it steals the tile if the same number is still on that square.']
- };
- guide.innerHTML='<div id="enemyTips"></div><button class="primary" id="tipsNext">'+(en?'Continue':'次へ')+'</button>';
- for(const foe of enemies){
- const row=document.createElement('div');
- row.innerHTML='<b>'+enemyDisplayName(foe.name)+'</b><div>'+tips[foe.type][en?1:0]+'</div>';
- $('enemyTips').append(row);
- }
- $('tipsNext').onclick=()=>finish(chosen);
  guide.parentElement.scrollTop=0;
 }
 function finish(name){
@@ -1802,13 +2242,15 @@ if(en){ guide.innerHTML='<p>Acquired: '+skillName(name)+'!</p><p>Damage = base A
 function attempt(dir){const en=currentLang==="en";
  if(step>=2)return;
 if(en){ if(dir!==(step?'up':'left')){$('tip').textContent=step?'Look at the left column. Press ↑.':'Look at the top row. Press ←.';return}}else{ if(dir!==(step?'up':'left')){$('tip').textContent=step?'左端の列に注目！ ↑ を押してみよう。':'一番上の段に注目！ ← を押してみよう。';return}}
+ const paths=[],before=cells.slice();
  for(let i=0;i<4;i++){
  const indices=[0,1,2,3].map(j=>step?4*j+i:4*i+j);
  const result=slide(indices.map(k=>cells[k]),false);
+ collectTravel(paths,indices,result);
  indices.forEach((k,j)=>cells[k]=result.v[j]);
  }
  if(!step)cells[15]=2;
- step++;draw();
+ step++;draw();showTravel($('practice'),paths,before);
 }
 document.addEventListener('keydown',e=>{
  if(modal.style.display!=='flex')return;
