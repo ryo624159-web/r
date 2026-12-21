@@ -173,6 +173,36 @@ padding:7px 12px;border:1px solid #888;border-radius:8px;
 background:#fff;color:#222;font-size:13px;font-weight:700;cursor:pointer;
 box-shadow:0 2px 6px rgba(0,0,0,.12)
 }
+</style><style>#side{display:none}
+@media(min-width:820px){
+.wrap{--size:clamp(330px,calc(100dvh - 280px),492px);width:calc(var(--size) + 400px);position:relative;padding:12px 388px 12px 12px}
+.wrap h1{font-size:23px;letter-spacing:2px;margin-bottom:7px}
+.board{grid-template-columns:repeat(4,minmax(0,1fr));container-type:inline-size}
+.tile{min-width:0;font-size:min(8cqw,38px)}
+#side{position:absolute;right:12px;top:12px;width:352px;height:clamp(550px,calc(100dvh - 24px),760px);display:grid;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px}
+#side>*{margin:0}
+#side .skills,#side .history{overflow:auto;padding:14px;scrollbar-width:thin}
+#side .badge{font-size:13px;padding:6px 8px}
+#side .skillTitle,.history strong{font-size:12px;color:#b9c7da;letter-spacing:1px;display:block;margin-bottom:10px}
+.history{text-align:left;background:#161c24}
+.history div{font-size:13px;color:#abb7c7;line-height:1.55;padding:7px 0;border-top:1px solid #303640;overflow-wrap:anywhere}
+.history div:first-of-type{color:#ffcf77;border:0;padding-top:0}
+#side .playerPanel{position:relative;padding:14px}
+.playerDamageStage{position:absolute;top:0;left:0;width:100%;z-index:2}
+.controls{display:flex;gap:6px;justify-content:center;margin:8px auto 0}
+.controls div{display:none}
+.dir{width:54px;height:35px;font-size:16px}
+#log{display:none}
+#side .restart{width:100%}
+}
+
+#side .pauseBtn{position:static;width:100%}
+@media(min-width:820px){
+.wrap{width:min(100vw,calc(var(--size) + 400px));min-height:580px}
+.wrap h1{padding:0 0 0 48px;font-size:21px}
+#side{grid-template-columns:minmax(0,1fr)}
+#side .badge{overflow-wrap:anywhere}
+}
 </style></head>
 <body>
 <button id="langBtn" type="button">English</button>
@@ -191,7 +221,7 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 <div class="help">Mobile: Swipe　PC: Arrow keys / WASD / Space to pause</div>
 </div>
 
-<div class="overlay" id="start"><div class="modal"><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button></div></div>
+<div class="overlay" id="start"><div class="modal"><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button id="learn">チュートリアル</button></div></div>
 <div class="overlay" id="upgrade"><div class="modal"><h2>LEVEL UP!</h2><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
 <div class="overlay" id="discard"><div class="modal"><h2>カード枠が満杯</h2><div>新しいカードを得るため、捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
 <div class="overlay" id="gameover"><div class="modal"><h2>GAME OVER</h2><div id="final"></div><button class="primary" onclick="location.reload()">もう一度遊ぶ</button></div></div>
@@ -283,10 +313,10 @@ function setLanguage(lang){
 
   document.querySelector('#start .modal > div').textContent=currentLang==='en'?LANG.ui.startHelp:'数字を合体させて敵を倒そう。';
   $('startBtn').textContent=currentLang==='en'?LANG.ui.start:'ゲーム開始';
-  $('discard .modal h2').textContent=currentLang==='en'?LANG.ui.full:'カード枠が満杯';
+  document.querySelector('#discard .modal h2').textContent=currentLang==='en'?LANG.ui.full:'カード枠が満杯';
   document.querySelector('#discard .modal > div').textContent=currentLang==='en'?LANG.ui.discardHelp:'新しいカードを得るため、捨てるカードを1枚選んでください。';
   $('discardBack').textContent=currentLang==='en'?LANG.ui.back:'← 戻る';
-  $('gameover .modal button').textContent=currentLang==='en'?LANG.ui.playAgain:'もう一度遊ぶ';
+  document.querySelector('#gameover .modal button').textContent=currentLang==='en'?LANG.ui.playAgain:'もう一度遊ぶ';
   document.querySelector('.skillTitle').textContent=currentLang==='en'?LANG.ui.skills:'SKILLS / カード最大5枚＋使い切りスキル';
   document.querySelector('.help').textContent=currentLang==='en'?LANG.ui.help:'スマホ: スワイプ　PC: 矢印キー・WASD / Spaceで一時停止';
 
@@ -1600,7 +1630,7 @@ document.addEventListener('touchstart',unlockAudio,{passive:true,once:true});
 document.addEventListener('pointerdown',unlockAudio,{passive:true,once:true});
 
 document.addEventListener('keydown',e=>{
-  if(e.code==='Space'){
+  if(e.code==='Space' && canMove){
     e.preventDefault();
     if(!e.repeat)togglePause();
     return
@@ -1644,6 +1674,155 @@ $('start').style.display='flex';
 window.setLanguage=setLanguage;
 $('langBtn').onclick=()=>setLanguage(currentLang==='ja'?'en':'ja');
 setLanguage('ja');
+</script>
+<script>
+const desktop=matchMedia('(min-width:820px)');
+const side=document.createElement('aside');
+side.id='side';
+side.setAttribute('aria-label','プレイヤー情報');
+document.querySelector('.wrap').append(side);
+const historyPanel=document.createElement('section');
+historyPanel.className='panel history';
+historyPanel.innerHTML='<strong>BATTLE LOG</strong>';
+const slots=['.stats','.playerPanel','.skills','#pauseBtn','#restart','.playerDamageStage'].map(selector=>{
+ const el=document.querySelector(selector), marker=document.createComment(selector);
+ el.before(marker);return {el,marker};
+});
+function arrange(){
+ if(desktop.matches){
+ const [stats,hp,list,pause,restart,damage]=slots.map(x=>x.el);
+ side.append(stats,hp,list,historyPanel,pause,restart);hp.append(damage);
+ }else slots.forEach(({el,marker})=>marker.after(el));
+}
+desktop.addEventListener('change',arrange);arrange();
+new MutationObserver(records=>{
+ for(const record of records){
+ const msg=record.addedNodes[0]?.textContent;
+ if(!msg)continue;
+ const row=document.createElement('div');row.textContent=msg;
+ historyPanel.firstChild.after(row);
+ if(historyPanel.childElementCount>41)historyPanel.lastChild.remove();
+ }
+ historyPanel.scrollTop=0;
+}).observe(document.getElementById('log'),{childList:true});
+</script><style>
+#lesson{z-index:25000;padding:56px 8px 8px}
+#lesson .modal{max-height:calc(100dvh - 68px);overflow:auto;width:min(96vw,430px);padding:15px}
+#enemyTips>div{padding:10px 0;border-bottom:1px solid #424b57;font-size:14px;line-height:1.5}
+#enemyTips b{color:#ffce7a}
+#lesson header,#lesson .readout{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+#lesson header{color:#ffca69;font-weight:800;letter-spacing:1px}
+#lesson p{font-size:15px;line-height:1.6;margin:12px 0}
+#practice{width:min(100%,42dvh,310px);margin:12px auto 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+#practice .tile{font-size:min(5dvh,30px);min-width:0}
+#practice .focusTile{outline:3px solid #fff6a7;outline-offset:-3px}
+#lesson .choice{display:block;width:100%;margin:8px 0;text-align:left}
+#learn,#exitLesson{background:#343e4a;color:white;border:1px solid #546170;border-radius:10px;padding:10px;cursor:pointer}
+#learn{width:100%;margin-top:10px;font-weight:bold}
+#lesson small{color:#bcc9d6}
+</style>
+<div class="overlay" id="lesson" role="dialog" aria-label="遊び方">
+<div class="modal"><header><span id="lessonStep"></span><button id="exitLesson">タイトルへ</button></header>
+<div id="guide" aria-live="polite"></div></div></div>
+<script>
+(()=>{
+const modal=$('lesson'),guide=$('guide');
+let step,cells,touch,chosen;
+function localize(){
+ const en=currentLang==='en';
+ $('learn').textContent=en?'Tutorial':'チュートリアル';
+ $('exitLesson').textContent=en?'Title':'タイトルへ';
+ modal.setAttribute('aria-label',en?'Tutorial':'遊び方');
+ side.setAttribute('aria-label',en?'Player information':'プレイヤー情報');
+ historyPanel.firstChild.textContent=en?'BATTLE LOG':'戦闘ログ';
+ if(modal.style.display==='flex')draw();
+}
+new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+localize();
+function openLesson(){
+ step=0;cells=[2,2,0,0,4,0,0,0,0,0,0,0,0,0,0,0];
+ $('start').style.display='none';modal.style.display='flex';draw();
+}
+function closeLesson(){
+ modal.style.display='none';$('start').style.display='flex';$('learn').focus();
+}
+$('learn').onclick=openLesson;$('exitLesson').onclick=closeLesson;
+function draw(){
+ const en=currentLang==='en';
+ if(step===4){showEnemies(chosen);return}
+ if(step===3){finish(chosen);return}
+ if(en)$('lessonStep').textContent=['01 / 04   Merge & attack','02 / 04   Combos','03 / 04   Skills'][step];
+ else 
+ $('lessonStep').textContent=['01 / 04　合体と攻撃','02 / 04　コンボ','03 / 04　スキル選択','練習クリア'][step];
+ if(step<2){
+if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
+ $('practice').innerHTML=cells.map((v,i)=>'<div class="tile t'+v+([0,step?4:1].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('');
+ $('tryMove').onclick=()=>attempt(step?'up':'left');
+ $('tryMove').focus({preventScroll:true});
+ }else{
+if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Odd floors offer cards and repeatable skills. Even floors offer level-up skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階ではカードや繰り返し取れるスキル、偶数階ではレベルアップスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
+ defs.slice(0,3).forEach(([name,desc])=>{
+ const btn=document.createElement('button');btn.className='choice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
+ btn.onclick=()=>{
+ showEnemies(name);
+ };guide.append(btn);
+ });
+ }
+ guide.parentElement.scrollTop=0;
+}
+function showEnemies(name){
+ chosen=name;step=4;
+ const en=currentLang==='en';
+ $('lessonStep').textContent=en?'04 / 04   Enemies':'04 / 04　敵の特徴';
+ const tips={
+ slime:['3ターンごとに少し回復し、空きマスに最小タイルを増やすことがあります。','Every 3 turns, it heals a little and may copy the smallest tile into an empty space.'],
+ ogre:['力を溜めた次の攻撃は威力が2倍になります。','Its next attack after charging deals double damage.'],
+ golem:['1コンボでは攻撃を防がれます。コンボをつなぐほどダメージが通ります。','It blocks the first hit. Keep your combo going to break through its defense.'],
+ mage:['狙われたマスの数字を半分にします。次の一手でそのマスを空けましょう。','It halves the number on the marked square. Clear that square on your next move.'],
+ hunter:['最大タイルを狙います。5ターン後も同じマスに同じ数字があると奪われます。','It targets the highest tile. After 5 turns, it steals the tile if the same number is still on that square.']
+ };
+ guide.innerHTML='<div id="enemyTips"></div><button class="primary" id="tipsNext">'+(en?'Continue':'次へ')+'</button>';
+ for(const foe of enemies){
+ const row=document.createElement('div');
+ row.innerHTML='<b>'+enemyDisplayName(foe.name)+'</b><div>'+tips[foe.type][en?1:0]+'</div>';
+ $('enemyTips').append(row);
+ }
+ $('tipsNext').onclick=()=>finish(chosen);
+ guide.parentElement.scrollTop=0;
+}
+function finish(name){
+ chosen=name;
+ const en=currentLang==='en';
+ step=3;$('lessonStep').textContent=en?'Tutorial complete':'練習クリア';
+if(en){ guide.innerHTML='<p>Acquired: '+skillName(name)+'!</p><p>Damage = base ATK × sum of all tiles × combo multiplier. Keep high tiles on the board to hit harder.</p><p>Check HP and skills on the right on desktop or below the board on mobile. You can hold up to five cards.</p><button class="primary" id="realRun">Start run</button><button class="choice" id="retryLesson">Practice again</button>';}else{ guide.innerHTML='<p>「'+skillName(name)+'」を獲得！</p><p>本番の基本ダメージは、基礎攻撃力 × 盤面の数字の合計 × コンボ倍率です。大きな数字を残すほど、次の攻撃も強くなります。</p><p>自分のHPと獲得スキルはPCでは右側、スマホでは盤面の下で確認できます。カードは最大5枚です。</p><button class="primary" id="realRun">本番を始める</button><button class="choice" id="retryLesson">もう一度練習する</button>';}
+ $('realRun').onclick=()=>{modal.style.display='none';start()};$('retryLesson').onclick=openLesson;
+
+ guide.parentElement.scrollTop=0;
+}
+function attempt(dir){const en=currentLang==="en";
+ if(step>=2)return;
+if(en){ if(dir!==(step?'up':'left')){$('tip').textContent=step?'Look at the left column. Press ↑.':'Look at the top row. Press ←.';return}}else{ if(dir!==(step?'up':'left')){$('tip').textContent=step?'左端の列に注目！ ↑ を押してみよう。':'一番上の段に注目！ ← を押してみよう。';return}}
+ for(let i=0;i<4;i++){
+ const indices=[0,1,2,3].map(j=>step?4*j+i:4*i+j);
+ const result=slide(indices.map(k=>cells[k]),false);
+ indices.forEach((k,j)=>cells[k]=result.v[j]);
+ }
+ if(!step)cells[15]=2;
+ step++;draw();
+}
+document.addEventListener('keydown',e=>{
+ if(modal.style.display!=='flex')return;
+ if(e.key==='Escape'){closeLesson();return}
+ const dir={arrowleft:'left',a:'left',arrowup:'up',w:'up',arrowright:'right',d:'right',arrowdown:'down',s:'down'}[e.key.toLowerCase()];
+ if(dir){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)attempt(dir)}
+},true);
+guide.addEventListener('touchstart',e=>{touch=e.target.closest('#practice')?e.touches[0]:null},{passive:true});
+guide.addEventListener('touchend',e=>{
+ if(!touch)return;
+ const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;touch=null;
+ if(Math.max(Math.abs(x),Math.abs(y))>=24)attempt(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
+},{passive:true});
+})();
 </script>
 </body>
 </html>
