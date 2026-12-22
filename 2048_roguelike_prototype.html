@@ -233,7 +233,7 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 .badge.enhanced{padding:3px 6px}
 #board{z-index:0}
 body{overflow-x:clip}
-#flames{position:absolute;pointer-events:none;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);z-index:2}
+#flames{position:absolute;pointer-events:none;inset:-54px;width:calc(100% + 108px);height:calc(100% + 108px);z-index:2}
 body.dependent{animation:pulseBg 2.1s infinite}
 @keyframes pulseBg{0%,38%,100%{background-color:#0d1117}12%,26%{background-color:#1c1621}18%{background-color:#11131b}}
 body.heroic::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 38px #f22a38aa,inset 0 0 7px #ff4034;animation:heroWave 2.4s ease-in-out infinite alternate}
@@ -242,6 +242,15 @@ body.cornered #playerHpFill{background:#fa394a}
 body.cornered .playerPanel{animation:dangerBeat 1.4s ease-in-out infinite}
 @keyframes dangerBeat{0%,38%,100%{scale:1}12%,25%{scale:1.015;box-shadow:0 0 13px #f43d5355;border-color:#de4856}18%{scale:1}}
 .prism .boardShell::after,.lucky .comboPanel::after{content:"";pointer-events:none;position:absolute;inset:-2px;z-index:3;border-radius:17px;padding:4px;background:linear-gradient(120deg,#ff4056,#ffcf36,#73ff7c,#36eafa,#6e74ff,#ff47df,#ff4056) 0 0/240% 100%;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:prismatic 2s linear infinite alternate}
+.lucky #combo{
+ display:inline-block;color:#fff285;
+ background:linear-gradient(115deg,#ff8595,#ffde64,#8bff9c,#67eaff,#b9a0ff,#ff85e8,#ff8595) 0 50% / 165% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 0 4px #b392ff88);
+}
+@supports (background-clip:text) or (-webkit-background-clip:text){.lucky #combo{color:transparent}}
+@media(prefers-reduced-motion:no-preference){.lucky #combo{animation:comboSpectrum 1.45s ease-in-out infinite alternate}}
+@keyframes comboSpectrum{to{background-position:100% 50%}}
 .lucky .comboPanel{box-shadow:0 0 14px #9e71ffa6}
 @keyframes prismatic{to{background-position:100% 0}}
 .dmg.blast{background:#d20822;color:#ffec38;border-color:#ffac29;animation:pop 1.08s forwards,quiver .08s 8}
@@ -351,7 +360,7 @@ const unlocked=new Set();
 const up=id=>unlocked.has(id)&&owned(id);
 const upgrades={
 sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死ダメージ時に基礎攻撃力が2倍。手詰まり時はこのカードを消費し、盤面・ウロボロス・コンボを初期化して復活。次回は通常版。','Double base ATK on lethal damage. When stuck, consume this card to reset the board, Ouroboros and combo. It returns unenhanced.'],
-berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','受けたダメージを基礎攻撃力に加算。HP75%以下の与ダメージが4倍に。','Add damage taken to base ATK. Damage at 75% HP or less rises to 4×.'],
+berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','受けたダメージを基礎攻撃力に加算。HP75%以下の与ダメージが3倍に。','Add damage taken to base ATK. Damage at 75% HP or less rises to 3×.'],
 chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数が合体数と同じになる。','Gain one extra attack per merge.'],
 overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍に。','Damage rises to 10× on activation.'],
 multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','増殖前に最小値のタイルをすべて2倍にする。','Double all minimum-value tiles before copying them.'],
@@ -362,7 +371,7 @@ backwater:['もっと追い込め','Push me further.','戦闘開始時のHPが10
 emperor:['朕が国家なり','I am the state.','最大値と同じタイルでも発動。対象を1枚作るごとに盤面の合計値を基礎攻撃力に加算。','Matching the maximum also triggers the effect. Add the board total to base ATK per qualifying tile.'],
 grudge:['募る','It festers.','受けたダメージを基礎攻撃力に加算。','Add damage taken to base ATK.'],
 hunger:['飢餓の民よ','O starving masses.','与ダメージの倍率が空きマスの数×0.4になる。','Damage multiplier becomes the number of empty spaces × 0.4.'],
-mummy:['ミイラ取り','Into the tomb.','移動後、同じ数字のタイルを1組自動で合体させる。追加攻撃は発生しない。','After moving, automatically merge one matching pair without an extra attack.'],
+mummy:['ミイラ取り','Into the tomb.','移動後、同じ数字のタイルを1組自動で合体させ、通常の合体と同じくタイルを1枚生成する。追加攻撃は発生しない。','After moving, automatically merge one matching pair and spawn a tile as for a normal merge. No extra attack.'],
 greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.03倍にする。','Consume one more tile per trigger for an additional 1.03× combo multiplier.'],
 accumulation:['溜めて溜めて放つ','Charge, charge, release.','攻撃せずに移動するたび、次の攻撃が2倍、3倍、4倍…と強くなる。','Each consecutive move without attacking boosts the next attack to 2×, 3×, 4× and so on.'],
 gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率をそれぞれ2乗し、0.01倍・0.25倍・1倍・4倍・9倍に変更。','Square each multiplier. Possible rolls become 0.01×, 0.25×, 1×, 4× and 9×.'],
@@ -396,6 +405,7 @@ function crown(created,oldMax){
  const bonus=n*board.reduce((a,v)=>a+v,0);
  emperorBonus+=bonus;baseAttack+=bonus;
  wisps($('atk').parentElement,'#ffe798');
+ wisps($('board'),'#ffe798');
  soft(660,.22);
 }
 function autoPair(){
@@ -403,7 +413,7 @@ function autoPair(){
  if(!vals.length)return;
  const v=pick(vals),ids=indices(x=>x===v),a=pick(ids),b=pick(ids.filter(i=>i!==a)),mx=Math.max(...board);
  board[a]=0;board[b]*=2;turnNewTiles.push({i:b,v:board[b]});
- queueTileEffect([b],'up');crown([board[b]],mx);soft(190,.1);
+ queueTileEffect([b],'up');crown([board[b]],mx);soft(190,.1);return true;
 }
 function spread(){
  if(!spreadPending)return;
@@ -463,16 +473,40 @@ function noise(duration,freq,gain,rise=false){
  }catch{}
 }
 function whoosh(n){
- noise(.19+n*.045,220+n*62,.075+n*.012,true);
- for(let j=1;j<=n;j++)tone(85*(1+j*.5),.12+n*.035,'triangle',.023/Math.sqrt(n));
+ const a=ensureAudio();if(!a||!a.createBuffer)return;
+ const t=a.currentTime,d=.24+.034*n;
+ // Short ignition puff followed by a low, resonant flame.
+ const buf=a.createBuffer(1,Math.ceil(d*a.sampleRate),a.sampleRate),v=buf.getChannelData(0);
+ for(let i=0;i<v.length;i++)v[i]=2*Math.random()-1;
+ function pulse(src,peak,attack,end){
+   const vol=a.createGain();
+   vol.gain.setValueAtTime(.0001,t);
+   vol.gain.linearRampToValueAtTime(peak,t+attack);
+   vol.gain.linearRampToValueAtTime(peak*.58,t+end*.46);
+   vol.gain.exponentialRampToValueAtTime(.0001,t+end);
+   src.connect(vol);vol.connect(a.destination)
+ }
+ const air=a.createBufferSource(),f=a.createBiquadFilter();
+ air.buffer=buf;f.type='bandpass';f.Q.value=.85;
+ f.frequency.setValueAtTime(370,t);
+ f.frequency.exponentialRampToValueAtTime(660,t+.036);
+ f.frequency.exponentialRampToValueAtTime(145,t+d*.85);
+ air.connect(f);pulse(f,.135+.018*n,.028,d);air.start(t);
+ for(let k=0;k<=n;k++){
+   const o=a.createOscillator(),r=1+k*.51;
+   o.type='sine';o.frequency.setValueAtTime(118*r,t);
+   o.frequency.exponentialRampToValueAtTime(164*r,t+.04);
+   o.frequency.exponentialRampToValueAtTime(78*r,t+d*.81);
+   pulse(o,k===0?.038+n*.004:.019/k,.032,d);o.start(t);o.stop(t+d)
+ }
 }
 const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function transient(x,y,style,frames,duration,text=''){
+function transient(x,y,style,frames,duration,text='',easing='ease-out'){
  if(!motionOK()||!document.body.animate)return;
  const d=document.createElement('div');d.className='fx43';d.textContent=text;
  d.style.cssText='left:'+x+'px;top:'+y+'px;'+style;
  document.body.append(d);
- const a=d.animate(frames,{duration,easing:'ease-out',fill:'forwards'});
+ const a=d.animate(frames,{duration,easing,fill:'forwards'});
  a.onfinish=a.oncancel=()=>d.remove()
 }
 function dust(x,y,c,frames,ms,size=4){
@@ -484,22 +518,41 @@ function ascend(i,v){
  transient(r.left,r.top,'display:grid;place-items:center;color:white;background:#b5ffff61;border:2px solid #d4ffff;border-radius:10px;font-weight:900;width:'+r.width+'px;height:'+r.height+'px;font-size:'+r.width*.32+'px',
  [{opacity:0},{opacity:.8,offset:.2},{opacity:0,transform:'translateY(-85px) scale(.7)'}],620,fmt(v))
 }
+function greedFlight(side,angle,tx,ty,j){
+ const ux=Math.cos(angle),uy=Math.sin(angle),dt=1/120;
+ let x=.8*side*ux,y=.8*side*uy;
+ const speed=side*(5.45+.24*Math.sin(j*12.7));
+ let vx=speed*ux,vy=speed*uy;
+ const distance=Math.max(side*.95,Math.hypot(tx-1.3*side*ux,ty-1.3*side*uy));
+ const frames=[],rate=1+.16*Math.sin(j*4.3);
+ const frame=(scale,opacity)=>({transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity});
+ // Radial impulse with drag. Increase the pull as the distance to the multiplier falls.
+ for(let k=0;k<180;k++){
+   const t=k*dt,dx=tx-x,dy=ty-y,r=Math.max(.001,Math.hypot(dx,dy));
+   if(r<3&&t>.2)break;
+   const radial=(vx*dx+vy*dy)/(r*r||1),brake=Math.min(1,dt*20*t*t*distance/(r||1));
+   vx-=brake*(vx-radial*dx);vy-=brake*(vy-radial*dy);
+   if(k%2===0)frames.push(frame((.76+.24*Math.min(1,t/.07))*Math.min(1,.24+2.6*r/distance),Math.min(1,.52+t*8)));
+   const gravity=rate*distance*(.06+5.4*(1-Math.exp(-t*t*10)))/(.32+(r/distance)**2);
+   const drag=Math.exp(-dt*(.46+9.6*Math.exp(-t*t*22)));
+   vx=vx*drag+gravity*dt*dx/r;
+   vy=vy*drag+gravity*dt*dy/r;
+   if(t>.2&&(vx*dx+vy*dy)*dt>=r*r)break;
+   x+=vx*dt;y+=vy*dt;
+ }
+ x=tx;y=ty;
+ frames.push(frame(.08,0));
+ return frames
+}
 function greedyLights(i){
+ if(!motionOK())return;
  const a=cellRect(i),b=$('mult').getBoundingClientRect();if(!a)return;
  const x=a.left+a.width/2,y=a.top+a.height/2;
- for(let j=0;j<24;j++){
- const t=j*2.39996+i, radius=a.width*(.32+.47*((j*7)%13)/12);
- const size=Math.min(34,Math.max(9,a.width*.29))*[1,.43,.68,.34,.8,.52][j%6];
- const dx=Math.cos(t)*radius,dy=Math.sin(t)*radius;
  const tx=b.left+b.width/2-x,ty=b.top+b.height/2-y;
- const color=['#faff72','#bbff50','#ffdc52'][j%3];
- const pos=(u,v,z)=>'translate('+u+'px,'+v+'px) scale('+z+')';
- transient(x-size/2,y-size/2,'width:'+size+'px;height:'+size+'px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff 4%,#ffffbc 23%,'+color+' 52%,#96ed4599 69%,transparent 76%);box-shadow:0 0 '+size*.6+'px '+color+'99;filter:blur(.8px)',
- [{opacity:0,transform:pos(0,0,.3)},
- {opacity:1,transform:pos(dx,dy,1),offset:.26},
- {opacity:.96,transform:pos(dx*.82,dy*.82,1.06),offset:.41},
- {opacity:.92,transform:pos(tx*.93+dx*.07,ty*.93+dy*.07,.62),offset:.9},
- {opacity:0,transform:pos(tx,ty,.12)}],510+j*7)
+ for(let j=0;j<24;j++){
+   const size=Math.min(34,Math.max(9,a.width*.29))*[1,.43,.68,.34,.8,.52][j%6];
+   const frames=greedFlight(a.width,j*2.39996+i,tx,ty,j);
+   transient(x-size/2,y-size/2,'width:'+size+'px;height:'+size+'px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff9a3 4%,#fff15a 23%,#ffe000 52%,#ffe00099 69%,transparent 76%);box-shadow:0 0 '+size*.6+'px #ffe00099;filter:blur(.8px)',frames,(frames.length-1)*1000/60,'','linear')
  }
 }
 function wisps(el,c){
@@ -554,10 +607,10 @@ function fire(t){
  if(!w||!h)return;
  if(w!==flameCanvas.width||h!==flameCanvas.height){flameCanvas.width=w;flameCanvas.height=h}
  const ctx=flameCanvas.getContext('2d');ctx.clearRect(0,0,w,h);
- const a=w/2-32,b=h/2-32,clock=t*.0035;
+ const a=w/2-54,b=h/2-54,clock=t*.0035;
  ctx.save();ctx.translate(w/2,h/2);
  // A single closed contour with rounded corners, flowing ridges and a hotter core.
- const heat=blue?6+blue*3.4:0;
+ const heat=[0,12,19,24,29,35][blue];
  function wave(q,phase){
    return .52+.15*Math.sin(7*q+clock+phase)+.13*Math.sin(13*q-clock*1.3+phase)
        +.20*Math.pow(.5+.5*Math.sin(29*q+clock*1.7+Math.sin(11*q-clock)),3);
@@ -1605,7 +1658,7 @@ function move(dir){
   const merges=turnNewTiles.slice();
   best('tile',Math.max(...board));
   crown(g,Math.max(...before));
-  if(up('mummy'))autoPair();
+  const mummyMerges=g.length+(up('mummy')&&autoPair()?1:0);
   recordRaised(before);
 
   if(mageTarget>=0){
@@ -1655,7 +1708,7 @@ function move(dir){
     const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
     if(explosive)damage*=up('overreaction')?10:3;
     if(skills.mummy)damage*=2;
-    if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?4:2;
+    if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?3:2;
     if(up('colored'))damage*=10;
     if(up('accumulation'))damage*=1+charge;
     charge=0;
@@ -1735,8 +1788,8 @@ function move(dir){
 
   if(!skills.mummy){
     addRandom()
-  }else if(g.length){
-    for(let z=0;z<g.length;z++)addMummyMergeTile()
+  }else if(mummyMerges){
+    for(let z=0;z<mummyMerges;z++)addMummyMergeTile()
   }else if(!canMerge()){
     spawnMummyMinTile()
   }
