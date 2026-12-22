@@ -664,11 +664,12 @@ function vortex(){
 }
 
 const S=4;
-let board=[],playerHp=40,maxHp=40,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,audioCtx=null,enemyTurn=0,mageTarget=-1,hunterTarget=-1,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,pendingTileEffects=[];
+const initialHp=50;
+let board=[],playerHp=initialHp,maxHp=initialHp,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,audioCtx=null,enemyTurn=0,mageTarget=-1,hunterTarget=-1,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,pendingTileEffects=[];
 
 let skills={regen:0,maxHp:0,comboTime:0,baseUp:0,comboUp:0,sacrifice:false,magician:false,ouroboros:false,mushroom:false,devil:false,chaos:false,weakling:false,berserker:false,chainCannon:false,overreaction:false,multiplication:false,dependence:false,embryo:false,blessing:false,backwater:false,emperor:false,grudge:false,hunger:false,mummy:false,greed:false,lust:false,accumulation:0,alchemist:0,reversal:0,gluttony:0,reaper:0,gambler:0,bomb:0,anger:0};
 
-let levelMaxHpFactor=1,levelBaseUpFactor=1,frozenRemaining=0,angerComboMode=false;
+let hpWithoutVitality=initialHp,levelBaseUpFactor=1,frozenRemaining=0,angerComboMode=false;
 let currentLang='ja';
 
 const LANG={
@@ -706,7 +707,7 @@ const LANG={
     '勇者':['Hero','Take 1.3× damage. Increase the Combo multiplier by 0.01 each turn.'],
     '洗浄':['Cleanse','Randomly destroy 2 minimum-value tiles and add the sum of their values to Combo.'],
     '再生':['Regeneration','At Lv1, recover 2 HP each turn. The amount healed doubles with each level.'],
-    '生命力強化':['Vitality','Double Max HP each time this skill is acquired.'],
+    '生命力強化':['Vitality','Multiply Max HP by 1.6, add 10, then round up to two significant digits.'],
     'コンボ延長':['Combo Extension','Greatly increase the Combo timer with each level.'],
     '基礎強化':['Base Attack Up','Multiply current Base Attack by 1.2.'],
     'コンボ強化':['Combo Up','Increase the amount added to the Combo multiplier by 0.03.'],
@@ -832,7 +833,7 @@ const defs=[
 ['勇者','被ダメージ1.3倍。毎ターンコンボ倍率+0.01。','hero','card'],
 ['洗浄','最小タイルをランダムで2つ破壊し、破壊した数字の合計をコンボ数に追加する。','cleanse','repeat'],
 ['再生','Lv1で毎ターン2回復。Lvごとに回復量2倍。','regen','level'],
-['生命力強化','取得ごとに最大HP2倍。','maxHp','level'],
+['生命力強化','最大HPを1.6倍して10を加え、上から2桁を残して切り上げる。','maxHp','level'],
 ['コンボ延長','Lvごとにコンボ受付時間大幅増加','comboTime','level'],
 ['基礎強化','現在の基礎攻撃力を1.2倍。','baseUp','level'],
 ['コンボ強化','コンボ倍率の上昇量+0.03。','comboUp','level'],
@@ -1997,6 +1998,14 @@ function gameOver(){
   timerId=null
 }
 
+function vitalityHp(hp){
+  // Work in fifths so exact multiples never round up by an extra step.
+  const fifths=BigInt(hp)*8n+50n;
+  const digits=(fifths/5n).toString().length;
+  const unit=10n**BigInt(Math.max(0,digits-2));
+  const step=unit*5n;
+  return Number((fifths+step-1n)/step*unit)
+}
 function apply(id){
   let s=defs.find(x=>x[2]===id);
   if(!s)return;
@@ -2026,13 +2035,14 @@ function apply(id){
   }
 
   if(id==='maxHp'){
-    maxHp*=2;
-    levelMaxHpFactor*=2;
-    playerHp+=maxHp/2
+    const previous=maxHp;
+    maxHp=vitalityHp(previous);
+    playerHp=Math.min(maxHp,playerHp+(maxHp-previous))
   }
 
   if(id==='weakling'){
     let newMaxHp=Math.max(1,Math.floor(maxHp/2)),loss=maxHp-newMaxHp;
+    hpWithoutVitality=Math.max(1,Math.floor(hpWithoutVitality/2));
     maxHp=newMaxHp;
     playerHp=Math.min(playerHp,maxHp);
     baseAttack+=loss
@@ -2065,9 +2075,8 @@ function apply(id){
       let target=levelSkills[Math.floor(Math.random()*levelSkills.length)][2],oldLv=level(target);
 
       if(target==='maxHp'){
-        maxHp=Math.max(1,maxHp/Math.pow(2,oldLv));
+        maxHp=hpWithoutVitality;
         playerHp=Math.min(playerHp,maxHp);
-        levelMaxHpFactor=1
       }else if(target==='baseUp'){
         baseAttack/=Math.pow(1.2,oldLv);
         levelBaseUpFactor=1
@@ -2370,7 +2379,7 @@ document.addEventListener('touchstart',unlockAudio,{passive:true,once:true});
 document.addEventListener('pointerdown',unlockAudio,{passive:true,once:true});
 
 document.addEventListener('keydown',e=>{
-  if(book.open)return;
+  if(book.open||$('tour55')?.open)return;
   if(e.code==='Space' && canMove){
     e.preventDefault();
     if(!e.repeat)togglePause();
@@ -2462,6 +2471,39 @@ new MutationObserver(records=>{
 #learn{width:100%;margin-top:10px;font-weight:bold}
 #lesson small{color:#bcc9d6}
 </style>
+<style>
+html.touring,html.touring body{overflow:hidden}
+.touring .wrap{transform-origin:0 0}
+.touring #langBtn{visibility:hidden}
+#tour55{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0;background:transparent;color:#f7faff;overflow:hidden}
+.touring #log{font-size:0}
+.touring #log::before{content:attr(data-example);font-size:12px}
+#tour55::backdrop{background:transparent}
+#tourSpot{position:absolute;border-radius:14px;border:2px solid #fff1ad;box-shadow:0 0 18px 2px #ffbd4299,0 0 0 200vmax #030916cb,inset 0 0 12px #ffcd4538;pointer-events:none}
+#tourThread{position:absolute;height:1.5px;background:#ffed9e;transform-origin:left center;box-shadow:0 0 7px #ffd14a}
+#tourThread:before,#tourThread:after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6cc;box-shadow:0 0 7px #ffd143;top:-2px;left:-3px}
+#tourThread:after{left:auto;right:-3px}
+#tourNote{position:absolute;padding:16px;border:1px solid #efc572;border-radius:9px;background:linear-gradient(140deg,#202b3c,#111924);box-shadow:0 10px 32px #0007;overflow:auto;text-align:left}
+#tour55 button{background:#293649;border:1px solid #52647b;border-radius:7px;color:white;font-size:14px;font-weight:700;min-height:38px;padding:6px 12px;cursor:pointer}
+#tour55 button:focus-visible{outline:2px solid white;outline-offset:2px}
+#tour55 #tourNext{background:#ffcf6d;color:#20190b;border-color:#ffdf91;flex:1}
+#tour55 button:disabled{opacity:.4;cursor:default}
+#tour55 nav,#tourNote footer,#tourNote header{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#tour55 nav{position:absolute;top:8px;left:12px;right:12px}
+#tourNote header{color:#ffda8a;font-size:12px;font-weight:700;letter-spacing:.07em}
+#tourNote h2{font-size:20px;color:white;margin:8px 0 5px;line-height:1.3}
+#tourNote p{font-size:15px;color:#e1e9f4;line-height:1.6;margin:0 0 14px}
+#tour55 #tourSkip{font-size:13px;background:none;color:#c5d3e4;border:0;padding:3px;min-height:32px}
+#tourNote footer{justify-content:flex-end}
+@media(max-width:370px),(max-height:500px){#tourNote{padding:11px}#tourNote p{font-size:14px;line-height:1.45;margin-bottom:8px}#tourNote h2{font-size:17px}#tour55 button{padding:5px 8px}}
+</style>
+<dialog id="tour55" aria-labelledby="tourHeading" aria-describedby="tourText">
+<div id="tourSpot"></div><div id="tourThread"></div>
+<nav><button id="tourLang"></button><button id="tourClose"></button></nav>
+<section id="tourNote"><header><span id="tourCount"></span><button id="tourSkip"></button></header>
+<div aria-live="polite" aria-atomic="true"><h2 id="tourHeading"></h2><p id="tourText"></p></div>
+<footer><button id="tourBack"></button><button id="tourNext"></button></footer></section>
+</dialog>
 <div class="overlay" id="lesson" role="dialog" aria-label="遊び方">
 <div class="modal"><header><span id="lessonStep"></span><button id="exitLesson">タイトルへ</button></header>
 <div id="guide" aria-live="polite"></div></div></div>
@@ -2469,6 +2511,99 @@ new MutationObserver(records=>{
 (()=>{
 const modal=$('lesson'),guide=$('guide');
 let step,cells,touch,chosen;
+const tour=$('tour55'),wrap=document.querySelector('.wrap'),note=$('tourNote');
+let page55=0,restartLabel;
+const screens=[
+ ['.board','盤面','矢印キー・WASD・スワイプでタイルを動かします。同じ数字を重ねると合体し、敵を攻撃します。','Board','Swipe or use the arrow keys or WASD to move the tiles. Merge matching numbers to attack.'],
+ ['.enemy','敵のHP','左が敵の名前、右が残りHPと最大HPです。緑のバーを削り切ると次の階へ進みます。濃い赤は直前に削った分です。','Enemy HP','The enemy’s name is on the left. The numbers show current and maximum HP. Dark red shows recent damage. Empty the green bar to advance.'],
+ ['.comboPanel','コンボと残り時間','左はコンボ数、中央はダメージ倍率です。右の時間と下のバーが尽きる前に合体を続けましょう。時間切れでコンボが1減ります。','Combo and timer','The left number counts combos. The center shows your damage multiplier. Merge before the timer on the right and the bar below run out, or lose one combo.'],
+ ['.playerPanel','自分のHP','左の数値が現在のHP、右が最大HPです。敵の攻撃で減り、0になるとゲームオーバーです。次の階に進むと基本的に全回復します。','Player HP','Current HP is on the left, maximum HP on the right. At zero HP your run ends. Advancing a floor normally restores all HP.'],
+ ['#floor','現在の階層','いま戦っている階です。奇数階ではカードや使い切りスキル、偶数階ではレベルアップスキルを選べます。','Floor','This is your current floor. Odd floors offer cards and one-use skills. Even floors offer level-up skills.'],
+ ['#atk','基礎攻撃力','攻撃の基本は「基礎攻撃力 × 盤面の数字の合計 × コンボ倍率」です。合体に使わなかったタイルも攻撃に役立ちます。','Base attack','Base ATK × the sum of all tiles × the combo multiplier gives your basic damage. Even tiles you did not merge count.'],
+ ['#score','スコア','与えたダメージが加算されます。敵を倒すと、その敵の最大HP分のボーナスも入ります。','Score','Damage dealt adds to your score. Defeating an enemy also awards a bonus equal to its maximum HP.'],
+ ['.skills','獲得スキル','選んだスキルがここに並びます。カードは最大5枚。赤い縁は強化済みのカードで、強化しても枠は増えません。','Skills','Your skills appear here. You can hold five cards. A red border marks an enhanced card. Enhancing one uses no extra slot.'],
+ ['#log','戦闘ログ','敵の行動やスキルの発動を確認できます。数字が変わった理由が気になったら、ここを見てみましょう。','Battle log','Check enemy actions and skill effects here to see what changed on the board.'],
+ ['#pauseBtn','一時停止','考える時間が欲しいときは、ここを押すかスペースキーで一時停止できます。コンボの残り時間も止まります。','Pause','Press this button or the space bar to pause the game and freeze the combo timer.'],
+ ['#restart','リスタート','今の冒険を終了し、タイトルに戻ります。では、練習用の盤面で最初の合体を試しましょう。','Restart','This ends the current run and returns to the title. Now try your first merge on the practice board.']
+];
+function layout55(){
+ if(!tour.open)return;
+ const sel=screens[page55][0],el=sel==='#log'&&desktop.matches?historyPanel:document.querySelector(sel);
+ const target=['#floor','#atk','#score'].includes(sel)?el.parentElement:el;
+ const w=tour.clientWidth,h=tour.clientHeight,top=62,pad=14,gap=42,area=h-top-pad;
+ const clamp=(x,l,r)=>Math.max(l,Math.min(x,r));
+ wrap.style.transform='none';
+ const r=target.getBoundingClientRect(),origin=wrap.getBoundingClientRect();
+ const horizontal=w>=700||w>h*1.23;
+ note.style.width=Math.min(horizontal?w*.45:w-2*pad,364)+'px';
+ note.style.maxHeight=Math.max(80,horizontal?area:area*.56)+'px';
+ const nw=note.offsetWidth,nh=note.offsetHeight;
+ const scale=Math.min(1,(w-2*pad-(horizontal?nw+gap:0))/r.width,(area-(horizontal?0:nh+gap))/r.height);
+ const tw=r.width*scale,th=r.height*scale;
+ let x=clamp(r.left,pad,w-pad-tw),y=clamp(r.top,top,h-pad-th),nx,ny,ax,ay,bx,by;
+ if(horizontal){
+   const left=r.left+r.width/2<w/2;
+   x=left?Math.min(x,w-pad-nw-gap-tw):Math.max(x,pad+nw+gap);
+   nx=left?x+tw+gap:x-gap-nw;
+   ny=clamp(y+th/2-nh/2,top,h-pad-nh);
+   ax=left?x+tw+3:x-3;ay=y+th/2;bx=left?nx:nx+nw;by=clamp(ay,ny+18,ny+nh-18);
+ }else{
+   const above=r.top+r.height/2>top+area/2;
+   y=above?Math.max(y,top+nh+gap):Math.min(y,h-pad-nh-gap-th);
+   ny=above?y-nh-gap:y+th+gap;nx=clamp(x+tw/2-nw/2,pad,w-pad-nw);
+   ax=x+tw/2;ay=above?y-3:y+th+3;bx=clamp(ax,nx+16,nx+nw-16);by=above?ny+nh:ny;
+ }
+ const dx=x-origin.left-(r.left-origin.left)*scale,dy=y-origin.top-(r.top-origin.top)*scale;
+ wrap.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+ const place=(node,l,t)=>Object.assign(node.style,{left:l+'px',top:t+'px'});
+ place(note,nx,ny);place($('tourSpot'),x-3,y-3);place($('tourThread'),ax,ay);
+ Object.assign($('tourSpot').style,{width:tw+6+'px',height:th+6+'px'});
+ Object.assign($('tourThread').style,{width:Math.hypot(bx-ax,by-ay)+'px',transform:'rotate('+Math.atan2(by-ay,bx-ax)+'rad)'});
+}
+function show55(){
+ const en=currentLang==='en',item=screens[page55],last=page55===screens.length-1;
+ $('tourLang').textContent=en?'日本語':'English';
+ $('tourClose').textContent=en?'Title':'タイトルへ';
+ $('tourCount').textContent=(en?'SCREEN ':'画面の見方　')+(page55+1)+' / '+screens.length;
+ $('tourHeading').textContent=item[en?3:1];$('tourText').textContent=item[en?4:2];
+ $('tourSkip').textContent=en?'Skip to practice':'練習へスキップ';$('tourSkip').hidden=last;
+ $('tourBack').textContent=en?'Back':'戻る';$('tourBack').disabled=!page55;
+ $('tourNext').textContent=last?(en?'Practice →':'練習へ →'):(en?'Next →':'次へ →');
+ $('combo').textContent='2';$('mult').textContent='×1.08';$('timer').textContent='1.3s';$('comboFill').style.width='66%';
+ $('skillList').innerHTML='<span class="badge gold enhanced">'+skillName('狂戦士')+'</span><span class="badge blue">'+skillName('コンボ延長')+' Lv1</span>';
+ const example=en?'Example · Merged two 2s into a 4.':'例　2 と 2 が合体して 4 になった！';
+ let row=historyPanel.querySelector('.tourRow');
+ if(!row){row=document.createElement('div');row.className='tourRow';historyPanel.firstChild.after(row)}
+ row.textContent=example;$('log').dataset.example=example;
+ $('restart').textContent=en?'↻ Restart':'↻ リスタート';
+ note.scrollTop=0;layout55();
+}
+function tourStart(){
+ restartLabel=$('restart').textContent;$('start').style.display='none';page55=0;document.documentElement.classList.add('touring');
+ tour.showModal();show55();$('tourNext').focus({preventScroll:true});
+}
+function tourEnd(practice){
+ tour.close();document.documentElement.classList.remove('touring');wrap.style.removeProperty('transform');
+ historyPanel.querySelector('.tourRow')?.remove();delete $('log').dataset.example;
+ $('restart').textContent=restartLabel;renderSkills();updateComboDisplay();refreshTimer();
+ if(practice)openLesson();else closeLesson();
+}
+function advance55(dir){
+ if(page55+dir>=screens.length)return tourEnd(true);
+ page55=Math.max(0,page55+dir);show55();
+ if(document.activeElement.disabled)$('tourNext').focus({preventScroll:true});
+}
+$('tourLang').onclick=()=>$('langBtn').click();
+$('tourNext').onclick=()=>advance55(1);$('tourBack').onclick=()=>advance55(-1);
+$('tourClose').onclick=()=>tourEnd(false);$('tourSkip').onclick=()=>tourEnd(true);
+tour.oncancel=e=>{e.preventDefault();tourEnd(false)};
+tour.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();if(!e.repeat)advance55(e.key==='ArrowRight'?1:-1);
+});
+window.addEventListener('resize',()=>{if(tour.open)requestAnimationFrame(layout55)});
+desktop.addEventListener('change',()=>{if(tour.open)requestAnimationFrame(layout55)});
+
 function localize(){
  const en=currentLang==='en';
  $('learn').textContent=en?'Tutorial':'チュートリアル';
@@ -2476,6 +2611,7 @@ function localize(){
  modal.setAttribute('aria-label',en?'Tutorial':'遊び方');
  side.setAttribute('aria-label',en?'Player information':'プレイヤー情報');
  historyPanel.firstChild.textContent=en?'BATTLE LOG':'戦闘ログ';
+ if(tour.open)show55();
  if(modal.style.display==='flex')draw();
 }
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -2487,7 +2623,7 @@ function openLesson(){
 function closeLesson(){
  modal.style.display='none';$('start').style.display='flex';$('learn').focus();
 }
-$('learn').onclick=openLesson;$('exitLesson').onclick=closeLesson;
+$('learn').onclick=tourStart;$('exitLesson').onclick=closeLesson;
 function draw(){
  const en=currentLang==='en';
 
@@ -2496,7 +2632,7 @@ function draw(){
  else 
  $('lessonStep').textContent=['01 / 03　合体と攻撃','02 / 03　コンボ','03 / 03　スキル選択','練習クリア'][step];
  if(step<2){
-if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?38:40)+'/40</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
+if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
  $('practice').innerHTML=cells.map((v,i)=>'<div class="tile t'+v+([0,step?4:1].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('');
  $('tryMove').onclick=()=>attempt(step?'up':'left');
  $('tryMove').focus({preventScroll:true});
