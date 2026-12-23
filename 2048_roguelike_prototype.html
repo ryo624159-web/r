@@ -234,6 +234,14 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 #board{z-index:0}
 body{overflow-x:clip}
 #flames{position:absolute;pointer-events:none;inset:-54px;width:calc(100% + 108px);height:calc(100% + 108px);z-index:2}
+/* Keep the fire layer inside the centered mobile viewport, even during shake. */
+@media(max-width:819.98px){
+ #flames{
+   --side:min(54px,calc(50vw - 50% - 5px));
+   left:calc(0px - var(--side));right:auto;
+   width:calc(100% + var(--side) + var(--side));
+ }
+}
 body.dependent{animation:pulseBg 2.1s infinite}
 @keyframes pulseBg{0%,38%,100%{background-color:#0d1117}12%,26%{background-color:#1c1621}18%{background-color:#11131b}}
 body.heroic::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 38px #f22a38aa,inset 0 0 7px #ff4034;animation:heroWave 2.4s ease-in-out infinite alternate}
@@ -242,14 +250,19 @@ body.cornered #playerHpFill{background:#fa394a}
 body.cornered .playerPanel{animation:dangerBeat 1.4s ease-in-out infinite}
 @keyframes dangerBeat{0%,38%,100%{scale:1}12%,25%{scale:1.015;box-shadow:0 0 13px #f43d5355;border-color:#de4856}18%{scale:1}}
 .prism .boardShell::after,.lucky .comboPanel::after{content:"";pointer-events:none;position:absolute;inset:-2px;z-index:3;border-radius:17px;padding:4px;background:linear-gradient(120deg,#ff4056,#ffcf36,#73ff7c,#36eafa,#6e74ff,#ff47df,#ff4056) 0 0/240% 100%;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:prismatic 2s linear infinite alternate}
-.lucky #combo{
+.luckBlue{--luckColor:#62caff}
+.luckRed{--luckColor:#ff6969}
+.luckGold{--luckColor:#ffda54}
+:is(.luckBlue,.luckRed,.luckGold) .comboReadout{color:var(--luckColor);text-shadow:0 0 8px color-mix(in srgb,var(--luckColor) 42%,transparent)}
+:is(.luckBlue,.luckRed,.luckGold) .comboPanel{box-shadow:inset 0 0 0 2px var(--luckColor),0 0 10px color-mix(in srgb,var(--luckColor) 30%,transparent)}
+.lucky .comboReadout{
  display:inline-block;color:#fff285;
  background:linear-gradient(115deg,#ff8595,#ffde64,#8bff9c,#67eaff,#b9a0ff,#ff85e8,#ff8595) 0 50% / 165% 100%;
  -webkit-background-clip:text;background-clip:text;
  filter:drop-shadow(0 0 4px #b392ff88);
 }
-@supports (background-clip:text) or (-webkit-background-clip:text){.lucky #combo{color:transparent}}
-@media(prefers-reduced-motion:no-preference){.lucky #combo{animation:comboSpectrum 1.45s ease-in-out infinite alternate}}
+@supports (background-clip:text) or (-webkit-background-clip:text){.lucky .comboReadout{color:transparent}}
+@media(prefers-reduced-motion:no-preference){.lucky .comboReadout{animation:comboSpectrum 1.45s ease-in-out infinite alternate}}
 @keyframes comboSpectrum{to{background-position:100% 50%}}
 .lucky .comboPanel{box-shadow:0 0 14px #9e71ffa6}
 @keyframes prismatic{to{background-position:100% 0}}
@@ -336,7 +349,7 @@ body:has(#archive[open]){overflow:hidden}
 <h1>2048 ROGUELIKE</h1>
 <div class="stats"><div class="card"><div class="label">FLOOR</div><div class="value" id="floor">1</div></div><div class="card"><div class="label">BASE ATK</div><div class="value" id="atk">5</div></div><div class="card"><div class="label">SCORE</div><div class="value" id="score">0</div></div></div>
 <div class="panel enemy"><div class="enemyTop"><span id="enemyName"></span><span id="enemyText"></span></div><div class="hpbar"><div id="hpTrail"></div><div class="hp" id="enemyHp"></div></div></div>
-<div class="panel comboPanel"><div class="comboHeader"><span>COMBO <span class="comboNum" id="combo">0</span></span><span class="mult" id="mult">×1.00</span><span id="timer">-</span></div><div class="comboBar"><div class="comboFill" id="comboFill"></div></div></div>
+<div class="panel comboPanel"><div class="comboHeader"><span class="comboReadout">COMBO <span class="comboNum" id="combo">0</span></span><span class="mult" id="mult">×1.00</span><span id="timer">-</span></div><div class="comboBar"><div class="comboFill" id="comboFill"></div></div></div>
 <div class="boardShell"><div class="board" id="board"></div><div class="damageStage" id="damageStage"></div></div>
 <div class="playerDamageStage" id="playerDamageStage"></div>
 <div class="panel playerPanel"><div class="playerTop"><span>PLAYER HP</span><span id="playerHp"></span></div><div class="playerHpBar"><div class="playerHpFill" id="playerHpFill"></div></div></div>
@@ -346,6 +359,16 @@ body:has(#archive[open]){overflow:hidden}
 <div class="help">Mobile: Swipe　PC: Arrow keys / WASD / Space to pause</div>
 </div>
 
+<style>
+#skillList button.badge{color:white;cursor:pointer;touch-action:manipulation;border:1px solid #ffffff27;line-height:1.45}
+#skillList button.enhanced{border-color:#ff6374}
+#skillList button:is(:hover,:focus-visible,[aria-expanded=true]){outline:2px solid #ffdb84;outline-offset:1px}
+#skillInfo{position:fixed;z-index:9;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:13px 15px;text-align:left;background:#19222f;border:1px solid #64748b;border-radius:13px;color:#f4f7fb;font-size:14px;line-height:1.55;box-shadow:0 10px 35px #0009;pointer-events:none;overflow-wrap:anywhere}
+#skillInfo b{display:block;color:#ffdb84;font-size:16px;margin-bottom:5px}
+#skillInfo div{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff30;color:#ffb9bf}
+#skillInfo small{display:block;color:#9ed6ff;margin-top:6px;font-size:13px}
+</style>
+<aside id="skillInfo" role="tooltip" hidden></aside>
 <div class="overlay" id="start"><div class="modal"><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button id="learn">チュートリアル</button><button class="bookBtn" id="bookStart">実績・図鑑</button></div></div>
 <div class="overlay" id="upgrade"><div class="modal"><h2>LEVEL UP!</h2><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
 <div class="overlay" id="discard"><div class="modal"><h2>カード枠が満杯</h2><div>新しいカードを得るため、捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
@@ -366,17 +389,17 @@ overreaction:['破壊的反応を観測','Destructive reaction detected.','発�
 multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','増殖前に最小値のタイルをすべて2倍にする。','Double all minimum-value tiles before copying them.'],
 dependence:['もっと……もっと！','More… more!','発動時に基礎攻撃力がさらに1%上昇。コンボ受付時間の減少量が半減。','Gain another 1% base ATK per trigger. Halve the combo timer penalty.'],
 embryo:['膨れ上がった細胞はあなたの傷をも治す','Swelling cells mend your wounds.','発動時にコンボ数×コンボ倍率分のHPを回復。','Heal for combo count × combo multiplier on activation.'],
-blessing:['あいつにも同じ痛みを','Let them feel it too.','毎ターンの自傷が最大HPの4%に増加。敵も毎ターン最大HPの2%を失う。','Self-damage rises to 4% of max HP per turn. Enemies lose 2% of their max HP each turn.'],
+blessing:['あいつにも同じ痛みを','Let them feel it too.','さらに毎ターン、敵に敵の最大HPの2%のダメージを与える。','Each turn, the enemy also loses 2% of its Max HP.'],
 backwater:['もっと追い込め','Push me further.','戦闘開始時のHPが10%に。敵から受けるダメージを通常の30%に軽減。','Start battles at 10% HP. Take 30% of normal enemy damage.'],
 emperor:['朕が国家なり','I am the state.','最大値と同じタイルでも発動。対象を1枚作るごとに盤面の合計値を基礎攻撃力に加算。','Matching the maximum also triggers the effect. Add the board total to base ATK per qualifying tile.'],
 grudge:['募る','It festers.','受けたダメージを基礎攻撃力に加算。','Add damage taken to base ATK.'],
 hunger:['飢餓の民よ','O starving masses.','与ダメージの倍率が空きマスの数×0.4になる。','Damage multiplier becomes the number of empty spaces × 0.4.'],
-mummy:['ミイラ取り','Into the tomb.','移動後、同じ数字のタイルを1組自動で合体させ、通常の合体と同じくタイルを1枚生成する。追加攻撃は発生しない。','After moving, automatically merge one matching pair and spawn a tile as for a normal merge. No extra attack.'],
+mummy:['ミイラ取り','Into the tomb.','移動後、同じ数字を1組自動合体。自動合体だけでも、通常合体と同時でも、撃破時を除き生成は合計1枚。自動合体による追加攻撃はない。','Auto-merge one matching pair after moving. Except on defeating an enemy, spawn just one tile per turn with any merges, even if only the auto-merge occurs. No extra attack.'],
 greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.03倍にする。','Consume one more tile per trigger for an additional 1.03× combo multiplier.'],
-accumulation:['溜めて溜めて放つ','Charge, charge, release.','攻撃せずに移動するたび、次の攻撃が2倍、3倍、4倍…と強くなる。','Each consecutive move without attacking boosts the next attack to 2×, 3×, 4× and so on.'],
+accumulation:['溜めて溜めて放つ','Charge, charge, release.','攻撃せずに移動するたび、次の攻撃が2倍、4倍、8倍…と強くなる。','Each consecutive move without attacking boosts the next attack to 2×, 4×, 8× and so on.'],
 gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率をそれぞれ2乗し、0.01倍・0.25倍・1倍・4倍・9倍に変更。','Square each multiplier. Possible rolls become 0.01×, 0.25×, 1×, 4× and 9×.'],
 colored:['苦行の果てにあなたは大いなる力を手に入れた','From hardship comes great power.','被ダメージの固定を解除。与ダメージが常に10倍に。','Remove the fixed incoming damage effect. Always deal 10× damage.'],
-extraction:['抽出中……','Extracting…','タイルが出現するターンの与ダメージが1.5倍に。','Deal 1.5× damage on tile-spawn turns.'],
+extraction:['抽出中……','Extracting…','タイルの生成予定ターンは与ダメージ1.5倍。撃破時も適用。','Deal 1.5× damage on scheduled spawn turns, including lethal hits.'],
 hero:['勇ましく、美しい','Brave and beautiful.','毎ターン、基礎攻撃力が1%上昇。','Gain 1% base ATK each turn.']
 };
 let offers=null,charge=0,spreadPending=false,armed=false;
@@ -579,16 +602,26 @@ function sacrificeFx(i){
 function rebirth(){
  noise(.65,390,.095,true);[523,659,784].forEach(hz=>setTimeout(()=>soft(hz,.65),320));
  if(!motionOK())return;
- vortex();document.querySelector('.wrap').animate?.([{},{transform:'rotate(18deg) scale(.8)',offset:.2},{transform:'rotate(120deg) scale(.24)',offset:.4},{transform:'none',offset:.52},{}],1100);
+ const mobile=matchMedia('(max-width:819.98px), (pointer:coarse)').matches;
+ const target=mobile?$('board'):document.querySelector('.wrap');
+ const rect=target.getBoundingClientRect();
+ const cx=mobile?rect.left+rect.width/2:innerWidth/2;
+ const cy=mobile?rect.top+rect.height/2:innerHeight/2;
+ // On phones, keep the rotating square inside the board footprint.
+ vortex(target);
+ target.animate?.([{transform:'rotate(0deg) scale(1)'},{transform:mobile?'rotate(18deg) scale(.70)':'rotate(18deg) scale(.8)',offset:.2},{transform:'rotate(120deg) scale(.24)',offset:.4},
+ ...(mobile?[{transform:'rotate(45deg) scale(.65)',offset:.48},{transform:'rotate(18deg) scale(.75)',offset:.505}]:[]),
+ {transform:'none',offset:.52},{}],1100);
  transient(0,0,'width:100vw;height:100dvh;z-index:100010;background:#fff',[{opacity:0},{opacity:1,offset:.36},{opacity:1,offset:.55},{opacity:0}],1150);
- transient(innerWidth/2,innerHeight/2,'margin:-85vmax;width:170vmax;height:170vmax;border-radius:50%;background:repeating-conic-gradient(#fff0 0deg,#fff7ad 16deg,#fff0 38deg);filter:blur(15px);z-index:100009',[{opacity:0,transform:'rotate(0) scale(.4)'},{opacity:.85,offset:.45},{opacity:0,transform:'rotate(245deg) scale(1)'}],850)
+ transient(cx,cy,'margin:-85vmax;width:170vmax;height:170vmax;border-radius:50%;background:repeating-conic-gradient(#fff0 0deg,#fff7ad 16deg,#fff0 38deg);filter:blur(15px);z-index:100009',[{opacity:0,transform:'rotate(0) scale(.4)'},{opacity:.85,offset:.45},{opacity:0,transform:'rotate(245deg) scale(1)'}],850)
 }
 let flameCanvas,fireFrame=0,fireLast=0;
 function syncFx(){
  const c=document.body.classList;
  c.toggle('dependent',!!up('dependence'));c.toggle('heroic',!!up('hero'));
  c.toggle('cornered',!!up('backwater'));c.toggle('prism',!!up('colored'));
- c.toggle('lucky',!!up('gambler')&&combo>=20);
+ const luckTier=!up('gambler') ? 0 : combo>=30 ? 4 : combo>=20 ? 3 : combo>=10 ? 2 : combo>=5 ? 1 : 0;
+ ['luckBlue','luckRed','luckGold','lucky'].forEach((name,i)=>c.toggle(name,luckTier===i+1));
  $('atk').parentElement.classList.toggle('grudgeMist',!!up('grudge'));
  if(!fireFrame&&motionOK()&&(charge||up('berserker')))fireFrame=requestAnimationFrame(fire);
 }
@@ -607,7 +640,7 @@ function fire(t){
  if(!w||!h)return;
  if(w!==flameCanvas.width||h!==flameCanvas.height){flameCanvas.width=w;flameCanvas.height=h}
  const ctx=flameCanvas.getContext('2d');ctx.clearRect(0,0,w,h);
- const a=w/2-54,b=h/2-54,clock=t*.0035;
+ const a=flameCanvas.parentElement.clientWidth/2,b=h/2-54,clock=t*.0035;
  ctx.save();ctx.translate(w/2,h/2);
  // A single closed contour with rounded corners, flowing ridges and a hotter core.
  const heat=[0,12,19,24,29,35][blue];
@@ -639,7 +672,7 @@ function fire(t){
  ctx.restore();
 }
 // Radial displacement rotates inner pixels more than the perimeter.
-function vortex(){
+function vortex(wrap){
  if(!document.createElementNS)return;
  const size=128,c=document.createElement('canvas');c.width=c.height=size;
  const g=c.getContext('2d');if(!g)return;
@@ -658,7 +691,7 @@ function vortex(){
  const key='swirl'+Math.round(performance.now());
  fx.innerHTML='<filter id="'+key+'" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="'+c.toDataURL()+'" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" from="0" to="1" dur="0.39s" fill="freeze"/></feDisplacementMap></filter>';
  document.body.append(fx);
- const wrap=document.querySelector('.wrap');wrap.style.filter='url(#'+key+')';
+ wrap.style.filter='url(#'+key+')';
  fx.querySelector('animate')?.beginElement?.();
  setTimeout(()=>{if(wrap.style.filter.includes(key))wrap.style.filter='';fx.remove()},460)
 }
@@ -682,12 +715,12 @@ const LANG={
     '増殖':['Multiplication','After choosing or skipping a skill, create up to 3 copies of the current smallest tile in random empty spaces.'],
     '依存':['Dependence','During a Combo, Base Attack increases by 6 each turn. The Combo timer is slightly reduced.'],
     '胚':['Embryo','Increase Combo by the number of merges made in one turn. The Combo timer increases whenever a skill activates.'],
-    '呪福':['Cursed Blessing','Increase Base Attack by 6% every turn, taking damage equal to 2% of Max HP each time.'],
+    '呪福':['Cursed Blessing','Each turn, gain 3% Base Attack and take damage equal to 3% of your Max HP.'],
     '背水':['Last Stand','Start each battle with half HP. Damage dealt is multiplied by Max HP ÷ Current HP ÷ 2.'],
     '帝王':['Emperor','Add the updated maximum tile value on the board to Base Attack whenever the maximum increases.'],
     '恨み':['Grudge','Increase Base Attack by 1% whenever you take damage.'],
     '空腹':['Hunger','Multiply damage dealt by the number of empty spaces ×0.25.'],
-    'ミイラ':['Mummy','Deal 2× damage. Tiles are generated only when a merge occurs. If no merge is possible, generate a tile with the minimum value on the board.'],
+    'ミイラ':['Mummy','Deal 2× damage. Except on defeating an enemy, spawn one tile per turn with merges, regardless of the number of pairs. If no merge occurs and none is available, spawn one minimum tile.'],
     '強欲':['Greed','Destroy tiles exceeding the maximum tile value at acquisition, then multiply the Combo multiplier by 1.03.'],
     '蓄積':['Accumulation','Increase Base Attack by 1% on turns when you do not attack.'],
     'ギャンブラー':['Gambler','Multiply damage dealt by a random value from 0.1× to 3×. Higher Combo makes larger multipliers more likely.'],
@@ -808,12 +841,12 @@ const defs=[
 ['増殖','スキル選択後（スキップ時も含む）、その時点の最小タイルを空きマスに最大3枚生成。','multiplication','card'],
 ['依存','コンボ中、毎ターン基礎攻撃力+6。コンボ受付時間微減。','dependence','card'],
 ['胚','1ターンの合体数だけコンボ増加。スキルが発動するたびコンボ受付時間増加。','embryo','card'],
-['呪福','毎ターン基礎攻撃力を6%上昇し、その度に最大体力の2%のダメージを受ける。','blessing','card'],
+['呪福','毎ターン基礎攻撃力が3%上昇し、最大HPの3%のダメージを受ける。','blessing','card'],
 ['背水','戦闘開始時、HPを半分にする。与えるダメージを最大HP÷現在HP÷2倍する。','backwater','card'],
 ['帝王','盤面の最大値を基礎攻撃力に加算する。','emperor','card'],
 ['恨み','ダメージを受けるたび基礎攻撃力1%上昇。','grudge','card'],
 ['空腹','与えるダメージを空きマスの数×0.25倍にする。','hunger','card'],
-['ミイラ','与えるダメージ2倍。合体したときにしかタイルが生成されなくなる。合体できないターンは盤面の最小タイルを生成。','mummy','card'],
+['ミイラ','与えるダメージ2倍。撃破時を除き、何組合体しても生成は1ターンに1枚。合体せず、合体可能な組もないときは最小タイルを1枚生成。','mummy','card'],
 ['強欲','習得時の最大タイルを超えたタイルを消し、コンボ倍率を1.03倍する。','greed','card'],
 ['蓄積','攻撃しなかったターン、基礎攻撃力1%上昇。','accumulation','card'],
 ['ギャンブラー','与えるダメージを0.1倍から3倍にする。コンボが多いほど高い倍率が出やすくなる','gambler','card'],
@@ -853,14 +886,9 @@ function spawnCandidates(){
     .filter(v=>v>minSpawnValue);
   if(skills.chaos&&boardValues.length)return boardValues;
 
-  let normalBase=[2,2,2,2,2,2,2,2,2,4];
-  let normal=normalBase
-    .map(v=>skills.extraction?v*4:v)
-    .filter(v=>v>minSpawnValue);
-
-  if(normal.length)return normal;
-  if(skills.ouroboros&&minSpawnValue>0)return [minSpawnValue*2];
-  return normal
+  // 抽出とウロボロスの下限を反映した後も、最小値とその2倍を9対1で抽選する。
+  const minimum=Math.max(skills.extraction?8:2,minSpawnValue*2);
+  return [...Array(9).fill(minimum),minimum*2]
 }
 
 function spawnTileAt(i){
@@ -1306,27 +1334,62 @@ function render(){
   refreshTimer();
 }
 
+let detailTarget=null,pinnedSkill=null;
+function closeSkillInfo(){
+ if(detailTarget){
+   detailTarget.setAttribute('aria-expanded','false');
+   detailTarget.removeAttribute('aria-describedby');
+ }
+ detailTarget=pinnedSkill=null;
+ $('skillInfo').hidden=true;
+}
+function displaySkillInfo(btn,x,pin=false){
+ closeSkillInfo();
+ const tip=$('skillInfo'),id=x[2],en=currentLang==='en';
+ detailTarget=btn;
+ if(pin)pinnedSkill=btn;
+ btn.setAttribute('aria-expanded','true');
+ btn.setAttribute('aria-describedby','skillInfo');
+ tip.innerHTML='';
+ function line(tag,str){const el=document.createElement(tag);el.textContent=str;tip.appendChild(el)}
+ line('b',btn.textContent);
+ line('span',skillDesc(x[0]));
+ if(up(id))line('div',(en?'Enhanced · ':'強化効果　')+upgrades[id][en?3:2]);
+ if(id==='greed')line('small',(en?'Threshold ':'基準値 ')+fmt(greedRecord)+'　×'+greedMultiplier.toFixed(2));
+ if(id==='accumulation'&&up(id))line('small',(en?'Next attack ':'次の攻撃 ')+ '×'+fmt(2**charge));
+ tip.hidden=false;
+ const a=btn.getBoundingClientRect(),r=tip.getBoundingClientRect();
+ tip.style.left=Math.max(12,Math.min(innerWidth-r.width-12,a.left+(a.width-r.width)/2))+'px';
+ tip.style.top=Math.max(8,Math.min(innerHeight-r.height-8,a.top>=r.height+10?a.top-r.height-9:a.bottom+9))+'px';
+}
+document.addEventListener('pointerdown',e=>{if(detailTarget&&e.target!==detailTarget)closeSkillInfo()},true);
+document.addEventListener('keydown',e=>{if(detailTarget&&(e.key==='Escape'||e.key===' ')) {e.preventDefault();e.stopImmediatePropagation();closeSkillInfo()}},true);
+document.addEventListener('scroll',closeSkillInfo,true);
+window.addEventListener('resize',closeSkillInfo);
 function renderSkills(){
-  let box=$('skillList');
+  closeSkillInfo();
+  const box=$('skillList');
   box.innerHTML='';
-  let arr=defs.filter(x=>owned(x[2]));
+  const arr=defs.filter(x=>owned(x[2]));
   if(!arr.length){
-    box.innerHTML=`<span style="color:#777;font-size:11px">${currentLang==='en'?LANG.ui.none:'なし'}</span>`;
+    box.innerHTML='<span style="color:#999;font-size:11px">'+(currentLang==='en'?LANG.ui.none:'なし')+'</span>';
     return
   }
   arr.forEach(x=>{
-    let d=document.createElement('span');
+    const d=document.createElement('button');
+    d.type='button';
     d.className='badge '+(x[3]==='level'?'blue':x[3]==='repeat'?'green':'gold');
-    d.textContent=skillName(x[0])+(x[3]==='level'?` Lv${level(x[2])}`:'');
-    d.title=skillDesc(x[0]);
-    if(up(x[2])){
-      d.classList.add('enhanced');
-      const data=upgrades[x[2]];d.title=data[currentLang==='en'?3:2]+' 「'+data[currentLang==='en'?1:0]+'」';
-    }
+    d.textContent=skillName(x[0])+(x[3]==='level'?' Lv'+level(x[2]):'');
+    if(up(x[2]))d.classList.add('enhanced');
+    d.setAttribute('aria-expanded','false');
+    d.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinnedSkill)displaySkillInfo(d,x)};
+    d.onpointerleave=()=>{if(detailTarget===d&&!pinnedSkill)closeSkillInfo()};
+    d.onfocus=()=>{if(d.matches(':focus-visible'))displaySkillInfo(d,x)};
+    d.onblur=()=>{if(detailTarget===d)closeSkillInfo()};
+    d.onclick=()=>{if(pinnedSkill===d)closeSkillInfo();else displaySkillInfo(d,x,true)};
     box.appendChild(d)
   })
 }
-
 function timeLimit(){
   let t=1900+skills.comboTime*300-Math.max(0,combo-1)*240-(up('dependence')?5:skills.dependence*10)-skills.gambler*30;
   if(skills.magician)t*=.4;
@@ -1659,7 +1722,7 @@ function move(dir){
   const merges=turnNewTiles.slice();
   best('tile',Math.max(...board));
   crown(g,Math.max(...before));
-  const mummyMerges=g.length+(up('mummy')&&autoPair()?1:0);
+  const autoMerged=up('mummy') && autoPair();
   recordRaised(before);
 
   if(mageTarget>=0){
@@ -1711,7 +1774,7 @@ function move(dir){
     if(skills.mummy)damage*=2;
     if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?3:2;
     if(up('colored'))damage*=10;
-    if(up('accumulation'))damage*=1+charge;
+    if(up('accumulation'))damage*=2**charge;
     charge=0;
     if(armed)damage*=1.5;
     if(skills.backwater)damage*=maxHp/Math.max(1,playerHp)/2;
@@ -1787,10 +1850,15 @@ function move(dir){
     setLog('スライド！','Slide!')
   }
 
-  if(!skills.mummy){
+  // Reserve the extraction cycle, but skip the end-of-turn spawn on a kill.
+  const drainThisTurn=up('blessing')?Math.ceil(enemy.maxHp*.02):0;
+  const lethalTurn=enemy.hp<=drainThisTurn;
+  if(lethalTurn){
+    if(!skills.mummy)spawnCount+=skills.chaos?2:1;
+  }else if(!skills.mummy){
     addRandom()
-  }else if(mummyMerges){
-    for(let z=0;z<mummyMerges;z++)addMummyMergeTile()
+  }else if(g.length || autoMerged){
+    addMummyMergeTile()
   }else if(!canMerge()){
     spawnMummyMinTile()
   }
@@ -1799,7 +1867,7 @@ function move(dir){
 
   if(!g.length)triggerGreed();
 
-  if(ensureBoardNotEmpty()){
+  if(!lethalTurn&&ensureBoardNotEmpty()){
     processEmperor();
     setLog('盤面が空になったため、通常の出現ルールで数字を配置！','The board was cleared, so tiles were spawned using the normal rules!')
   }
@@ -1812,9 +1880,9 @@ function move(dir){
 
   if(up('hero'))baseAttack*=1.01;
   if(up('blessing')){
-    baseAttack*=1.06;
-    hurt(Math.ceil(maxHp*.04),false);
-    if(enemy.hp>0){const drain=Math.ceil(enemy.maxHp*.02);best('hit',drain);enemy.hp-=drain;curseFlash()}
+    baseAttack*=1.03;
+    hurt(Math.ceil(maxHp*.03),false);
+    if(enemy.hp>0){const drain=drainThisTurn;best('hit',drain);enemy.hp-=drain;curseFlash()}
     if(playerHp<=0){paintMove();gameOver();return}
   }
   if(up('hero'))heroBonus+=.01;
@@ -1833,8 +1901,8 @@ function move(dir){
   if(skills.hero&&!up('hero'))heroBonus+=.01;
 
   if(playerHp>0&&skills.blessing&&!up('blessing')){
-    baseAttack*=1.06;
-    hurt(Math.max(1,Math.ceil(maxHp*0.02)),false);
+    baseAttack*=1.03;
+    hurt(Math.max(1,Math.ceil(maxHp*0.03)),false);
   }
 
   if(isDead()&&!rescue())gameOver();else if(canMove)prime();
@@ -1948,7 +2016,7 @@ function win(){
     return
   }
 
-  if(triggerGreed()&&board.every(v=>v===0))ensureBoardNotEmpty();
+  triggerGreed();
 
   if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
     render();
@@ -1962,6 +2030,7 @@ function win(){
   playerHp=maxHp;
   skills.chaos=false;
   spawnEnemy();
+  if(ensureBoardNotEmpty())processEmperor();
 
   canMove=false;
 
@@ -2221,30 +2290,10 @@ function available(){
     if(floor%2===0&&x[3]!=='level')return false;
     if(x[3]==='card'&&up(x[2]))return false;
 
-    // 強欲の基準値の1/2と1/4が通常生成可能になったら、
-    // ウロボロス自体をスキル候補から除外する。
-    if(x[2]==='ouroboros'){
-      let normalBase=[2,2,2,2,2,2,2,2,2,4];
-
-      // 現在の通常生成で、実際に出現可能な値だけを取得
-      let ordinaryGeneratedValues=new Set(
-        normalBase
-          .map(v=>skills.extraction?v*4:v)
-          .filter(v=>v>minSpawnValue)
-      );
-
-      let greedBase=greedRecord;
-      let greedHalf=greedBase/2;
-      let greedQuarter=greedBase/4;
-
-      // 強欲の基準値の1/2と1/4の両方が
-      // 現在の通常生成で実際に出現可能な場合のみ
-      // ウロボロスを候補から除外する
-      let blockOuroboros=skills.greed&&greedBase>0
-        &&ordinaryGeneratedValues.has(greedHalf)
-        &&ordinaryGeneratedValues.has(greedQuarter);
-
-      if(blockOuroboros)return false;
+    // 強欲の基準値の半分に達したら、ウロボロスを候補から外す。
+    if(x[2]==='ouroboros'&&skills.greed&&greedRecord>0){
+      const candidates=spawnCandidates();
+      if(candidates.length&&Math.min(...candidates)>=greedRecord/2)return false;
     }
 
     return true
@@ -2379,7 +2428,7 @@ document.addEventListener('touchstart',unlockAudio,{passive:true,once:true});
 document.addEventListener('pointerdown',unlockAudio,{passive:true,once:true});
 
 document.addEventListener('keydown',e=>{
-  if(book.open||$('tour55')?.open)return;
+  if(book.open||$('tour55')?.open||e.target.closest?.('#skillList')&&e.code==='Space')return;
   if(e.code==='Space' && canMove){
     e.preventDefault();
     if(!e.repeat)togglePause();
