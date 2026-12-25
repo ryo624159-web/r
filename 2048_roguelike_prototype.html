@@ -132,12 +132,16 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 .damageStage{position:absolute;inset:0;width:100%;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:5;overflow:hidden}
 .playerDamageStage{height:58px;width:100%;position:relative;display:flex;justify-content:center;align-items:center;pointer-events:none;overflow:hidden}
 
-#board.envy92{background-image:linear-gradient(to top,#8e1747 0%,#ef477d var(--envy),transparent var(--envy));transition:box-shadow .16s;position:relative}
-#board.envy92::before{content:'';position:absolute;z-index:2;pointer-events:none;left:8px;right:8px;bottom:calc(var(--envy) - 5px);height:11px;background:radial-gradient(12px 7px at 12px 7px,#ff9fbe 96%,transparent 100%) 0 0/24px 11px repeat-x;filter:drop-shadow(0 0 5px #ff5b91);animation:envyWave94 .85s ease-in-out infinite alternate}
-#board.envy92 .tile:empty{background-color:rgba(255,218,231,.28)}
-#board.envy92.full92{box-shadow:inset 0 0 0 3px #ffb4cf,inset 0 0 19px #ff4c89}
+/* 嫉妬ゲージ：波面を盤面の背面に敷き、水平に流す */
+#board.envy92{position:relative;isolation:isolate;transition:box-shadow .22s}
+#board.envy92::before{content:'';position:absolute;z-index:0;pointer-events:none;left:8px;right:8px;bottom:8px;height:calc(var(--envy) + 14px);background:linear-gradient(90deg,#d72c68 0%,#f65b91 52%,#ff78a5 100%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cpath d='M0 16 C20 0 40 0 60 16 S100 32 120 16 S140 0 160 16 L160 100 L0 100 Z' fill='white'/%3E%3C/svg%3E");mask-repeat:repeat-x;mask-size:160px 100%;mask-position:0 0;animation:envyWave94 4.8s linear infinite;transition:opacity .2s}
+#board.envy92 .tile{position:relative;z-index:1}
+#board.envy92 .tile:empty{background-color:rgba(255,218,231,.22)}
+#board.envy92.full92::before{opacity:0}
+#board.envy92.full92{box-shadow:0 0 12px 3px rgba(255,83,145,.72),0 0 28px 8px rgba(255,54,125,.42),inset 0 0 0 2px #ffb4cf,inset 0 0 24px rgba(255,76,137,.5)}
+#board.envy92.full92 .tile{box-shadow:inset 0 0 12px rgba(255,92,151,.24)}
 #board.envy92.full92 .tile:empty{background-color:rgba(255,132,177,.25)}
-@keyframes envyWave94{from{background-position:0 0;transform:translateY(1px)}to{background-position:12px 0;transform:translateY(-2px)}}
+@keyframes envyWave94{from{mask-position:0 0}to{mask-position:-160px 0}}
 .board{background:#8d8174;padding:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:none;user-select:none;position:relative}
 #board.prideBoard .tile.prideLocked{background:#4b3439!important;color:#9b747b;filter:saturate(.55);position:relative;overflow:hidden}
 /* 傲慢：封鎖した横一列に横向きの鎖を2本、縦一列に縦向きの鎖を2本通す。 */
