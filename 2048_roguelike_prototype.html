@@ -4438,7 +4438,7 @@ function closeLesson(){
  if(first89)return;
  modal.style.display='none';$('start').style.display='flex';$('learn').focus();
 }
-$('learn').onclick=tourStart;$('exitLesson').onclick=closeLesson;
+$('learn').onclick=openLesson;$('exitLesson').onclick=closeLesson;
 function lessonBoard(){
  return '<div id="practice" class="board">'+cells.map((v,i)=>'<div class="tile t'+v+([0,1,4].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('')+'</div>';
 }
