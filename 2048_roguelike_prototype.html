@@ -4428,78 +4428,72 @@ function localize(){
 }
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 localize();
-let lessonEnemyHp=120,lessonPlayerHp=initialHp,lessonChosen='';
 function openLesson(){
- $('exitLesson').hidden=first89;step=0;chosen='';lessonChosen='';lessonEnemyHp=120;lessonPlayerHp=initialHp;
- cells=[2,2,0,0,4,0,0,0,0,0,0,0,0,0,0,0];
+ $('exitLesson').hidden=first89;step=0;cells=[2,2,0,0,4,0,0,0,0,0,0,0,0,0,0,0];
  $('start').style.display='none';modal.style.display='flex';draw();
 }
 function closeLesson(){
  if(first89)return;
  modal.style.display='none';$('start').style.display='flex';$('learn').focus();
 }
-$('learn').onclick=openLesson;$('exitLesson').onclick=closeLesson;
-function lessonBoard(){
- return '<div id="practice" class="board">'+cells.map((v,i)=>'<div class="tile t'+v+([0,1,4].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('')+'</div>';
-}
-function lessonReadout(){
- const en=currentLang==='en';
- return '<div class="readout"><b>'+(en?'Enemy HP ':'敵 HP ')+lessonEnemyHp+'</b><span>'+(en?'Player HP ':'プレイヤー HP ')+lessonPlayerHp+'/'+initialHp+'</span><b>'+(en?'COMBAT':'戦闘中')+'</b></div>';
-}
+$('learn').onclick=tourStart;$('exitLesson').onclick=closeLesson;
 function draw(){
  const en=currentLang==='en';
- const headings=en?['01 / 06   Meet the enemy','02 / 06   Move the board','03 / 06   Merge to attack','04 / 06   Enemy counterattack','05 / 06   Choose a level-up skill','06 / 06   Begin your adventure']:['01 / 06　敵について','02 / 06　盤面の動かし方','03 / 06　合体して攻撃','04 / 06　敵の反撃','05 / 06　レベルアップスキル','06 / 06　冒険を始めよう'];
- $('lessonStep').textContent=headings[Math.min(step,5)];
- if(step===0){
-  guide.innerHTML=en?'<p>Every floor has an enemy. Defeat it to advance to the next floor. The enemy HP bar shows how much strength remains.</p><div class="readout"><b>ENEMY</b><span>HP 120 / 120</span><b>FLOOR 1</b></div><button class="primary" id="lessonNext">Continue</button>':'<p>各階層には敵が待ち受けています。敵を倒すと、次の階層へ進めます。敵のHPバーを見ながら戦いましょう。</p><div class="readout"><b>敵</b><span>HP 120 / 120</span><b>第1階層</b></div><button class="primary" id="lessonNext">次へ</button>';
-  $('lessonNext').onclick=()=>{step=1;draw()};
- }else if(step===1){
-  guide.innerHTML=(en?'<p>Move the board with the arrow keys, WASD, or swipe. Tiles with the same number merge when they meet. A merge lets you attack the enemy.</p>':'<p>矢印キー・WASD、または盤面のスワイプでタイルを動かせます。同じ数字のタイルが合体すると、敵に攻撃できます。</p>')+lessonBoard()+'<button class="primary" id="lessonNext">'+(en?'Try it →':'操作してみよう →')+'</button>';
-  $('lessonNext').onclick=()=>{step=2;draw()};
- }else if(step===2){
-  guide.innerHTML=(en?'<p>Move left to merge the two 2 tiles. The merge deals damage to the enemy!</p>':'<p>左に動かして、2 と 2 を合体させよう。合体すると敵にダメージを与えます！</p>')+lessonReadout()+lessonBoard()+'<button class="primary" id="tryMove">'+(en?'← Move left (A)':'←　左に動かす（A）')+'</button><p id="tip">'+(en?'You can also swipe left.':'左方向へスワイプしても操作できます。')+'</p>';
-  $('tryMove').onclick=()=>lessonBattleMove('left');
- }else if(step===3){
-  guide.innerHTML=(en?'<p>The enemy counterattacks! Normally, enemy attacks reduce your HP. If your HP reaches 0, the run is over. In this tutorial, your HP is protected so you can finish the lesson.</p>':'<p>敵が反撃してきました！ 通常、敵の攻撃を受けるとプレイヤーのHPが減少します。HPが0になると敗北です。チュートリアル中は最後まで体験できるよう、プレイヤーのHPは減らない設定になっています。</p>')+lessonReadout()+lessonBoard()+'<p>'+(en?'The counterattack dealt 3 damage, but tutorial protection kept your HP unchanged.':'敵の反撃は3ダメージですが、チュートリアル中は保護されるためHPは減りません。')+'</p><button class="primary" id="tryMove">'+(en?'↑ Move up (W)':'↑　上に動かす（W）')+'</button>';
-  $('tryMove').onclick=()=>lessonBattleMove('up');
- }else if(step===4){
-  guide.innerHTML=en?'<p>You defeated the enemy and cleared the floor! Choose one level-up skill to strengthen your character. This tutorial choice will not carry over to your actual run.</p>':'<p>敵を倒し、階層をクリアしました！ 次はレベルアップスキルを1つ選びましょう。ここで選んだスキルは、本番の冒険には引き継がれません。</p>';
-  defs.filter(d=>d[3]==='level').slice(0,3).forEach(d=>{
-   const b=document.createElement('button');b.className='choice blueChoice';b.innerHTML='<b>'+skillName(d[0])+'</b><small>'+skillDesc(d[0])+'</small>';
-   b.onclick=()=>{lessonChosen=d[0];step=5;draw()};guide.append(b);
-  });
+
+ if(step===3){finish(chosen);return}
+ if(en)$('lessonStep').textContent=['01 / 03   Merge & attack','02 / 03   Combos','03 / 03   Skills'][step];
+ else 
+ $('lessonStep').textContent=['01 / 03　合体と攻撃','02 / 03　コンボ','03 / 03　スキル選択','練習クリア'][step];
+ if(step<2){
+if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
+ $('practice').innerHTML=cells.map((v,i)=>'<div class="tile t'+v+([0,step?4:1].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('');
+ $('tryMove').onclick=()=>attempt(step?'up':'left');
+ $('tryMove').focus({preventScroll:true});
  }else{
-  $('lessonStep').textContent=en?'Tutorial complete':'チュートリアル完了';
-  guide.innerHTML=en?'<div class="readout"><b>ADVENTURE READY</b></div><h2 style="text-align:center">Your adventure begins!</h2><p>Selected skill: '+skillName(lessonChosen)+'. You are ready to face the floors ahead. Good luck!</p><button class="primary" id="finishLesson">Close</button>':'<div class="readout"><b>冒険の準備完了</b></div><h2 style="text-align:center">冒険を始めよう！</h2><p>「'+skillName(lessonChosen)+'」を選択しました。基本操作と戦闘の流れはこれで完了です。次は本番の冒険に挑戦しましょう！</p><button class="primary" id="finishLesson">閉じる</button>'; 
-  $('finishLesson').onclick=()=>{modal.style.display='none';introDone89();$('start').style.display='flex';$('startBtn').focus()};
+if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Odd floors offer cards and repeatable skills. Even floors offer level-up skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階ではカードや繰り返し取れるスキル、偶数階ではレベルアップスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
+ defs.slice(0,3).forEach(([name,desc])=>{
+ const btn=document.createElement('button');btn.className='choice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
+ btn.onclick=()=>{
+ finish(name);
+ };guide.append(btn);
+ });
  }
  guide.parentElement.scrollTop=0;
 }
-function lessonBattleMove(dir){
+function finish(name){
+ chosen=name;
  const en=currentLang==='en';
- if((step===2&&dir!=='left')||(step===3&&dir!=='up'))return;
- const before=cells.slice();
- if(dir==='left'){
-  for(let r=0;r<4;r++){const ids=[0,1,2,3].map(c=>r*4+c),res=slide(ids.map(i=>cells[i]),false);ids.forEach((id,j)=>cells[id]=res.v[j]);}
-  lessonEnemyHp=80;step=3;
- }else{
-  for(let c=0;c<4;c++){const ids=[0,1,2,3].map(r=>r*4+c),res=slide(ids.map(i=>cells[i]),false);ids.forEach((id,j)=>cells[id]=res.v[j]);}
-  lessonEnemyHp=0;step=4;
+ step=3;$('lessonStep').textContent=en?'Tutorial complete':'練習クリア';
+if(en){ guide.innerHTML='<p>Acquired: '+skillName(name)+'!</p><p>Damage = base ATK × sum of all tiles × combo multiplier. Keep high tiles on the board to hit harder.</p><p>Check HP and skills on the right on desktop or below the board on mobile. You can hold up to five cards.</p><button class="primary" id="realRun">Start run</button><button class="choice" id="retryLesson">Practice again</button>';}else{ guide.innerHTML='<p>「'+skillName(name)+'」を獲得！</p><p>本番の基本ダメージは、基礎攻撃力 × 盤面の数字の合計 × コンボ倍率です。大きな数字を残すほど、次の攻撃も強くなります。</p><p>自分のHPと獲得スキルはPCでは右側、スマホでは盤面の下で確認できます。カードは最大5枚です。</p><button class="primary" id="realRun">本番を始める</button><button class="choice" id="retryLesson">もう一度練習する</button>';}
+ $('realRun').onclick=()=>{modal.style.display='none';introDone89();start()};$('retryLesson').onclick=openLesson;
+
+ guide.parentElement.scrollTop=0;
+}
+function attempt(dir){const en=currentLang==="en";
+ if(step>=2)return;
+if(en){ if(dir!==(step?'up':'left')){$('tip').textContent=step?'Look at the left column. Press ↑.':'Look at the top row. Press ←.';return}}else{ if(dir!==(step?'up':'left')){$('tip').textContent=step?'左端の列に注目！ ↑ を押してみよう。':'一番上の段に注目！ ← を押してみよう。';return}}
+ const paths=[],before=cells.slice();
+ for(let i=0;i<4;i++){
+ const indices=[0,1,2,3].map(j=>step?4*j+i:4*i+j);
+ const result=slide(indices.map(k=>cells[k]),false);
+ collectTravel(paths,indices,result);
+ indices.forEach((k,j)=>cells[k]=result.v[j]);
  }
- // Tutorial-only combat: the player's HP is intentionally protected.
- lessonPlayerHp=initialHp;
- draw();
+ countPairs90(1);
+ if(!step){cells[15]=2;award89('merge')}
+ step++;draw();showTravel($('practice'),paths,before);
 }
 document.addEventListener('keydown',e=>{
- if(modal.style.display!=='flex'||step<2||step>3)return;
- const dir={arrowleft:'left',a:'left',arrowup:'up',w:'up'}[e.key.toLowerCase()];
- if(dir){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)lessonBattleMove(dir)}
+ if(modal.style.display!=='flex')return;
+ if(e.key==='Escape'){closeLesson();return}
+ const dir={arrowleft:'left',a:'left',arrowup:'up',w:'up',arrowright:'right',d:'right',arrowdown:'down',s:'down'}[e.key.toLowerCase()];
+ if(dir){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)attempt(dir)}
 },true);
 guide.addEventListener('touchstart',e=>{touch=e.target.closest('#practice')?e.touches[0]:null},{passive:true});
 guide.addEventListener('touchend',e=>{
  if(!touch)return;
  const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;touch=null;
- if(Math.max(Math.abs(x),Math.abs(y))>=24)lessonBattleMove(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
+ if(Math.max(Math.abs(x),Math.abs(y))>=24)attempt(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
 },{passive:true});
 })();
 </script>
