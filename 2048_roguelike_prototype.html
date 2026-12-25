@@ -1860,12 +1860,48 @@ for(const [k] of goals89)if(typeof k==='number'&&journal.floor>k)earned.add(k);
 let first89=!profile89.intro&&!journal.plays;
 const prefs89={easy:earned.has('lost')&&!!profile89.easy,auto:earned.has(100)&&!!profile89.auto,
  select:earned.has(150)&&['level','all'].includes(profile89.select)?profile89.select:'off'};
+// Permanent skill progression. Reaching a milestone in any mode unlocks it for future runs.
+const starterSkillIds89=new Set([
+ 'sloth','sacrifice','berserker','chainCannon','multiplication','dependence','embryo','grudge','gambler',
+ 'mushroom','alchemist','reversal','cleanse'
+]);
+const floor30SkillIds89=new Set([
+ 'envy','overreaction','hunger','accumulation','hero','emperor',
+ 'magician','lust','ouroboros','chaos','gluttony','bomb'
+]);
+const floor40SkillIds89=new Set([
+ 'blessing','backwater','mummy','greed','colored','extraction',
+ 'devil','weakling','reaper','pride','anger'
+]);
+let skillUnlockFloor89=Math.max(
+ Number.isFinite(profile89.skillUnlockFloor)?profile89.skillUnlockFloor:0,
+ journal.floor>=40?40:journal.floor>=30?30:journal.floor>=20?20:0
+);
+function skillUnlocked89(id){
+ return starterSkillIds89.has(id) ||
+   (skillUnlockFloor89>=30&&floor30SkillIds89.has(id)) ||
+   (skillUnlockFloor89>=40&&floor40SkillIds89.has(id));
+}
+function unlockSkillsAtFloor89(reachedFloor){
+ const milestone=[20,30,40].filter(n=>n<=reachedFloor).pop()||0;
+ if(milestone<=skillUnlockFloor89)return;
+ skillUnlockFloor89=milestone;
+ save89();
+ const messages={
+  20:[T('スキル強化が解放！','Skill Enhancements Unlocked'),T('カードスキルの重複取得で強化できるようになりました。','Duplicate card skills can now be selected to enhance them.')],
+  30:[T('新たなスキルが解放！','New Skills Unlocked'),T('カード6種類・使い切りスキル6種類が追加されました。','6 card skills and 6 one-time skills have been added.')],
+  40:[T('すべてのスキルが解放！','All Skills Unlocked'),T('残りのカードスキル6種類・使い切りスキル5種類が追加されました。','The remaining 6 card skills and 5 one-time skills have been added.')]
+ };
+ const [title,detail]=messages[milestone];
+ notices89.push({kind:'skillUnlock',title,detail});
+ if(notices89.length===1)notify89();
+}
 const ids89=defs.map(d=>d[2]);
 const order89=[...new Set([...(Array.isArray(profile89.order)?profile89.order.filter(id=>ids89.includes(id)):[]),...ids89])];
-let easyRun=false,choiceJob=0,moveJob=0;
+let easyRun=false,choiceJob=0,moveJob=0,easyBannerTimer89=0;
 const notices89=[];
 function save89(){
- try{localStorage.setItem(progressKey,JSON.stringify({...prefs89,order:order89,intro:!first89,done:[...earned]}))}
+ try{localStorage.setItem(progressKey,JSON.stringify({...prefs89,order:order89,intro:!first89,done:[...earned],skillUnlockFloor:skillUnlockFloor89}))}
  catch{$('memory89').hidden=false}
 }
 function goalText(g){return typeof g[0]==='number'?T(g[0]+'階を制覇。','Clear floor '+g[0]+'.'):T(g[3],g[4])}
@@ -1882,9 +1918,15 @@ function notify89(){
  const box=$('notice89'),g=notices89[0];
  if(!g){box.hidden=true;return}
  box.innerHTML='<small></small><strong></strong><span></span>';
- box.firstChild.textContent=T('★ 実績達成','★ ACHIEVEMENT');
- box.children[1].textContent=T(g[1],g[2]);
- box.lastChild.textContent=rewardText(g)||goalText(g);
+ if(g.kind==='skillUnlock'){
+   box.firstChild.textContent=T('★ 解放通知','★ UNLOCK');
+   box.children[1].textContent=g.title;
+   box.lastChild.textContent=g.detail;
+ }else{
+   box.firstChild.textContent=T('★ 実績達成','★ ACHIEVEMENT');
+   box.children[1].textContent=T(g[1],g[2]);
+   box.lastChild.textContent=rewardText(g)||goalText(g);
+ }
  box.hidden=false;
  if(motionOK())box.animate([{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'none',offset:.1},{opacity:1,offset:.87},{opacity:0}],2600);
  setTimeout(()=>{notices89.shift();notify89()},2600)
@@ -2052,8 +2094,7 @@ function refresh89(){
  $('easy89').hidden=!earned.has('lost');
  $('easy89').setAttribute('aria-checked',String(!!prefs89.easy));
  $('easy89').querySelector('.easySwitchLabel89').textContent=T('イージーモード','Easy mode');
- $('easyBanner89').hidden=!(playing&&easyRun);
- $('easyBanner89').textContent=T('イージーモードでプレイ中：敵の攻撃ダメージ半減。実績は解除されません。','EASY MODE ACTIVE: Enemy attack damage is halved. Achievements cannot be unlocked.');
+
  for(const id of ['configStart89','configPause89']){
    $(id).hidden=!earned.has(100);
    $(id).textContent=T('オート設定','Auto settings')+(prefs89.auto?' · ON':'')
@@ -3651,6 +3692,7 @@ async function win(){
   if(prideActive){baseAttack*=2;deactivatePride(true)}
   floor++;
   best("floor",floor);
+  if(floor===20||floor===30||floor===40)unlockSkillsAtFloor89(floor);
   playerHp=maxHp;
   skills.chaos=false;
   spawnEnemy();
@@ -3922,6 +3964,9 @@ function available(){
   return defs.filter(x=>{
     if(floor%2===1&&x[3]==='level')return false;
     if(floor%2===0&&x[3]!=='level')return false;
+    if(x[3]!=='level'&&!skillUnlocked89(x[2]))return false;
+    // Card duplicates become enhancement choices only after reaching floor 20.
+    if(x[3]==='card'&&owned(x[2])&&floor<20)return false;
     if(x[3]==='card'&&up(x[2]))return false;
 
     // 強欲の基準値の半分に達したら、ウロボロスを候補から外す。
@@ -4103,7 +4148,15 @@ pauseMenu.addEventListener('cancel',e=>{e.preventDefault();togglePause()});
 
 function start(){
   if(playing||first89)return;
-  playing=true;easyRun=prefs89.easy;refresh89();journal.plays++;noteEnemy();sample();changed(true);
+  playing=true;easyRun=prefs89.easy;
+  const easyBanner=$('easyBanner89');
+  clearTimeout(easyBannerTimer89);
+  easyBanner.hidden=!easyRun;
+  if(easyRun){
+    easyBanner.textContent=T('イージーモードでプレイ中：敵の攻撃ダメージ半減。実績は解除されません。','EASY MODE: Enemy damage is halved. Achievements cannot be unlocked.');
+    easyBannerTimer89=setTimeout(()=>{easyBanner.hidden=true},3200);
+  }
+  refresh89();journal.plays++;noteEnemy();sample();changed(true);
   unlockAudio();
   ensureAudio();
   canMove=true;schedule89();
