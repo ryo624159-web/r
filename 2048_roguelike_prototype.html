@@ -134,10 +134,11 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 
 /* 嫉妬ゲージ：波面を盤面の背面に敷き、水平に流す */
 #board.envy92{position:relative;isolation:isolate;transition:box-shadow .22s}
-#board.envy92::before{content:'';position:absolute;z-index:0;pointer-events:none;left:8px;right:8px;bottom:8px;height:calc(var(--envy) + 14px);background:linear-gradient(90deg,#d72c68 0%,#f65b91 52%,#ff78a5 100%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cpath d='M0 16 C20 0 40 0 60 16 S100 32 120 16 S140 0 160 16 L160 100 L0 100 Z' fill='white'/%3E%3C/svg%3E");mask-repeat:repeat-x;mask-size:160px 100%;mask-position:0 0;animation:envyWave94 4.8s linear infinite;transition:opacity .2s}
+#board.envy92::before{content:'';position:absolute;z-index:0;pointer-events:none;left:8px;right:8px;bottom:8px;height:var(--envy);background:linear-gradient(90deg,#d72c68 0%,#f65b91 52%,#ff78a5 100%);transition:height .22s ease,opacity .2s;border-radius:0 0 9px 9px}
+#board.envy92::after{content:'';position:absolute;z-index:0;pointer-events:none;left:8px;right:8px;height:20px;bottom:calc(8px + var(--envy) - 10px);background:linear-gradient(90deg,#d72c68 0%,#f65b91 52%,#ff78a5 100%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 C10 2 30 2 40 10 S70 18 80 10 S110 2 120 10 S150 18 160 10 L160 20 L0 20 Z' fill='white'/%3E%3C/svg%3E");mask-repeat:repeat-x;mask-size:160px 20px;mask-position:0 0;animation:envyWave94 4.8s linear infinite;transition:bottom .22s ease,opacity .2s}
 #board.envy92 .tile{position:relative;z-index:1}
 #board.envy92 .tile:empty{background-color:rgba(255,218,231,.22)}
-#board.envy92.full92::before{opacity:0}
+#board.envy92.full92::before,#board.envy92.full92::after{opacity:0}
 #board.envy92.full92{box-shadow:0 0 12px 3px rgba(255,83,145,.72),0 0 28px 8px rgba(255,54,125,.42),inset 0 0 0 2px #ffb4cf,inset 0 0 24px rgba(255,76,137,.5)}
 #board.envy92.full92 .tile{box-shadow:inset 0 0 12px rgba(255,92,151,.24)}
 #board.envy92.full92 .tile:empty{background-color:rgba(255,132,177,.25)}
@@ -148,7 +149,7 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 #board.prideBoard .tile.prideRowLock::before,#board.prideBoard .tile.prideColLock::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.98;filter:drop-shadow(0 1px 2px #16090b)}
 #board.prideBoard .tile.prideRowLock::before{background:linear-gradient(to bottom,transparent 25%,#51433e 26%,#e9d9c2 29%,#a99a88 34%,#554b46 38%,transparent 39% 61%,#51433e 62%,#e9d9c2 65%,#a99a88 70%,#554b46 74%,transparent 75%),repeating-linear-gradient(90deg,transparent 0 5px,#f0e2ce 5px 8px,#766b61 8px 11px,#c8b9a5 11px 14px,transparent 14px 18px)}
 #board.prideBoard .tile.prideColLock::after{background:linear-gradient(to right,transparent 25%,#51433e 26%,#e9d9c2 29%,#a99a88 34%,#554b46 38%,transparent 39% 61%,#51433e 62%,#e9d9c2 65%,#a99a88 70%,#554b46 74%,transparent 75%),repeating-linear-gradient(0deg,transparent 0 5px,#f0e2ce 5px 8px,#766b61 8px 11px,#c8b9a5 11px 14px,transparent 14px 18px)}
-#accumulationDisplay{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:italic 1000 clamp(34px,10vw,58px)/1 system-ui;color:#64caff;text-align:center;text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 18px #087cff,0 9px 24px #00d9ff;filter:drop-shadow(0 0 8px #00aaff);animation:accumulationFlame94 .72s ease-in-out infinite alternate}
+#accumulationDisplay{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:900 clamp(34px,10vw,58px)/1 system-ui;color:#bff3ff;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,.8);filter:none;animation:none;background:transparent;box-shadow:none}
 #accumulationDisplay[hidden]{display:none}
 @keyframes accumulationFlame94{0%{text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 17px #087cff,0 9px 22px #00d9ff;transform:translate(-50%,-50%) scale(1) skewX(-2deg)}100%{text-shadow:0 0 6px #fff,0 0 14px #42eaff,0 -12px 24px #087cff,0 12px 28px #00d9ff;transform:translate(-50%,-52%) scale(1.045) skewX(2deg)}}
 body.prideMist::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(155,12,34,.10),rgba(112,0,20,.34)),linear-gradient(135deg,rgba(125,0,20,.10),rgba(255,45,70,.08));animation:prideMist94 3.2s ease-in-out infinite alternate}
@@ -326,12 +327,16 @@ body.intro89 #startBtn{margin:0;min-height:58px;letter-spacing:.05em;font-size:1
 .goals89 small{color:#8dd9fe}
 #mode89{font-weight:800;letter-spacing:.1em;font-size:11px;color:#85d8fc;text-align:center;margin-bottom:5px}
 #start .modal{overflow-y:auto;max-height:92dvh;position:relative;padding-top:62px}
-#start #easy89{position:absolute;top:14px;right:16px;width:auto;min-width:0;margin:0;padding:7px 13px;font-size:14px;line-height:1.2}
-#start #easyHint89{position:absolute;top:49px;right:16px;left:auto;max-width:calc(100% - 32px);margin:0;text-align:right;font-size:11px}
+#start #easy89{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:10px;width:auto;min-width:0;margin:0;padding:6px 9px;border:0;background:transparent;color:#edf4ff;font-size:13px;line-height:1.2}
+#start #easy89[hidden]{display:none}
+#start .easySwitchTrack89{position:relative;display:inline-block;width:44px;height:25px;border-radius:20px;background:#536174;border:1px solid #8290a2;box-sizing:border-box;transition:background .18s,border-color .18s;flex:none}
+#start .easySwitchKnob89{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0008;transition:transform .18s}
+#start #easy89[aria-checked=true] .easySwitchTrack89{background:#16a879;border-color:#69e0b8}
+#start #easy89[aria-checked=true] .easySwitchKnob89{transform:translateX(19px)}
+#easyBanner89{width:min(100% - 24px,520px);box-sizing:border-box;margin:7px auto 10px;padding:9px 13px;border:1px solid #d9a441;border-radius:10px;background:linear-gradient(100deg,#49391d,#302a20);color:#ffe0a0;font-size:13px;font-weight:800;text-align:center;box-shadow:0 3px 14px #0004}
+#easyBanner89[hidden]{display:none}
 #start #bookStart,#start #configStart89{min-height:58px;font-size:18px;padding:13px 14px}
 #start #learn{display:block;width:min(72%,300px);min-height:42px;margin:10px auto 0;padding:8px 12px;font-size:15px;border-radius:9px}
-#easy89[aria-pressed=true]{color:#79edc4;border-color:#79edc4}
-#easyHint89,#memory89{display:block;font-size:12px;color:#b9c9db;margin:6px auto}
 #pauseMenu #configPause89{margin-top:10px}
 #auto89{margin:auto;width:min(92vw,440px);max-height:87dvh;box-sizing:border-box;border:1px solid #475973;border-radius:17px;background:#18212e;color:#edf4ff;padding:16px;overflow:auto;overscroll-behavior:contain;text-align:left}
 #auto89::backdrop{background:#06090ed9}
@@ -550,7 +555,7 @@ body:has(#archive[open]){overflow:hidden}
 <button id="langBtn" type="button">English</button>
 <div class="wrap">
 <button class="pauseBtn" id="pauseBtn">⏸ 一時停止</button>
-<h1>2048 ROGUELIKE</h1><div id="mode89" hidden></div>
+<h1>2048 ROGUELIKE</h1><div id="mode89" hidden></div><div id="easyBanner89" hidden role="status">イージーモード中：敵の攻撃ダメージ半減。実績は解除されません。</div>
 <div class="stats"><div class="card"><div class="label">FLOOR</div><div class="value" id="floor">1</div></div><div class="card"><div class="label">BASE ATK</div><div class="value" id="atk">5</div></div><div class="card"><div class="label">SCORE</div><div class="value" id="score">0</div></div></div>
 <div class="panel enemy"><div class="enemyTop"><span id="enemyName"></span><span id="enemyText"></span></div><div class="hpbar"><div id="hpTrail"></div><div class="hp" id="enemyHp"></div></div></div>
 <div class="panel comboPanel"><div class="comboHeader"><span class="comboReadout">COMBO <span class="comboNum" id="combo">0</span></span><span class="mult" id="mult">×1.00</span><span id="chargePower" hidden><svg aria-hidden="true" width="15" height="19" viewBox="0 0 20 26"><path fill="#27c3ff" d="M10 0Q21 9 15 14Q18 13 18 10C26 30 -5 31 2 12L5 7Q4 13 8 13Q12 9 10 0"/><path fill="white" d="M10 24Q2 21 11 13Q10 17 14 18Q15 22 10 24"/></svg><span id="chargeValue"></span></span><span id="timer">-</span></div><div class="comboBar"><div class="comboFill" id="comboFill"></div></div></div>
@@ -573,7 +578,7 @@ body:has(#archive[open]){overflow:hidden}
 #skillInfo small{display:block;color:#9ed6ff;margin-top:6px;font-size:13px}
 </style>
 <aside id="skillInfo" role="tooltip" hidden></aside>
-<div class="overlay" id="start"><div class="modal"><button id="easy89" hidden aria-pressed="false"></button><small id="easyHint89" hidden></small><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button class="bookBtn" id="bookStart">実績・図鑑</button><button class="bookBtn" id="configStart89" hidden></button><small id="memory89" hidden></small><button id="learn">チュートリアル</button></div></div>
+<div class="overlay" id="start"><div class="modal"><button id="easy89" hidden type="button" role="switch" aria-checked="false"><span class="easySwitchLabel89">イージーモード</span><span class="easySwitchTrack89" aria-hidden="true"><span class="easySwitchKnob89"></span></span></button><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button class="bookBtn" id="bookStart">実績・図鑑</button><button class="bookBtn" id="configStart89" hidden></button><small id="memory89" hidden></small><button id="learn">チュートリアル</button></div></div>
 <div class="overlay" id="upgrade"><div class="modal"><h2>LEVEL UP!</h2><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
 <div class="overlay" id="discard"><div class="modal"><h2>カード枠が満杯</h2><div>捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
 <div class="overlay" id="gameover"><div class="modal"><h2>GAME OVER</h2><div id="final"></div><button class="primary" onclick="location.reload()">もう一度遊ぶ</button><button class="bookBtn" id="bookEnd">実績・図鑑</button></div></div>
@@ -1560,6 +1565,9 @@ function activeIndices(){
  const rows=[0,1,2,3].filter(r=>r!==prideRow),cols=[0,1,2,3].filter(c=>c!==prideCol);
  return rows.flatMap(r=>cols.map(c=>r*4+c));
 }
+function activeBoardHasTiles(){
+ return activeIndices().some(i=>board[i]!==0);
+}
 function prideLayoutCanMove(row,col){
  const rows=[0,1,2,3].filter(r=>r!==row),cols=[0,1,2,3].filter(c=>c!==col);
  const ids=rows.flatMap(r=>cols.map(c=>r*4+c));
@@ -1668,8 +1676,11 @@ function removeRandom(){
 }
 
 function ensureBoardNotEmpty(){
-  if(board.some(v=>v))return false;
-  const available=activeIndices();let i=available[Math.floor(Math.random()*available.length)];
+  // Pride locks one row and column. Locked-cell values must not prevent an active-cell refill.
+  if(activeBoardHasTiles())return false;
+  const available=activeIndices().filter(i=>!board[i]);
+  if(!available.length)return false;
+  let i=available[Math.floor(Math.random()*available.length)];
   if(!spawnTileAt(i)){
     let fallback=minSpawnValue>0?minSpawnValue*2:2;
     board[i]=fallback;chaosStatic(i);
@@ -2039,10 +2050,10 @@ function refresh89(){
  $('pauseRecords').hidden=!goals;
  document.querySelector('.pauseBooks').hidden=!library;
  $('easy89').hidden=!earned.has('lost');
- $('easy89').textContent=T('イージーモード','Easy mode')+(prefs89.easy?'　ON':'　OFF');
- $('easy89').setAttribute('aria-pressed',prefs89.easy);
- $('easyHint89').hidden=!earned.has('lost');
- $('easyHint89').textContent=T('敵の攻撃ダメージを半減（端数切り上げ）。実績は解除されません。','Halves enemy attack damage (rounded up). Achievements cannot be unlocked.');
+ $('easy89').setAttribute('aria-checked',String(!!prefs89.easy));
+ $('easy89').querySelector('.easySwitchLabel89').textContent=T('イージーモード','Easy mode');
+ $('easyBanner89').hidden=!(playing&&easyRun);
+ $('easyBanner89').textContent=T('イージーモードでプレイ中：敵の攻撃ダメージ半減。実績は解除されません。','EASY MODE ACTIVE: Enemy attack damage is halved. Achievements cannot be unlocked.');
  for(const id of ['configStart89','configPause89']){
    $(id).hidden=!earned.has(100);
    $(id).textContent=T('オート設定','Auto settings')+(prefs89.auto?' · ON':'')
@@ -2640,7 +2651,8 @@ function paintEffect(event){
 
 async function enterBattle(){
  offers=null;
- if(!canMoves()&&!rescue()){$('upgrade').style.display='none';render();gameOver();return}
+ ensureBoardNotEmpty();
+ if(activeBoardHasTiles()&&!canMoves()&&!rescue()){$('upgrade').style.display='none';render();gameOver();return}
  if(rebirthTask)await rebirthTask;
  $('upgrade').style.display='none';
  render();
@@ -3470,7 +3482,7 @@ async function move(dir,auto90=false){
     setLog('盤面が空になったため、数字を再配置！','Board empty! Tiles restored.')
   }
 
-  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
+  if(activeBoardHasTiles()&&!canMoves()&&!rescue()){
     paintMove();
     gameOver();
     return
@@ -3619,7 +3631,7 @@ async function win(){
   // Resolve ownership and the minimum only after the reward is settled.
   spreadPending=true;
 
-  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
+  if(activeBoardHasTiles()&&!canMoves()&&!rescue()){
     render();
     gameOver();
     return
@@ -3628,7 +3640,7 @@ async function win(){
   if(rebirthTask)await rebirthTask;
   triggerGreed();
 
-  if(!board.every(v=>v===0)&&!canMoves()&&!rescue()){
+  if(activeBoardHasTiles()&&!canMoves()&&!rescue()){
     render();
     gameOver();
     return
@@ -3659,7 +3671,7 @@ async function win(){
   }
 }
 
-function isDead(){return playerHp<=0||(!board.every(v=>v===0)&&!canMoves())}
+function isDead(){return playerHp<=0||(activeBoardHasTiles()&&!canMoves())}
 
 function canMoves(){
   const ids=activeIndices(),set=new Set(ids);
@@ -3903,7 +3915,7 @@ function apply(id){
 
   if(id!=='greed')triggerGreed();
 
-  if(!board.some(v=>v))ensureBoardNotEmpty()
+  if(!activeBoardHasTiles())ensureBoardNotEmpty()
 }
 
 function available(){
