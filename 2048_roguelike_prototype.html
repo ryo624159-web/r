@@ -151,6 +151,9 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 #board.prideBoard .tile.prideColLock::after{background:linear-gradient(to right,transparent 25%,#51433e 26%,#e9d9c2 29%,#a99a88 34%,#554b46 38%,transparent 39% 61%,#51433e 62%,#e9d9c2 65%,#a99a88 70%,#554b46 74%,transparent 75%),repeating-linear-gradient(0deg,transparent 0 5px,#f0e2ce 5px 8px,#766b61 8px 11px,#c8b9a5 11px 14px,transparent 14px 18px)}
 #accumulationDisplay{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:italic 1000 clamp(34px,10vw,58px)/1 system-ui;color:#bff3ff;text-align:center;text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 17px #087cff,0 9px 22px #00d9ff;filter:drop-shadow(0 0 8px #00aaff);animation:accumulationFlame94 .72s ease-in-out infinite alternate;background:transparent;box-shadow:none}
 #accumulationDisplay[hidden]{display:none}
+/* Keep the multiplier glow, but force the display itself to have no panel or decorative backing. */
+#accumulationDisplay{background:transparent!important;background-color:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+#accumulationDisplay::before,#accumulationDisplay::after{content:none!important;display:none!important}
 @keyframes accumulationFlame94{0%{text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 17px #087cff,0 9px 22px #00d9ff;transform:translate(-50%,-50%) scale(1) skewX(-2deg)}100%{text-shadow:0 0 6px #fff,0 0 14px #42eaff,0 -12px 24px #087cff,0 12px 28px #00d9ff;transform:translate(-50%,-52%) scale(1.045) skewX(2deg)}}
 body.prideMist::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(155,12,34,.10),rgba(112,0,20,.34)),linear-gradient(135deg,rgba(125,0,20,.10),rgba(255,45,70,.08));animation:prideMist94 3.2s ease-in-out infinite alternate}
 @keyframes prideMist94{from{opacity:.55}to{opacity:1}}
@@ -1317,8 +1320,6 @@ function fire(t){
        +.20*Math.pow(.5+.5*Math.sin(29*q+clock*1.7+Math.sin(11*q-clock)),3);
  }
  function band(power,phase,color,scale){
-   // Keep the animated flame contour, but render it as a fine glowing stroke
-   // instead of a filled frame so the center behind the multiplier stays clear.
    ctx.beginPath();
    for(let j=0;j<=320;j++){
      const q=j*Math.PI/160,c=Math.cos(q),s=Math.sin(q);
@@ -1328,11 +1329,7 @@ function fire(t){
      const x=(r+n)*c,y=(r+n)*s;
      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
    }
-   ctx.closePath();
-   ctx.strokeStyle=color;
-   ctx.lineWidth=phase===1?2.2:1.5;
-   ctx.lineJoin='round';
-   ctx.stroke();
+   ctx.closePath();ctx.fillStyle=color;ctx.fill();
  }
  ctx.shadowBlur=10;ctx.shadowColor=blue&&red?'#bc4bff':red?'#ff5428':'#209fff';
  if(red)band(19,0,'#ff4218',1);
@@ -1369,7 +1366,8 @@ function fire(t){
    ctx.restore()
  }
 
- // No filled rectangle or cut-out frame: only the animated flame strokes remain.
+ ctx.globalCompositeOperation='destination-out';
+ ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-a+2,-b+2,a*2-4,b*2-4,16);else ctx.rect(-a,-b,2*a,2*b);ctx.fill();
  ctx.restore();
 }
 const S=4;
@@ -2162,7 +2160,7 @@ function planChoice89(){
    const available=current.filter(d=>!full||d[3]!=='card'||owned(d[2]));
    available.sort((a,b)=>order89.indexOf(a[2])-order89.indexOf(b[2]));
    if(available.length){run90.autoPicked=true;choose(available[0])}else if(floor%2)skipSkill()
- },200)
+ },950)
 }
 function bestMove89(){
  let best=-Infinity,dir=null;
