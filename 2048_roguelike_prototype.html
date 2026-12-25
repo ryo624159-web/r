@@ -325,7 +325,11 @@ body.intro89 #startBtn{margin:0;min-height:58px;letter-spacing:.05em;font-size:1
 #archive .goals89 p{margin:6px 0;font-size:13px}
 .goals89 small{color:#8dd9fe}
 #mode89{font-weight:800;letter-spacing:.1em;font-size:11px;color:#85d8fc;text-align:center;margin-bottom:5px}
-#start .modal{overflow-y:auto;max-height:92dvh}
+#start .modal{overflow-y:auto;max-height:92dvh;position:relative;padding-top:62px}
+#start #easy89{position:absolute;top:14px;right:16px;width:auto;min-width:0;margin:0;padding:7px 13px;font-size:14px;line-height:1.2}
+#start #easyHint89{position:absolute;top:49px;right:16px;left:auto;max-width:calc(100% - 32px);margin:0;text-align:right;font-size:11px}
+#start #bookStart,#start #configStart89{min-height:58px;font-size:18px;padding:13px 14px}
+#start #learn{display:block;width:min(72%,300px);min-height:42px;margin:10px auto 0;padding:8px 12px;font-size:15px;border-radius:9px}
 #easy89[aria-pressed=true]{color:#79edc4;border-color:#79edc4}
 #easyHint89,#memory89{display:block;font-size:12px;color:#b9c9db;margin:6px auto}
 #pauseMenu #configPause89{margin-top:10px}
@@ -569,7 +573,7 @@ body:has(#archive[open]){overflow:hidden}
 #skillInfo small{display:block;color:#9ed6ff;margin-top:6px;font-size:13px}
 </style>
 <aside id="skillInfo" role="tooltip" hidden></aside>
-<div class="overlay" id="start"><div class="modal"><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button id="easy89" class="bookBtn" hidden></button><small id="easyHint89" hidden></small><button class="bookBtn" id="configStart89" hidden></button><small id="memory89" hidden></small><button id="learn">チュートリアル</button><button class="bookBtn" id="bookStart">実績・図鑑</button></div></div>
+<div class="overlay" id="start"><div class="modal"><button id="easy89" hidden aria-pressed="false"></button><small id="easyHint89" hidden></small><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button class="bookBtn" id="bookStart">実績・図鑑</button><button class="bookBtn" id="configStart89" hidden></button><small id="memory89" hidden></small><button id="learn">チュートリアル</button></div></div>
 <div class="overlay" id="upgrade"><div class="modal"><h2>LEVEL UP!</h2><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
 <div class="overlay" id="discard"><div class="modal"><h2>カード枠が満杯</h2><div>捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
 <div class="overlay" id="gameover"><div class="modal"><h2>GAME OVER</h2><div id="final"></div><button class="primary" onclick="location.reload()">もう一度遊ぶ</button><button class="bookBtn" id="bookEnd">実績・図鑑</button></div></div>
@@ -1856,6 +1860,8 @@ function save89(){
 function goalText(g){return typeof g[0]==='number'?T(g[0]+'階を制覇。','Clear floor '+g[0]+'.'):T(g[3],g[4])}
 function rewardText(g){return g[5]?T('解放　'+g[5],'Unlocks '+g[6]):''}
 function award89(id){
+ // Easy-mode runs are ineligible for every achievement.
+ if(easyRun)return;
  const g=goals89.find(g=>g[0]===id);
  if(!g||earned.has(id))return;
  earned.add(id);save89();refresh89();notices89.push(g);
@@ -1899,7 +1905,7 @@ function checkHistory90(grant){
    if(defs.every(d=>journal.counts[d[2]])&&enemies.every(e=>journal.foes[e.type]))grant(64);
  }
 }
-checkHistory90(n=>earned.add('a'+n));
+if(!prefs89.easy)checkHistory90(n=>earned.add('a'+n));
 function countPairs90(n){
  if(!n)return;
  journal.pairs+=n;changed();if(journal.pairs>=10000)award89('a114');
@@ -2036,7 +2042,7 @@ function refresh89(){
  $('easy89').textContent=T('イージーモード','Easy mode')+(prefs89.easy?'　ON':'　OFF');
  $('easy89').setAttribute('aria-pressed',prefs89.easy);
  $('easyHint89').hidden=!earned.has('lost');
- $('easyHint89').textContent=T('敵の攻撃ダメージを半減（端数切り上げ）','Halve enemy attack damage, rounded up.');
+ $('easyHint89').textContent=T('敵の攻撃ダメージを半減（端数切り上げ）。実績は解除されません。','Halves enemy attack damage (rounded up). Achievements cannot be unlocked.');
  for(const id of ['configStart89','configPause89']){
    $(id).hidden=!earned.has(100);
    $(id).textContent=T('オート設定','Auto settings')+(prefs89.auto?' · ON':'')
