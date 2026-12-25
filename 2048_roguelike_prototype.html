@@ -2157,7 +2157,7 @@ function planChoice89(){
    const available=current.filter(d=>!full||d[3]!=='card'||owned(d[2]));
    available.sort((a,b)=>order89.indexOf(a[2])-order89.indexOf(b[2]));
    if(available.length){run90.autoPicked=true;choose(available[0])}else if(floor%2)skipSkill()
- },950)
+ },200)
 }
 function bestMove89(){
  let best=-Infinity,dir=null;
