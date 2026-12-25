@@ -1317,6 +1317,8 @@ function fire(t){
        +.20*Math.pow(.5+.5*Math.sin(29*q+clock*1.7+Math.sin(11*q-clock)),3);
  }
  function band(power,phase,color,scale){
+   // Keep the animated flame contour, but render it as a fine glowing stroke
+   // instead of a filled frame so the center behind the multiplier stays clear.
    ctx.beginPath();
    for(let j=0;j<=320;j++){
      const q=j*Math.PI/160,c=Math.cos(q),s=Math.sin(q);
@@ -1326,7 +1328,11 @@ function fire(t){
      const x=(r+n)*c,y=(r+n)*s;
      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
    }
-   ctx.closePath();ctx.fillStyle=color;ctx.fill();
+   ctx.closePath();
+   ctx.strokeStyle=color;
+   ctx.lineWidth=phase===1?2.2:1.5;
+   ctx.lineJoin='round';
+   ctx.stroke();
  }
  ctx.shadowBlur=10;ctx.shadowColor=blue&&red?'#bc4bff':red?'#ff5428':'#209fff';
  if(red)band(19,0,'#ff4218',1);
@@ -1363,8 +1369,7 @@ function fire(t){
    ctx.restore()
  }
 
- ctx.globalCompositeOperation='destination-out';
- ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-a+2,-b+2,a*2-4,b*2-4,16);else ctx.rect(-a,-b,2*a,2*b);ctx.fill();
+ // No filled rectangle or cut-out frame: only the animated flame strokes remain.
  ctx.restore();
 }
 const S=4;
