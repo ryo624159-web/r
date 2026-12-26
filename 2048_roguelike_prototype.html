@@ -679,6 +679,62 @@ body:has(#archive[open]){overflow:hidden}
   <button id="confirmRestart" class="danger86"></button>
  </section>
 </dialog>
+<style>/* v109: touch-first achievement map and expanded view */
+#archive .atlasView,#archive .atlasWorld,#archive .atlasNode{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#archive .atlasView{overscroll-behavior:none}
+#archive .atlasFullscreenButton109{border-color:#83a9cf;color:#b9dcf7}
+#archive.atlasFullscreen109{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+#archive.atlasFullscreen109 #bookHead,#archive.atlasFullscreen109 #bookNav,#archive.atlasFullscreen109 .atlasSummary{display:none}
+#archive.atlasFullscreen109 #bookScroll{padding:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));gap:6px}
+#archive.atlasFullscreen109 .atlasTabs{display:flex;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;touch-action:pan-x}
+#archive.atlasFullscreen109 .atlasTab{flex:1 0 125px;min-width:125px}
+#archive .atlasDetail[hidden]{display:none!important}
+#archive.atlasFullscreen109 .atlasMain{flex:1;min-height:0}
+#archive.atlasFullscreen109 .atlasView{min-height:0}
+#archive.atlasFullscreen109 .atlasDetail{max-height:100%}
+@media(max-width:650px){
+ #archive.atlasFullscreen109 .atlasDetail{max-height:min(29dvh,175px)}
+ #archive.atlasFullscreen109 .atlasTools{gap:4px}
+ #archive.atlasFullscreen109 .atlasTab{flex:1 0 114px;min-width:114px}
+}
+/* Recent runs */
+.recentRuns109{margin-top:18px;border:1px solid #304151;background:#17222e;border-radius:13px;padding:12px;display:grid;gap:9px}
+.recentHeader109{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#archive .recentHeader109 h3{margin:0;font-size:16px}
+.recentHeader109 small{font-size:11px;color:#a8b8cb}
+#archive .recentEmpty109{color:#a7b8c8;font-size:12px;margin:0}
+.recentRun109{border:1px solid #374959;border-radius:9px;background:#1b2836;overflow:hidden}
+.recentRun109 summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;list-style:none;min-width:0}
+.recentRun109 summary::-webkit-details-marker{display:none}
+.recentRun109 summary::after{content:'›';font-size:23px;color:#a5bbce;line-height:1;flex:none}
+.recentRun109[open] summary::after{transform:rotate(90deg)}
+.recentRunMain109,.recentRunMeta109{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px}
+.recentRunMain109{flex:1}
+.recentRunMain109 b{color:#ffcf85;font-size:15px}
+.recentRunMain109 span{overflow-wrap:anywhere;color:#dce4ee}
+.recentRunMeta109{text-align:right;color:#9faec0}
+.recentStatus109{font-size:10px;color:#c3cddd;white-space:normal}
+.recentStatus109.active109{color:#8bdfae}
+.recentBody109{padding:0 11px 12px;border-top:1px solid #324455}
+.recentMetrics109{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.recentMetrics109>div{background:#131d28;border-radius:6px;padding:7px;min-width:0;overflow-wrap:anywhere}
+.recentMetrics109 span{display:block;color:#aab8c9;font-size:10px;line-height:1.3}
+.recentMetrics109 b{display:block;color:#dcecff;font-size:12px;line-height:1.4;margin-top:4px;font-variant-numeric:tabular-nums}
+#archive .recentMoves109{font-size:11px;color:#9fb3c6;margin-top:6px}
+.recentBody109 h4{font-size:12px;color:#d9e5ef;margin:12px 0 5px}
+.recentChips109{display:flex;flex-wrap:wrap;gap:4px}
+.recentSkill109{font-size:11px;border-radius:5px;background:#243547;border:1px solid #42546a;color:#d8e6f4;padding:4px 6px;overflow-wrap:anywhere;max-width:100%}
+.recentSkill109.enhanced109{background:#4d2938;border-color:#b96379;color:#ffb5c3}
+.recentNone109{font-size:11px;color:#9dadbf}
+@media(max-width:650px){
+ .recentRuns109{padding:8px;gap:6px}
+ .recentRun109 summary{padding:8px;gap:6px}
+ .recentMetrics109{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recentBody109{padding:0 8px 9px}
+ .recentRunMain109 b{font-size:14px}
+ .recentRunMeta109{font-size:11px}
+}
+</style>
 <dialog id="archive" aria-labelledby="archiveTitle"><div id="bookHead"><h2 id="archiveTitle"></h2><button id="bookLang"></button><button id="closeBook" autofocus></button></div><nav class="bookTabs" id="bookNav"></nav><div id="bookScroll"></div></dialog>
 
 <script>
@@ -691,7 +747,7 @@ body:has(#archive[open]){overflow:hidden}
 const unlocked=new Set();
 const up=id=>unlocked.has(id)&&owned(id);
 const upgrades={
-envy:['隣の芝生は青い','Greener Grass','敵からの被ダメージが最大HPの累計5%に達すると、次の合体攻撃が10倍。ゲージは次階へ持ち越す。','Take enemy damage totaling 5% of max HP to deal 10× damage on your next merge attack. Charge carries across floors.'],
+envy:['隣の芝生は青い','Greener Grass','敵からの被ダメージと呪福の自傷ダメージの累計が最大HPの5%に達すると、次の合体攻撃が10倍。ゲージは次階へ持ち越す。','Take enemy or Blessing self-damage totaling 5% of max HP to deal 10× damage on your next merge attack. Charge carries across floors.'],
 sloth:['もう少しだけ……','Five More Minutes','失ったHPの割合の半分の確率で、とどめを含む合体攻撃をサボり、予定ダメージの合計と同じだけHPを回復する。','The chance to skip a merge attack, even a finishing blow, is half your missing HP percentage. Heal for 100% of the total damage it would have dealt.'],
 
 sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死ダメージ時に基礎攻撃力が2倍。手詰まり時はこのカードを消費し、盤面・ウロボロスを初期化して復活。','Lethal damage doubles your Base ATK. If you run out of moves, spend this card to revive and reset the board and Ouroboros.'],
@@ -874,8 +930,9 @@ function spread(){
  turnNewTiles=[];recordRaised(before);queueBoardDiff(before,board);
  crown(turnNewTiles.map(t=>t.v),Math.max(...before),turnNewTiles.map(t=>t.i));processEmperor();triggerGreed();ensureBoardNotEmpty();soft(494,.13);
 }
-function hurt(d,enemyHit){
+function hurt(d,enemyHit,source){
  if(d<=0)return;
+ if(playerHp>d&&(enemyHit||source==='blessing'))fillEnvy92(d);
  playerHp=Math.max(0,playerHp-d);
  if(enemyHit&&skills.grudge)baseAttack*=1.01;
  baseAttack+=d*(Number(up('berserker'))+Number(up('grudge')));
@@ -1862,13 +1919,85 @@ function met(type){
  if(metFoes.has(type))return true;
  try{return localStorage.getItem('2048rogue.met.'+type)==='1'}catch{return false}
 }
+// Each new run gets its own record, irrespective of the all-time highs.
+const recentLimit109=10;
+let activeRun109=null;
+const recordNumber109=n=>Number.isFinite(n)&&n>=0?n:0;
+function normalizeRecent109(raw){
+ if(!Array.isArray(raw))return [];
+ return raw.filter(r=>r&&Number.isFinite(r.started)&&typeof r.id==='string').slice(0,recentLimit109).map(r=>{
+   const copy={id:r.id,started:r.started,updated:recordNumber109(r.updated)||r.started,mode:r.mode==='easy'?'easy':'normal',
+     status:['gameover','restart','interrupted'].includes(r.status)?r.status:'interrupted'};
+   for(const k of ['floor','score','combo','tile','atk','hit','kills','pairs','moves','manual','auto','active','jackpot'])copy[k]=recordNumber109(r[k]);
+   const known=(raw,kind)=>Array.isArray(raw)?raw.filter(x=>x&&defs.some(d=>d[2]===x.id&&d[3]===kind)).map(x=>({id:x.id,n:recordNumber109(x.n),plus:!!x.plus})).slice(0,50):[];
+   copy.cards=known(r.cards,'card');copy.repeats=known(r.repeats,'repeat');copy.levels=known(r.levels,'level');
+   return copy;
+ });
+}
+function beginRun109(){
+ const now=Date.now();
+ activeRun109={id:now.toString()+'-'+journal.plays,started:now,updated:now,mode:easyRun?'easy':'normal',status:'active',
+   floor:1,score:0,combo:0,tile:0,atk:0,hit:0,kills:0,pairs:0,moves:0,manual:0,auto:0,active:0,jackpot:0,cards:[],repeats:[],levels:[]};
+ journal.recent.unshift(activeRun109);journal.recent.length=Math.min(journal.recent.length,recentLimit109);
+ changed(true);
+}
+function syncRun109(status){
+ if(!activeRun109||!playing)return;
+ const r=activeRun109;
+ r.floor=Math.max(r.floor,recordNumber109(floor));
+ r.score=recordNumber109(score);
+ r.combo=Math.max(r.combo,recordNumber109(combo));
+ r.tile=Math.max(r.tile,recordNumber109(Math.max(0,...board)));
+ r.atk=Math.max(r.atk,recordNumber109(baseAttack));
+ r.manual=recordNumber109(run90.manualMoves);r.auto=recordNumber109(run90.autoMoves);r.moves=r.manual+r.auto;
+ r.active=recordNumber109(run90.active);r.jackpot=recordNumber109(run90.maxJackpotStreak);
+ r.cards=defs.filter(d=>d[3]==='card'&&owned(d[2])).map(d=>({id:d[2],plus:up(d[2])}));
+ r.repeats=defs.filter(d=>d[3]==='repeat'&&run90.uses[d[2]]>0).map(d=>({id:d[2],n:run90.uses[d[2]]}));
+ r.levels=defs.filter(d=>d[3]==='level'&&owned(d[2])).map(d=>({id:d[2],n:level(d[2])}));
+ r.updated=Date.now();if(status)r.status=status;
+ changed();
+}
+function finishRun109(status){
+ if(!activeRun109||!playing)return;
+ syncRun109(status);changed(true);activeRun109=null;
+}
+function runDuration109(ms){
+ const s=Math.floor(recordNumber109(ms)/1000);
+ return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map((v,i)=>i?String(v).padStart(2,'0'):String(v)).join(':');
+}
+function recentDate109(ms){
+ try{return new Date(ms).toLocaleString(currentLang==='en'?'en-US':'ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}catch{return ''}
+}
+function recentRunsHTML109(){
+ const list=journal.recent;
+ const title='<section class="recentRuns109"><div class="recentHeader109"><h3>'+T('直近のプレイ','Recent runs')+'</h3><small>'+T('最新10件','Last 10')+'</small></div>';
+ if(!list.length)return title+'<p class="recentEmpty109">'+T('このバージョンでプレイすると、ここに記録が残ります。','Runs played in this version will appear here.')+'</p></section>';
+ const statusText={gameover:T('ゲームオーバー','Game over'),restart:T('リスタート','Restarted'),interrupted:T('中断','Interrupted'),active:T('プレイ中','In progress')};
+ const skillChip=(entry,kind)=>{
+   const d=defs.find(d=>d[2]===entry.id);if(!d)return '';
+   return '<span class="recentSkill109 '+(entry.plus?'enhanced109':'')+'">'+atlasEsc108(skillName(d[0]))+(entry.plus?' ＋':kind==='level'?' Lv.'+total(entry.n):kind==='repeat'?' ×'+total(entry.n):'')+'</span>';
+ };
+ return title+list.map((r,i)=>{
+   const metrics=[
+     [T('最高コンボ','Best combo'),r.combo],[T('最大タイル','Highest tile'),r.tile],[T('最大基礎攻撃力','Peak base ATK'),r.atk],[T('最大与ダメージ','Strongest hit'),r.hit],
+     [T('敵撃破数','Enemies defeated'),r.kills],[T('合体数','Merged pairs'),r.pairs],[T('操作回数','Moves'),r.moves],[T('操作時間','Active time'),runDuration109(r.active)]
+   ];
+   const metricHTML=metrics.map(([label,value])=>'<div><span>'+label+'</span><b>'+atlasEsc108(typeof value==='number'?total(value):value)+'</b></div>').join('');
+   const cardHTML=r.cards.map(x=>skillChip(x,'card')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
+   const repeatHTML=r.repeats.map(x=>skillChip(x,'repeat')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
+   const levelHTML=r.levels.map(x=>skillChip(x,'level')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
+   return '<details class="recentRun109" '+(i===0?'open':'')+'><summary><span class="recentRunMain109"><b>FLOOR '+total(r.floor)+'</b><span>'+T('スコア','Score')+' '+total(r.score)+'</span></span><span class="recentRunMeta109"><span>'+atlasEsc108(recentDate109(r.started))+'</span><span class="recentStatus109 '+(r.status==='active'?'active109':'')+'">'+statusText[r.status]+' · '+(r.mode==='easy'?T('イージー','Easy'):T('通常','Normal'))+'</span></span></summary><div class="recentBody109"><div class="recentMetrics109">'+metricHTML+'</div><p class="recentMoves109">'+T('手動','Manual')+' '+total(r.manual)+' · '+T('オート','Auto')+' '+total(r.auto)+'</p><h4>'+T('最終カード','Final cards')+'</h4><div class="recentChips109">'+cardHTML+'</div><h4>'+T('使い切りスキル','One-time skills')+'</h4><div class="recentChips109">'+repeatHTML+'</div><h4>'+T('レベルアップスキル','Level-up skills')+'</h4><div class="recentChips109">'+levelHTML+'</div></div></details>';
+ }).join('')+'</section>';
+}
+
 const journalKey='2048rogue.journal.1';
 let saved=true,playing=false,dirty=false,writeTimer=0,barEnemy=null,barPct=100;
-const journal={counts:{},foes:{},plays:0,pairs:0,autokills:0,kills:0,floor:0,score:0,combo:0,tile:0,atk:0,hit:0};
+const journal={counts:{},foes:{},plays:0,pairs:0,autokills:0,kills:0,floor:0,score:0,combo:0,tile:0,atk:0,hit:0,recent:[]};
 try{
  const data=JSON.parse(localStorage.getItem(journalKey)||'{}');
  for(const k of Object.keys(journal)){
-   if(k==='counts'||k==='foes'){
+   if(k==='recent'){journal.recent=normalizeRecent109(data.recent)}
+   else if(k==='counts'||k==='foes'){
      for(const [id,n] of Object.entries(data[k]||{}))if(Number.isFinite(n)&&n>0)journal[k][id]=n;
    }else if(Number.isFinite(data[k]))journal[k]=data[k];
  }
@@ -1878,19 +2007,20 @@ function flushJournal(){
  if(!dirty)return;
  try{localStorage.setItem(journalKey,JSON.stringify(journal));dirty=false;saved=true}catch{saved=false}
 }
-window.addEventListener?.('pagehide',flushJournal);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flushJournal()});
+window.addEventListener?.('pagehide',()=>{syncRun109();flushJournal()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){syncRun109();flushJournal()}});
 function changed(immediate=false){
  dirty=true;
  if(immediate)flushJournal();
  else if(!writeTimer)writeTimer=setTimeout(()=>{writeTimer=0;flushJournal()},350);
 }
 function best(k,n){
+ if(playing&&activeRun109&&Number.isFinite(n)&&n>activeRun109[k]){activeRun109[k]=n;changed()}
  if(playing&&Number.isFinite(n)&&n>journal[k]){journal[k]=n;changed();if(k==='combo'||k==='tile'||k==='hit')checkHistory90(got90)}
 }
 function sample(){
  if(!playing)return;
- best('floor',floor);best('score',score);best('combo',combo);best('tile',Math.max(...board));best('atk',baseAttack);board90();
+ best('floor',floor);best('score',score);best('combo',combo);best('tile',Math.max(...board));best('atk',baseAttack);board90();syncRun109();
 }
 function learnCount(id){
  if(!playing)return;
@@ -1929,7 +2059,7 @@ const goals89=[
  ['lost','So Easy, So Easy','So Easy, So Easy','初めて負ける。','Lose for the first time.','イージーモード','Easy mode']
 ];
 goals89.find(g=>g[0]===300).mask='!';
-for(const [id,ja,en,j,e,mask,group90] of [["a15","2048","2048","2048のタイルを作る","Make a 2048 tile","",1],["a17","桁違い","Another Order of Magnitude","16384のタイルを作る","Make a 16,384 tile","",1],["a126","まだまだあります","There's More","1Mのタイルを作る","Make a 1M tile","*",1],["a21","完璧な整列","Perfect Alignment","一度の操作で8組合体させる","Merge 8 pairs in one move","*",1],["a23","個性豊か","One of Each","盤面に10種類以上の数字を並べる","Have 10 different tile values on the board","",1],["a30","確変突入","Hot Streak","50コンボを達成する","Reach a 50 combo","",1],["a31","ずっと俺のターン","Still My Turn","100コンボを達成する","Reach a 100 combo","",1],["a127","無呼吸連打","Without a Breath","500コンボを達成する","Reach a 500 combo","*",1],["a34","会心の一撃","Critical Hit","一撃で1,000以上のダメージを与える","Deal 1,000 damage in one hit","",2],["a37","世界の終わり","End of the World","一撃で100万以上のダメージを与える","Deal 1 million damage in one hit","",2],["a38","もう何桁かわからない","Lost Count of the Digits","一撃で10億以上のダメージを与える","Deal 1 billion damage in one hit","*",2],["a39","瞬殺","Instant Kill","敵を1ターンで倒す","Defeat an enemy in one turn","",2],["a40","伝説の通り魔","Legendary Hit and Run","20体連続で敵を1ターンで倒す","Defeat 20 enemies in a row in one turn each","*",2],["a41","オーバーキル","Overkill","一撃で敵の最大HPの100倍以上のダメージを与える","Deal 100 times the enemy's max HP in one hit","",2],["a43","ぴったり賞","Exact Change","敵の残りHPと同じダメージで倒す","Deal exactly the enemy's remaining HP in damage","!",2],["a45","長期戦","Long Haul","同じ敵と50ターン戦う","Fight one enemy for 50 turns","",2],["a46","もう友達だよね","Friends by Now","同じ敵と100ターン戦う","Fight one enemy for 100 turns","*",2],["a47","満身創痍","Battered and Bruised","残りHP10%以下で敵を倒す","Win with 10% HP or less","",2],["a48","首の皮一枚","By a Thread","残りHP1で敵を倒す","Win with exactly 1 HP","*",2],["a50","無傷の生還","Unscathed","HP満タンで10階を制覇する","Clear floor 10 at full HP","",2],["a53","痛くも痒くもない","Barely a Scratch","敵から受けたダメージ以上のHPを同じターンに回復する","Heal at least as much as an enemy hits you for in the same turn","*",2],["a56","湧き出る力","Surge of Power","初めてカードを強化する","Enhance your first card","",3],["a58","完成形","Final Form","強化カードを5枚同時に所持する","Hold 5 enhanced cards at once","",3],["a59","別れの時","Time to Part","初めてカードを交換する","Replace a card for the first time","",3],["a60","断捨離","Letting Go","強化カードを手放す","Give up an enhanced card","",3],["a61","収集家","Collector","カードスキルを全種類習得する","Acquire every card skill across runs","",3],["a62","探究者","Seeker","強化カードを全種類習得する","Acquire every enhanced card across runs","",3],["a64","全知","Omniscience","すべてのスキルと敵の図鑑を埋める","Complete the skill and enemy collections","",3],["a65","浮気性","Fickle Heart","1プレイでカードを10回交換する","Replace 10 cards in one run","",3],["a66","一途","Faithful","カードを交換せず100階を制覇する","Clear floor 100 without replacing a card","*",3],["a67","一攫千金","Jackpot","ギャンブラー強化の虹演出を見る","Reach the rainbow tier with enhanced Gambler","",4],["a69","まだ足りない","Not Enough","蓄積強化で7回連続で力を溜める","Charge 7 times in a row with enhanced Accumulation","",4],["a70","力の解放","Power Unleashed","蓄積強化で20回以上溜めた攻撃を放つ","Attack after building up 20 charges with enhanced Accumulation","!",4],["a71","生贄","Sacrifice","生贄で致死ダメージを回避する","Survive lethal damage with Sacrifice","",4],["a72","落ち着いて聞いてください","Please Stay Calm","生贄強化で手詰まりから復活する","Escape a deadlock with enhanced Sacrifice","",4],["a73","奴隷は2度死ぬ","A Slave Dies Twice","1プレイで生贄による復活を2回経験する","Revive twice with Sacrifice in one run","*",4],["a128","2度あることは……？","Third Time's the…?","1プレイで強化生贄を3回消費する","Consume enhanced Sacrifice 3 times in one run","!",4],["a75","死してなお","Even in Death","1プレイでミイラの自動合体を100回発動する","Trigger 100 automatic Mummy merges in one run","",4],["a76","底なしの胃袋","Bottomless Pit","空腹を所持して空きマスを13個以上にする","Have 13 empty spaces while holding Hunger","",4],["a77","強欲の果て","Insatiable","強欲で1ターンに5枚以上のタイルを消滅させる","Remove 5 tiles with Greed in one turn","",4],["a78","勇ましく、美しい","Brave and Beautiful","勇者強化を所持して同じ敵と30ターン戦う","Fight one enemy for 30 turns with enhanced Hero","",4],["a79","暴君","Tyrant","帝王を1ターンに3回以上発動する","Trigger Emperor 3 times in one turn","",4],["a80","呪いか、祝福か","Curse or Blessing?","呪福強化の割合ダメージで敵を倒す","Finish an enemy with enhanced Cursed Blessing's HP drain","",4],["a81","人を呪わば","Dig Two Graves","呪福の自傷ダメージでとどめを刺される","Die from Cursed Blessing's self-damage","*",4],["a84","等価交換","Equivalent Exchange","錬金術師で2048以上のタイルを消滅させる","Remove a tile worth at least 2048 with Alchemist","!",4],["a87","七つの大罪","Seven Deadly Sins","1プレイで強欲を発動し、色欲・暴食・憤怒・嫉妬・怠惰を使用する","Trigger Greed and use Lust, Gluttony, Anger, Envy and Sloth in one run","*",4],["a92","命を燃やせ","Burn Bright","呪福・狂戦士・背水を同時に所持する","Hold Cursed Blessing, Berserker and Last Stand together","",4],["a99","真の勇者","True Hero","勇者強化だけを所持して50階を制覇する","Clear floor 50 with enhanced Hero as your only card","*",5],["a100","丸腰","Unarmed","カードを一度も習得せず10階を制覇する","Clear floor 10 without acquiring a card","",5],["a101","己の力","My Own Strength","カードを一度も習得せず30階を制覇する","Clear floor 30 without acquiring a card","",5],["a102","原点回帰","Back to Basics","カードを一度も習得せず50階を制覇する","Clear floor 50 without acquiring a card","*",5],["a103","もったいない精神","Waste Not","使い切りスキルを使わず50階を制覇する","Clear floor 50 without using a one-time skill","",5],["a104","未完成の美学","Beauty in Imperfection","カードを一度も強化せず50階を制覇する","Clear floor 50 without enhancing a card","",5],["a108","一方通行","One Way","上下方向にしか操作せず10階を制覇する","Clear floor 10 using only up and down moves","*",5],["a113","生ける伝説","Living Legend","累計10,000体の敵を倒す","Defeat 10,000 enemies across runs","",5],["a114","合体職人","Merge Master","累計10,000組のタイルを合体させる","Merge 10,000 pairs across runs","",5],["a117","えっ？","Huh?","1階で敗北する","Lose on floor 1","*",5],["a120","あと一歩","So Close","99階で敗北する","Lose on floor 99","!",5],["a121","人任せ","Leave It to Them","オートプレイで累計100体の敵を倒す","Defeat 100 enemies using autoplay","*",5],["a122","機械に支配された世界","Rise of the Machines","一度も手動で盤面を動かさず100階を制覇する","Clear floor 100 without ever moving the board manually","*",5],["a123","休憩も大切","Take a Break","1プレイの操作時間が1時間を超える","Spend over an hour in active play in one run","*",5],["a160","苦行じみたビルド","A Grueling Build","色眼鏡を強化せず10ターン生存する","Survive 10 turns with unenhanced Colored Glasses","*",4],["a161","どうやってここまで？","How Did You Get Here?","1プレイで全40種のスキルを使用し、カード全21種を強化する","Use all 40 skills and enhance all 21 cards in one run","!",5],["a129","捧げるもの","An Offering","生贄を500ターン連続で所持する","Hold Sacrifice for 500 consecutive turns","",6],["a130","血に飢えて","Bloodthirsty","狂戦士を500ターン連続で所持する","Hold Berserker for 500 consecutive turns","",6],["a131","一斉射撃","Volley","連鎖砲を500ターン連続で所持する","Hold Chain Cannon for 500 consecutive turns","",6],["a132","そんなに驚く？","Startled Much?","過剰反応を500ターン連続で所持する","Hold Overreaction for 500 consecutive turns","",6],["a133","ネズミ算","Exponential Growth","増殖を500ターン連続で所持する","Hold Multiplication for 500 consecutive turns","",6],["a134","もう手放せない","Can't Let Go","依存を500ターン連続で所持する","Hold Dependence for 500 consecutive turns","",6],["a135","生命の神秘","Miracle of Life","胚を500ターン連続で所持する","Hold Embryo for 500 consecutive turns","",6],["a136","祝福をあなたに","Bless You","呪福を500ターン連続で所持する","Hold Cursed Blessing for 500 consecutive turns","",6],["a137","退路はない","No Way Back","背水を500ターン連続で所持する","Hold Last Stand for 500 consecutive turns","",6],["a138","朕が国家なり","I Am the State","帝王を500ターン連続で所持する","Hold Emperor for 500 consecutive turns","",6],["a139","末代まで","For Generations","恨みを500ターン連続で所持する","Hold Grudge for 500 consecutive turns","",6],["a140","いただきます","Bon Appétit","空腹を500ターン連続で所持する","Hold Hunger for 500 consecutive turns","",6],["a141","安らかに眠れない","No Rest for the Dead","ミイラを500ターン連続で所持する","Hold Mummy for 500 consecutive turns","",6],["a142","もっと、もっと！","More, More!","強欲を500ターン連続で所持する","Hold Greed for 500 consecutive turns","",6],["a143","継続は力なり","Persistence Pays","蓄積を500ターン連続で所持する","Hold Accumulation for 500 consecutive turns","",6],["a144","明日は勝てる","Tomorrow I'll Win","ギャンブラーを500ターン連続で所持する","Hold Gambler for 500 consecutive turns","",6],["a145","偏見の塊","Clouded Judgment","色眼鏡を500ターン連続で所持する","Hold Colored Glasses for 500 consecutive turns","",6],["a146","濃縮還元","From Concentrate","抽出を500ターン連続で所持する","Hold Extraction for 500 consecutive turns","",6],["a147","勇者の旅路","A Hero's Journey","勇者を500ターン連続で所持する","Hold Hero for 500 consecutive turns","",6],["a148","タネも仕掛けも","No Tricks Here","マジシャンを1プレイで5回使用する","Use Magician 5 times in one run","",7],["a149","煩悩まみれ","Earthly Desires","色欲を1プレイで5回使用する","Use Lust 5 times in one run","",7],["a85","延々","On and On","ウロボロスを1プレイで5回使用する","Use Ouroboros 5 times in one run","",7],["a150","菌類の逆襲","Fungal Revenge","キノコを1プレイで5回使用する","Use Mushroom 5 times in one run","",7],["a151","契約書は読みましたか？","Read the Fine Print?","悪魔の契約を1プレイで5回使用する","Use Devil’s Contract 5 times in one run","",7],["a152","秩序の崩壊","Order Unraveled","混沌を1プレイで5回使用する","Use Chaos 5 times in one run","",7],["a153","弱きを極めし者","Master of Weakness","弱者を1プレイで5回使用する","Use Weakling 5 times in one run","",7],["a154","黄金の手","Golden Touch","錬金術師を1プレイで5回使用する","Use Alchemist 5 times in one run","",7],["a155","ひっくり返せ！","Flip It!","反転を1プレイで5回使用する","Use Reversal 5 times in one run","",7],["a156","おかわり！","Seconds, Please!","暴食を1プレイで5回使用する","Use Gluttony 5 times in one run","",7],["a86","立派な死神だ","A Fine Reaper","死神を1プレイで5回使用する","Use Reaper 5 times in one run","",7],["a157","芸術は爆発だ","Art Is an Explosion","爆弾を1プレイで5回使用する","Use Bomb 5 times in one run","",7],["a158","潔癖症","Squeaky Clean","洗浄を1プレイで5回使用する","Use Cleanse 5 times in one run","",7],["a159","堪忍袋の緒が切れた","The Last Straw","憤怒を1プレイで5回使用する","Use Anger 5 times in one run","",7],["a162","新たなる力","Newfound Power","初めてスキルを習得する","Learn a skill for the first time","",3],["a163","切り札","Trump Card","初めて使い切りスキルを使用する","Use a one-time skill for the first time","",4],["a164","長い付き合い","Longtime Companion","いずれかのカードを50ターン連続で所持する","Hold any card for 50 consecutive turns","",6],["a165","隣の芝生","The Grass Is Greener","嫉妬を500ターン連続で所持する","Hold Envy for 500 consecutive turns","",6],["a166","果報は寝て待て","Good Things Come to Those Who Wait","怠惰を500ターン連続で所持する","Hold Sloth for 500 consecutive turns","",6],["a167","我こそは","I Am the One","傲慢を1プレイで5回使用する","Use Pride 5 times in a run","",7]])goals89.push(Object.assign([id,ja,en,j,e],{mask,group90}));
+for(const [id,ja,en,j,e,mask,group90] of [["a15","2048","2048","2048のタイルを作る","Make a 2048 tile","",1],["a17","桁違い","Another Order of Magnitude","16384のタイルを作る","Make a 16,384 tile","",1],["a126","まだまだあります","There's More","1Mのタイルを作る","Make a 1M tile","*",1],["a21","完璧な整列","Perfect Alignment","一度の操作で8組合体させる","Merge 8 pairs in one move","*",1],["a23","個性豊か","One of Each","盤面に10種類以上の数字を並べる","Have 10 different tile values on the board","",1],["a30","確変突入","Hot Streak","50コンボを達成する","Reach a 50 combo","",1],["a31","ずっと俺のターン","Still My Turn","100コンボを達成する","Reach a 100 combo","",1],["a127","無呼吸連打","Without a Breath","500コンボを達成する","Reach a 500 combo","*",1],["a34","会心の一撃","Critical Hit","一撃で1,000以上のダメージを与える","Deal 1,000 damage in one hit","",2],["a37","世界の終わり","End of the World","一撃で100万以上のダメージを与える","Deal 1 million damage in one hit","",2],["a38","もう何桁かわからない","Lost Count of the Digits","一撃で10億以上のダメージを与える","Deal 1 billion damage in one hit","*",2],["a39","瞬殺","Instant Kill","敵を1ターンで倒す","Defeat an enemy in one turn","",2],["a40","伝説の通り魔","Legendary Hit and Run","20体連続で敵を1ターンで倒す","Defeat 20 enemies in a row in one turn each","*",2],["a41","オーバーキル","Overkill","一撃で敵の最大HPの100倍以上のダメージを与える","Deal 100 times the enemy's max HP in one hit","",2],["a43","ぴったり賞","Exact Change","敵の残りHPと同じダメージで倒す","Deal exactly the enemy's remaining HP in damage","!",2],["a45","長期戦","Long Haul","同じ敵と50ターン戦う","Fight one enemy for 50 turns","",2],["a46","もう友達だよね","Friends by Now","同じ敵と100ターン戦う","Fight one enemy for 100 turns","*",2],["a47","満身創痍","Battered and Bruised","残りHP10%以下で敵を倒す","Win with 10% HP or less","",2],["a48","首の皮一枚","By a Thread","残りHP1で敵を倒す","Win with exactly 1 HP","*",2],["a50","無傷の生還","Unscathed","HP満タンで10階を制覇する","Clear floor 10 at full HP","",2],["a53","痛くも痒くもない","Barely a Scratch","敵から受けたダメージ以上のHPを同じターンに回復する","Heal at least as much as an enemy hits you for in the same turn","*",2],["a56","湧き出る力","Surge of Power","初めてカードを強化する","Enhance your first card","",3],["a58","完成形","Final Form","強化カードを5枚同時に所持する","Hold 5 enhanced cards at once","",3],["a59","別れの時","Time to Part","初めてカードを交換する","Replace a card for the first time","",3],["a60","断捨離","Letting Go","強化カードを手放す","Give up an enhanced card","",3],["a61","収集家","Collector","カードスキルを全種類習得する","Acquire every card skill across runs","",3],["a62","探究者","Seeker","強化カードを全種類習得する","Acquire every enhanced card across runs","",3],["a64","全知","Omniscience","すべてのスキルと敵の図鑑を埋める","Complete the skill and enemy collections","",3],["a65","浮気性","Fickle Heart","1プレイでカードを10回交換する","Replace 10 cards in one run","",3],["a66","一途","Faithful","カードを交換せず100階を制覇する","Clear floor 100 without replacing a card","*",3],["a67","一攫千金","Jackpot","ギャンブラー強化の虹演出を見る","Reach the rainbow tier with enhanced Gambler","",4],["a69","まだ足りない","Not Enough","蓄積強化で7回連続で力を溜める","Charge 7 times in a row with enhanced Accumulation","",4],["a70","力の解放","Power Unleashed","蓄積強化で20回以上溜めた攻撃を放つ","Attack after building up 20 charges with enhanced Accumulation","!",4],["a71","生贄","Sacrifice","生贄で致死ダメージを回避する","Survive lethal damage with Sacrifice","",4],["a72","落ち着いて聞いてください","Please Stay Calm","生贄強化で手詰まりから復活する","Escape a deadlock with enhanced Sacrifice","",4],["a73","奴隷は2度死ぬ","A Slave Dies Twice","1プレイで生贄による復活を2回経験する","Revive twice with Sacrifice in one run","*",4],["a128","2度あることは……？","Third Time's the…?","1プレイで強化生贄を3回消費する","Consume enhanced Sacrifice 3 times in one run","!",4],["a75","死してなお","Even in Death","1プレイでミイラの自動合体を100回発動する","Trigger 100 automatic Mummy merges in one run","",4],["a76","底なしの胃袋","Bottomless Pit","空腹を所持して空きマスを13個以上にする","Have 13 empty spaces while holding Hunger","",4],["a77","強欲の果て","Insatiable","強欲で1ターンに5枚以上のタイルを消滅させる","Remove 5 tiles with Greed in one turn","",4],["a78","勇ましく、美しい","Brave and Beautiful","勇者強化を所持して同じ敵と30ターン戦う","Fight one enemy for 30 turns with enhanced Hero","",4],["a79","暴君","Tyrant","帝王を1ターンに3回以上発動する","Trigger Emperor 3 times in one turn","",4],["a80","呪いか、祝福か","Curse or Blessing?","呪福強化の割合ダメージで敵を倒す","Finish an enemy with enhanced Cursed Blessing's HP drain","",4],["a81","人を呪わば","Dig Two Graves","呪福の自傷ダメージでとどめを刺される","Die from Cursed Blessing's self-damage","*",4],["a84","等価交換","Equivalent Exchange","錬金術師で2048以上のタイルを消滅させる","Remove a tile worth at least 2048 with Alchemist","!",4],["a87","七つの大罪","Seven Deadly Sins","1プレイで強欲を発動し、色欲・暴食・憤怒・嫉妬・怠惰を使用する","Trigger Greed and use Lust, Gluttony, Anger, Envy and Sloth in one run","*",4],["a92","命を燃やせ","Burn Bright","呪福・狂戦士・背水を同時に所持する","Hold Cursed Blessing, Berserker and Last Stand together","",4],["a99","真の勇者","True Hero","勇者強化だけを所持して50階を制覇する","Clear floor 50 with enhanced Hero as your only card","*",5],["a100","丸腰","Unarmed","カードを一度も習得せず10階を制覇する","Clear floor 10 without acquiring a card","",5],["a101","己の力","My Own Strength","カードを一度も習得せず30階を制覇する","Clear floor 30 without acquiring a card","",5],["a102","原点回帰","Back to Basics","カードを一度も習得せず50階を制覇する","Clear floor 50 without acquiring a card","*",5],["a103","もったいない精神","Waste Not","使い切りスキルを使わず50階を制覇する","Clear floor 50 without using a one-time skill","",5],["a104","未完成の美学","Beauty in Imperfection","カードを一度も強化せず50階を制覇する","Clear floor 50 without enhancing a card","",5],["a108","一方通行","One Way","上下方向にしか操作せず10階を制覇する","Clear floor 10 using only up and down moves","*",5],["a113","生ける伝説","Living Legend","累計10,000体の敵を倒す","Defeat 10,000 enemies across runs","",2],["a114","合体職人","Merge Master","累計100,000組のタイルを合体させる","Merge a total of 100,000 pairs of tiles","",1],["a117","えっ？","Huh?","1階で敗北する","Lose on floor 1","*",5],["a120","あと一歩","So Close","99階で敗北する","Lose on floor 99","!",5],["a121","人任せ","Leave It to Them","オートプレイで累計100体の敵を倒す","Defeat 100 enemies using autoplay","*",5],["a122","機械に支配された世界","Rise of the Machines","一度も手動で盤面を動かさず100階を制覇する","Clear floor 100 without ever moving the board manually","*",5],["a123","休憩も大切","Take a Break","1プレイの操作時間が1時間を超える","Spend over an hour in active play in one run","*",5],["a160","苦行じみたビルド","A Grueling Build","色眼鏡を強化せず10ターン生存する","Survive 10 turns with unenhanced Colored Glasses","*",4],["a161","どうやってここまで？","How Did You Get Here?","1プレイで全40種のスキルを使用し、カード全21種を強化する","Use all 40 skills and enhance all 21 cards in one run","!",5],["a129","捧げるもの","An Offering","生贄を500ターン連続で所持する","Hold Sacrifice for 500 consecutive turns","",6],["a130","血に飢えて","Bloodthirsty","狂戦士を500ターン連続で所持する","Hold Berserker for 500 consecutive turns","",6],["a131","一斉射撃","Volley","連鎖砲を500ターン連続で所持する","Hold Chain Cannon for 500 consecutive turns","",6],["a132","そんなに驚く？","Startled Much?","過剰反応を500ターン連続で所持する","Hold Overreaction for 500 consecutive turns","",6],["a133","ネズミ算","Exponential Growth","増殖を500ターン連続で所持する","Hold Multiplication for 500 consecutive turns","",6],["a134","もう手放せない","Can't Let Go","依存を500ターン連続で所持する","Hold Dependence for 500 consecutive turns","",6],["a135","生命の神秘","Miracle of Life","胚を500ターン連続で所持する","Hold Embryo for 500 consecutive turns","",6],["a136","祝福をあなたに","Bless You","呪福を500ターン連続で所持する","Hold Cursed Blessing for 500 consecutive turns","",6],["a137","退路はない","No Way Back","背水を500ターン連続で所持する","Hold Last Stand for 500 consecutive turns","",6],["a138","朕が国家なり","I Am the State","帝王を500ターン連続で所持する","Hold Emperor for 500 consecutive turns","",6],["a139","末代まで","For Generations","恨みを500ターン連続で所持する","Hold Grudge for 500 consecutive turns","",6],["a140","いただきます","Bon Appétit","空腹を500ターン連続で所持する","Hold Hunger for 500 consecutive turns","",6],["a141","安らかに眠れない","No Rest for the Dead","ミイラを500ターン連続で所持する","Hold Mummy for 500 consecutive turns","",6],["a142","もっと、もっと！","More, More!","強欲を500ターン連続で所持する","Hold Greed for 500 consecutive turns","",6],["a143","継続は力なり","Persistence Pays","蓄積を500ターン連続で所持する","Hold Accumulation for 500 consecutive turns","",6],["a144","明日は勝てる","Tomorrow I'll Win","ギャンブラーを500ターン連続で所持する","Hold Gambler for 500 consecutive turns","",6],["a145","偏見の塊","Clouded Judgment","色眼鏡を500ターン連続で所持する","Hold Colored Glasses for 500 consecutive turns","",6],["a146","濃縮還元","From Concentrate","抽出を500ターン連続で所持する","Hold Extraction for 500 consecutive turns","",6],["a147","勇者の旅路","A Hero's Journey","勇者を500ターン連続で所持する","Hold Hero for 500 consecutive turns","",6],["a148","タネも仕掛けも","No Tricks Here","マジシャンを1プレイで5回使用する","Use Magician 5 times in one run","",7],["a149","煩悩まみれ","Earthly Desires","色欲を1プレイで5回使用する","Use Lust 5 times in one run","",7],["a85","延々","On and On","ウロボロスを1プレイで5回使用する","Use Ouroboros 5 times in one run","",7],["a150","菌類の逆襲","Fungal Revenge","キノコを1プレイで5回使用する","Use Mushroom 5 times in one run","",7],["a151","契約書は読みましたか？","Read the Fine Print?","悪魔の契約を1プレイで5回使用する","Use Devil’s Contract 5 times in one run","",7],["a152","秩序の崩壊","Order Unraveled","混沌を1プレイで5回使用する","Use Chaos 5 times in one run","",7],["a153","弱きを極めし者","Master of Weakness","弱者を1プレイで5回使用する","Use Weakling 5 times in one run","",7],["a154","黄金の手","Golden Touch","錬金術師を1プレイで5回使用する","Use Alchemist 5 times in one run","",7],["a155","ひっくり返せ！","Flip It!","反転を1プレイで5回使用する","Use Reversal 5 times in one run","",7],["a156","おかわり！","Seconds, Please!","暴食を1プレイで5回使用する","Use Gluttony 5 times in one run","",7],["a86","立派な死神だ","A Fine Reaper","死神を1プレイで5回使用する","Use Reaper 5 times in one run","",7],["a157","芸術は爆発だ","Art Is an Explosion","爆弾を1プレイで5回使用する","Use Bomb 5 times in one run","",7],["a158","潔癖症","Squeaky Clean","洗浄を1プレイで5回使用する","Use Cleanse 5 times in one run","",7],["a159","堪忍袋の緒が切れた","The Last Straw","憤怒を1プレイで5回使用する","Use Anger 5 times in one run","",7],["a162","新たなる力","Newfound Power","初めてスキルを習得する","Learn a skill for the first time","",3],["a163","切り札","Trump Card","初めて使い切りスキルを使用する","Use a one-time skill for the first time","",4],["a164","長い付き合い","Longtime Companion","いずれかのカードを50ターン連続で所持する","Hold any card for 50 consecutive turns","",6],["a165","隣の芝生","The Grass Is Greener","嫉妬を500ターン連続で所持する","Hold Envy for 500 consecutive turns","",6],["a166","果報は寝て待て","Good Things Come to Those Who Wait","怠惰を500ターン連続で所持する","Hold Sloth for 500 consecutive turns","",6],["a167","我こそは","I Am the One","傲慢を1プレイで5回使用する","Use Pride 5 times in a run","",7],["a168","伝説の一夜","A Legendary Night","ギャンブラーでジャックポットを7回連続で引く","Roll seven consecutive Gambler jackpots","!",4],["a169","地産地消","Locally Sourced","嫉妬強化と呪福強化を同時に所持する","Hold enhanced Envy and enhanced Blessing at the same time","",4]])goals89.push(Object.assign([id,ja,en,j,e],{mask,group90}));
 const hold90={"129": "sacrifice", "130": "berserker", "131": "chainCannon", "132": "overreaction", "133": "multiplication", "134": "dependence", "135": "embryo", "136": "blessing", "137": "backwater", "138": "emperor", "139": "grudge", "140": "hunger", "141": "mummy", "142": "greed", "143": "accumulation", "144": "gambler", "145": "colored", "146": "extraction", "147": "hero"},use90={"148": "magician", "149": "lust", "85": "ouroboros", "150": "mushroom", "151": "devil", "152": "chaos", "153": "weakling", "154": "alchemist", "155": "reversal", "156": "gluttony", "86": "reaper", "157": "bomb", "158": "cleanse", "159": "anger"},holdMap90={"sacrifice": 129, "berserker": 130, "chainCannon": 131, "overreaction": 132, "multiplication": 133, "dependence": 134, "embryo": 135, "blessing": 136, "backwater": 137, "emperor": 138, "grudge": 139, "hunger": 140, "mummy": 141, "greed": 142, "accumulation": 143, "gambler": 144, "colored": 145, "extraction": 146, "hero": 147},useMap90={"magician": 148, "lust": 149, "ouroboros": 85, "mushroom": 150, "devil": 151, "chaos": 152, "weakling": 153, "alchemist": 154, "reversal": 155, "gluttony": 156, "reaper": 86, "bomb": 157, "cleanse": 158, "anger": 159};
 hold90[165]="envy";hold90[166]="sloth";holdMap90.envy=165;holdMap90.sloth=166;use90[167]="pride";useMap90.pride=167;
 const progressKey='2048rogue.progress.89';
@@ -2019,7 +2149,7 @@ function notify89(){
  if(motionOK())box.animate([{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'none',offset:.1},{opacity:1,offset:.87},{opacity:0}],2600);
  setTimeout(()=>{notices89.shift();notify89()},2600)
 }
-const run90={manualMoves:0,enhanced:new Set(),uses:{},sinUsed:{},held:{},swaps:0,boost:false,revives:0,resets:0,autoPairs:0,streak:0,sideways:false,greed:false,turns:0,auto:false,active:0,greedy:0,royal:0,heal:0};
+const run90={manualMoves:0,autoMoves:0,jackpotStreak:0,maxJackpotStreak:0,enhanced:new Set(),uses:{},sinUsed:{},held:{},swaps:0,boost:false,revives:0,resets:0,autoPairs:0,streak:0,sideways:false,greed:false,turns:0,auto:false,active:0,greedy:0,royal:0,heal:0};
 const got90=(n)=>{if(playing&&!earned.has('a'+n))award89('a'+n)};
 const cards90=defs.filter(d=>d[3]==='card').map(d=>d[2]);
 const repeats90=defs.filter(d=>d[3]==='repeat').map(d=>d[2]);
@@ -2027,7 +2157,7 @@ const groupCount90=()=>cards90.filter(id=>journal.counts[id]||journal.counts['pl
 const plusCount90=()=>cards90.filter(id=>journal.counts['plus.'+id]).length;
 function progress90(key){
  const n=Number(key.slice?.(1)),r=run90;
- const counts={61:[groupCount90(),cards90.length],62:[plusCount90(),cards90.length],113:[journal.kills,10000],114:[journal.pairs,10000]};
+ const counts={61:[groupCount90(),cards90.length],62:[plusCount90(),cards90.length],113:[journal.kills,10000],114:[journal.pairs,100000]};
  if(playing){
    counts[65]=[r.swaps,10];counts[75]=[r.autoPairs,100];
    if(hold90[n])counts[n]=[r.held[hold90[n]]||0,500];
@@ -2036,7 +2166,7 @@ function progress90(key){
  return counts[n]?.map(total).join(' / ');
 }
 function checkHistory90(grant){
- for(const [k,min,id] of [['tile',2048,15],['tile',16384,17],['tile',1048576,126],['combo',50,30],['combo',100,31],['combo',500,127],['hit',1000,34],['hit',1e6,37],['hit',1e9,38],['kills',10000,113],['pairs',10000,114],['autokills',100,121]])
+ for(const [k,min,id] of [['tile',2048,15],['tile',16384,17],['tile',1048576,126],['combo',50,30],['combo',100,31],['combo',500,127],['hit',1000,34],['hit',1e6,37],['hit',1e9,38],['kills',10000,113],['pairs',100000,114],['autokills',100,121]])
    if(journal[k]>=min)grant(id);
  const plus=plusCount90();
  if(plus)grant(56);
@@ -2049,7 +2179,7 @@ function checkHistory90(grant){
 if(!prefs89.easy)checkHistory90(n=>earned.add('a'+n));
 function countPairs90(n){
  if(!n)return;
- journal.pairs+=n;changed();if(journal.pairs>=10000)award89('a114');
+ journal.pairs+=n;if(activeRun109)activeRun109.pairs+=n;changed();if(journal.pairs>=100000)award89('a114');
 }
 function board90(){
  if(!playing)return;
@@ -2071,11 +2201,13 @@ function learned90(id,boost){
  if(boost){r.enhanced.add(id);r.boost=true;got90(56)}
  if(cards90.filter(up).length>=5)got90(58);
  if(skills.blessing&&skills.berserker&&skills.backwater)got90(92);
+ if(up('envy')&&up('blessing'))got90(169);
  if(r.uses[id]>=5&&repeats90.includes(id))got90(useMap90[id]);
  if(cards90.every(id=>r.enhanced.has(id))&&defs.every(d=>r.uses[d[2]]))got90(161);
  sins90();checkHistory90(got90);board90();
 }
 function loseCard90(id){
+ if(id==='gambler')run90.jackpotStreak=0;
  if(up(id))got90(60);
  run90.held[id]=0;
 }
@@ -2086,7 +2218,7 @@ function revive90(stuck){
 }
 function turn90(dir,auto){
  const r=run90;
- r.auto=auto;if(!auto)r.manualMoves++;r.turns++;r.greedy=r.royal=r.heal=0;
+ r.auto=auto;if(!auto)r.manualMoves++;else r.autoMoves++;r.turns++;r.greedy=r.royal=r.heal=0;
  if(dir==='left'||dir==='right')r.sideways=true;
  if(r.turns>=50)got90(45);
  if(r.turns>=100)got90(46);
@@ -2101,6 +2233,12 @@ function survived90(){
    if(n>=500&&holdMap90[id])got90(holdMap90[id]);
    if(id==='colored'&&n>=10&&!up(id))got90(160);
  }
+}
+function recordJackpot109(multiplier){
+ if(!playing||!skills.gambler)return;
+ run90.jackpotStreak=multiplier===3?run90.jackpotStreak+1:0;
+ run90.maxJackpotStreak=Math.max(run90.maxJackpotStreak,run90.jackpotStreak);
+ if(run90.jackpotStreak>=7)got90(168);
 }
 function hit90(d){
  if(d>0&&Number.isFinite(d)){
@@ -2162,13 +2300,13 @@ A108(0,'merge',0,1); A108(0,'win',1,1,['merge']); A108(0,'lost',1,0,['merge']);
 A108(1,'merge',0,1,[],true);
 A108(1,'a15',1,0,['merge']);A108(1,'a17',2,0,['a15']);A108(1,'a126',3,0,['a17']);
 A108(1,'a23',1,1,['merge']);A108(1,'a21',2,1,['a23']);
-A108(1,'a30',1,2,['merge']);A108(1,'a31',2,2,['a30']);A108(1,'a127',3,2,['a31']);
+A108(1,'a30',1,2,['merge']);A108(1,'a31',2,2,['a30']);A108(1,'a127',3,2,['a31']);A108(1,'a114',1,3,['merge']);
 A108(2,'win',0,2,[],true);
 A108(2,'a34',1,0,['win']);A108(2,'a37',2,0,['a34']);A108(2,'a38',3,0,['a37']);
 A108(2,'a39',1,1,['win']);A108(2,'a40',2,1,['a39']);
 A108(2,'a41',1,2,['win']);A108(2,'a43',2,2,['a41']);
 A108(2,'a45',1,3,['win']);A108(2,'a46',2,3,['a45']);
-A108(2,'a47',1,4,['win']);A108(2,'a48',2,4,['a47']);A108(2,'a50',1,5,['win']);A108(2,'a53',2,5,['a50']);
+A108(2,'a47',1,4,['win']);A108(2,'a48',2,4,['a47']);A108(2,'a50',1,5,['win']);A108(2,'a53',2,5,['a50']);A108(2,'a113',1,6,['win']);
 A108(3,'a162',0,1);
 A108(3,'a56',1,0,['a162']);A108(3,'a58',2,0,['a56']);A108(3,'a60',2,1,['a56']);
 A108(3,'a61',1,2,['a162']);A108(3,'a62',3,2,['a61','a56']);A108(3,'a64',4,2,['a62']);
@@ -2192,7 +2330,7 @@ atlasSpecial108('hunger','a76',3);
 atlasSpecial108('mummy','a75',3);
 atlasSpecial108('greed','a77',3);
 atlasSpecial108('accumulation','a69',3);atlasSpecial108('accumulation','a70',4,'a69');
-atlasSpecial108('gambler','a67',3);
+atlasSpecial108('gambler','a67',3);atlasSpecial108('gambler','a168',4,'a67');
 atlasSpecial108('colored','a160',3);
 atlasSpecial108('hero','a78',3);
 const atlasRepeatRow108=23;
@@ -2201,7 +2339,7 @@ defs.filter(d=>d[3]==='repeat').forEach((d,i)=>{
  const id='a'+useMap90[d[2]]; A108(4,id,2,atlasRepeatRow108+i,['a163'],false,d[2],'use');
  if(d[2]==='alchemist')A108(4,'a84',3,atlasRepeatRow108+i,[id],false,d[2]);
 });
-A108(4,'a92',1,40,['a162']);A108(4,'a87',1,41,['a162']);
+A108(4,'a92',1,40,['a162']);A108(4,'a87',1,41,['a162']);A108(4,'a169',1,42,['a162']);
 atlasLabels108[4]=[
  [32,12,'カードの長期所持','Card mastery'],
  [32,40+atlasRepeatRow108*94-27,'使い切りスキルの反復使用','One-time skill mastery'],
@@ -2210,7 +2348,7 @@ atlasLabels108[4]=[
 A108(5,'win',0,3,[],true);
 A108(5,'a100',1,0,['win']);A108(5,'a101',2,0,['a100']);A108(5,'a102',3,0,['a101']);
 A108(5,'a103',1,1,['win']);A108(5,'a104',2,1,['win']);A108(5,'a99',3,1,['a104']);
-A108(5,'a108',1,2,['win']);A108(5,'a113',1,3,['win']);A108(5,'a114',2,3,['win']);
+A108(5,'a108',1,2,['win']);
 A108(5,'lost',0,5,[],true);A108(5,'a117',1,5,['lost']);A108(5,'a120',2,5,['lost']);
 A108(5,100,1,6,[],true);A108(5,'a121',2,6,[100]);A108(5,'a122',3,6,['a121']);
 A108(5,'a123',1,4,['win']);A108(5,'a161',4,2,['a99','a102']);
@@ -2250,6 +2388,7 @@ function atlasIcon108(n,tree){
  return atlasGroups108[tree][2];
 }
 let atlasTree108=0,atlasSelect108='merge',atlasState108={},atlasFresh108=null,atlasFreshTimer108=0;
+let atlasFull109=false,atlasDetailOpen109=true;
 function atlasProgress108(n){
  const id=n.id,g=atlasGoal108.get(id),k=Number(id.slice(1)),r=run90;
  if(atlasEarned108(id))return null;
@@ -2259,7 +2398,7 @@ function atlasProgress108(n){
   a30:[journal.combo,50],a31:[journal.combo,100],a127:[journal.combo,500],
   a34:[journal.hit,1000],a37:[journal.hit,1e6],a38:[journal.hit,1e9],
   a61:[groupCount90(),cards90.length],a62:[plusCount90(),cards90.length],
-  a113:[journal.kills,10000],a114:[journal.pairs,10000],a121:[journal.autokills,100]
+  a113:[journal.kills,10000],a114:[journal.pairs,100000],a121:[journal.autokills,100]
  };
  if(typeof g[0]==='number')return [Math.max(0,journal.floor-1),g[0],T('最高制覇階層','Best floor cleared')];
  if(values[id])return [...values[id],T('記録の進捗','Recorded progress')];
@@ -2291,9 +2430,9 @@ function achievementHTML(){
  const tabs=atlasGroups108.map(([ja,en,symbol,color],i)=>{const [d,t]=atlasTotals108(i);return '<button class="atlasTab" data-atlas-tree="'+i+'" style="--tree:'+color+'" aria-pressed="'+(atlasTree108===i)+'"><span class="tabSymbol">'+symbol+'</span><span class="tabTitle">'+T(ja,en)+'</span><span class="tabCount">'+d+'/'+t+'</span></button>'}).join('');
  const recent=[...pendingAtlas108].filter(id=>atlasHome108.has(id)&&atlasEarned108(id)).length;
  const next=atlasTrees108[atlasTree108].some(n=>!n.ref&&atlasVisible108(n)&&!atlasEarned108(n.id)&&atlasPrereq108(n));
- return '<div class="atlasSummary"><span>'+T('実績達成','Completed')+'</span><progress max="'+Math.max(1,n)+'" value="'+done+'"></progress><strong>'+done+' / '+n+' · '+Math.round(done/Math.max(1,n)*100)+'%</strong></div><nav class="atlasTabs" aria-label="'+T('実績ツリー','Achievement trees')+'">'+tabs+'</nav><div class="atlasTools"><button data-atlas-zoom="-1" aria-label="'+T('縮小','Zoom out')+'">−</button><span class="atlasZoom" id="atlasZoom108">100%</span><button data-atlas-zoom="1" aria-label="'+T('拡大','Zoom in')+'">＋</button><button data-atlas-reset>'+T('初期位置','Reset view')+'</button><button data-atlas-next '+(next?'':'disabled')+'>'+T('次の目標','Next goal')+'</button><button class="atlasNew" data-atlas-new '+(recent?'':'disabled')+'>'+T('新着','New')+(recent?' '+recent:'')+'</button></div>'+
+ return '<div class="atlasSummary"><span>'+T('実績達成','Completed')+'</span><progress max="'+Math.max(1,n)+'" value="'+done+'"></progress><strong>'+done+' / '+n+' · '+Math.round(done/Math.max(1,n)*100)+'%</strong></div><nav class="atlasTabs" aria-label="'+T('実績ツリー','Achievement trees')+'">'+tabs+'</nav><div class="atlasTools"><button data-atlas-zoom="-1" aria-label="'+T('縮小','Zoom out')+'">−</button><span class="atlasZoom" id="atlasZoom108">100%</span><button data-atlas-zoom="1" aria-label="'+T('拡大','Zoom in')+'">＋</button><button data-atlas-reset>'+T('初期位置','Reset view')+'</button><button data-atlas-next '+(next?'':'disabled')+'>'+T('次の目標','Next goal')+'</button><button class="atlasFullscreenButton109" data-atlas-full aria-pressed="'+atlasFull109+'">'+(atlasFull109?T('全画面解除','Exit full view'):T('全画面','Full view'))+'</button>'+(atlasFull109?'<button data-atlas-details>'+ (atlasDetailOpen109?T('詳細を隠す','Hide details'):T('詳細を表示','Show details'))+'</button>':'')+'<button class="atlasNew" data-atlas-new '+(recent?'':'disabled')+'>'+T('新着','New')+(recent?' '+recent:'')+'</button></div>'+
  (atlasTree108===4?'<div class="atlasJump"><button data-atlas-jump="a164">'+T('カード所持','Card mastery')+'</button><button data-atlas-jump="a163">'+T('使い切り','One-time mastery')+'</button><button data-atlas-jump="a92">'+T('複合','Combinations')+'</button></div>':'')+
- '<div class="atlasMain"><div class="atlasView" id="atlasView108" tabindex="0" aria-label="'+T('実績ツリー。ドラッグまたは矢印キーで移動、ホイールで拡大縮小','Achievement tree. Drag or arrow keys to pan; wheel to zoom')+'"><div class="atlasWorld" id="atlasWorld108"></div><div class="atlasHint">'+T('ドラッグ / ピンチ・ホイール','Drag / pinch or wheel')+'</div></div><aside class="atlasDetail" id="atlasDetail108" aria-live="polite">'+atlasDetailHTML108()+'</aside></div>';
+ '<div class="atlasMain"><div class="atlasView" id="atlasView108" tabindex="0" aria-label="'+T('実績ツリー。ドラッグまたは矢印キーで移動、ホイールで拡大縮小','Achievement tree. Drag or arrow keys to pan; wheel to zoom')+'"><div class="atlasWorld" id="atlasWorld108"></div><div class="atlasHint">'+T('1本指で移動 / 2本指で拡大縮小','Drag to pan / pinch or wheel')+'</div></div><aside class="atlasDetail" id="atlasDetail108" aria-live="polite" '+(atlasFull109&&!atlasDetailOpen109?'hidden':'')+'>'+atlasDetailHTML108()+'</aside></div>';
 }
 function atlasRenderWorld108(){
  const world=$('atlasWorld108');if(!world)return;
@@ -2328,11 +2467,11 @@ function atlasCurrent108(){
 }
 function atlasApply108(){
  const v=$('atlasView108'),w=$('atlasWorld108');if(!v||!w)return;
- const s=atlasCurrent108(),pad=28;
- const axis=(p,size,view)=>Math.max(Math.min(pad,view-size-pad),Math.min(pad,p));
- // Center content only when smaller than the viewport; otherwise constrain its bounds.
- s.x=Number(w.dataset.w)*s.z<v.clientWidth-2*pad?(v.clientWidth-Number(w.dataset.w)*s.z)/2:axis(s.x,Number(w.dataset.w)*s.z,v.clientWidth);
- s.y=Number(w.dataset.h)*s.z<v.clientHeight-2*pad?(v.clientHeight-Number(w.dataset.h)*s.z)/2:axis(s.y,Number(w.dataset.h)*s.z,v.clientHeight);
+ const s=atlasCurrent108();
+ const axis=(p,size,view)=>Math.max(Math.min(24,view*.5-size),Math.min(Math.max(24,view*.5),p));
+ // Allow one-finger translation even when the world fits the viewport.
+ s.x=axis(s.x,Number(w.dataset.w)*s.z,v.clientWidth);
+ s.y=axis(s.y,Number(w.dataset.h)*s.z,v.clientHeight);
  w.style.transform='translate('+s.x+'px,'+s.y+'px) scale('+s.z+')';
  $('atlasZoom108').textContent=Math.round(s.z*100)+'%';
 }
@@ -2348,6 +2487,25 @@ function atlasFocus108(id,center=true){
  $('atlasDetail108').innerHTML=atlasDetailHTML108();
  if(center){const s=atlasCurrent108();s.x=v.clientWidth/2-(n.x+71)*s.z;s.y=v.clientHeight/2-(n.y+37)*s.z;atlasApply108()}
  return true;
+}
+function atlasSelectInput109(id){
+ if(!atlasFocus108(id,false))return;
+ if(atlasFull109&&!atlasDetailOpen109){
+   atlasDetailOpen109=true;$('atlasDetail108').hidden=false;
+   const toggle=book.querySelector('[data-atlas-details]');if(toggle)toggle.textContent=T('詳細を隠す','Hide details');
+   requestAnimationFrame(atlasApply108);
+ }
+}
+function atlasToggleFull109(){
+ atlasFull109=!atlasFull109;atlasDetailOpen109=!atlasFull109;
+ drawBook(false);
+ requestAnimationFrame(atlasApply108);
+}
+function atlasToggleDetails109(){
+ atlasDetailOpen109=!atlasDetailOpen109;
+ $('atlasDetail108').hidden=!atlasDetailOpen109;
+ const toggle=book.querySelector('[data-atlas-details]');if(toggle)toggle.textContent=atlasDetailOpen109?T('詳細を隠す','Hide details'):T('詳細を表示','Show details');
+ requestAnimationFrame(atlasApply108);
 }
 function atlasReset108(){
  const s=atlasCurrent108();s.z=innerWidth<=650?.75:.88;s.x=10;s.y=10;
@@ -2377,7 +2535,7 @@ function atlasNew108(){
 function atlasBind108(){
  const v=$('atlasView108');if(!v)return;
  atlasRenderWorld108();
- const points=new Map();let dragged=false,suppressUntil=0,gesture=null;
+ const points=new Map();let dragged=false,suppressUntil=0,gesture=null,tapNode=null,mouseId=null;
  const resetGesture=()=>{
    const p=[...points.values()];
    if(!p.length){gesture=null;return}
@@ -2385,30 +2543,71 @@ function atlasBind108(){
    const cx=p.length>1?(p[0].x+p[1].x)/2:p[0].x,cy=p.length>1?(p[0].y+p[1].y)/2:p[0].y;
    gesture={cx,cy,x:s.x,y:s.y,z:s.z,dist:p.length>1?Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)):0,rx:r.left,ry:r.top};
  };
+ const begin=(node)=>{
+   if(!points.size){dragged=false;tapNode=node?.closest?.('[data-atlas-node]')?.dataset.atlasNode||null}
+ };
+ const markDrag=()=>{dragged=true;tapNode=null;v.classList.add('dragging')};
+ const update=()=>{
+   if(!gesture||!points.size)return;
+   const p=[...points.values()],s=atlasCurrent108(),g=gesture;
+   const cx=p.length>1?(p[0].x+p[1].x)/2:p[0].x,cy=p.length>1?(p[0].y+p[1].y)/2:p[0].y;
+   if(!dragged&&Math.hypot(cx-g.cx,cy-g.cy)<3)return;
+   if(!dragged)markDrag();
+   const z=p.length>1?Math.max(.5,Math.min(2,g.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/Math.max(1,g.dist))):g.z;
+   s.z=z;s.x=cx-g.rx-(g.cx-g.rx-g.x)*z/g.z;s.y=cy-g.ry-(g.cy-g.ry-g.y)*z/g.z;
+   atlasApply108();
+ };
+ const finish=(cancelled=false)=>{
+   if(!points.size){
+     suppressUntil=performance.now()+350;
+     if(!cancelled&&!dragged&&tapNode)atlasSelectInput109(tapNode);
+     v.classList.remove('dragging');tapNode=null;gesture=null;
+   }else resetGesture();
+ };
+ // Explicit non-passive touch events: iOS and Android can pan even when the
+ // finger starts on a button. Do not transfer native touch pointer capture.
+ v.addEventListener('touchstart',e=>{
+   if(mouseId!==null)return;
+   e.preventDefault();begin(e.target);
+   for(const t of e.changedTouches)points.set('t'+t.identifier,{x:t.clientX,y:t.clientY});
+   if(points.size>1)markDrag();
+   resetGesture();
+ },{passive:false});
+ v.addEventListener('touchmove',e=>{
+   if(!points.size||mouseId!==null)return;
+   e.preventDefault();
+   for(const t of e.changedTouches)if(points.has('t'+t.identifier))points.set('t'+t.identifier,{x:t.clientX,y:t.clientY});
+   update();
+ },{passive:false});
+ const finishTouch=(e,cancelled)=>{
+   if(!points.size||mouseId!==null)return;
+   e.preventDefault();
+   for(const t of e.changedTouches)points.delete('t'+t.identifier);
+   if(cancelled)markDrag();
+   finish(cancelled);
+ };
+ v.addEventListener('touchend',e=>finishTouch(e,false),{passive:false});
+ v.addEventListener('touchcancel',e=>finishTouch(e,true),{passive:false});
+ // Mouse and stylus use Pointer Events, touch is handled exclusively above.
  v.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='mouse'&&e.button!==0)return;
-   if(!points.size)dragged=false;
-   points.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(points.size>1){dragged=true;v.classList.add('dragging');for(const p of points.keys())try{v.setPointerCapture(p)}catch{}}
+   if(e.pointerType==='touch'||e.button!==0||points.size)return;
+   e.preventDefault();begin(e.target);mouseId=e.pointerId;points.set('m'+e.pointerId,{x:e.clientX,y:e.clientY});
+   try{v.setPointerCapture(e.pointerId)}catch{}
    resetGesture();
  });
  v.addEventListener('pointermove',e=>{
-   if(!points.has(e.pointerId)||!gesture)return;
-   points.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...points.values()],s=atlasCurrent108(),g=gesture;
-   const cx=p.length>1?(p[0].x+p[1].x)/2:p[0].x,cy=p.length>1?(p[0].y+p[1].y)/2:p[0].y;
-   if(!dragged&&Math.hypot(cx-g.cx,cy-g.cy)<5)return;
-   if(!dragged){dragged=true;v.classList.add('dragging');try{v.setPointerCapture(e.pointerId)}catch{}}
-   const z=p.length>1?Math.max(.5,Math.min(2,g.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/Math.max(1,g.dist))):g.z;
-   s.z=z;s.x=cx-g.rx-(g.cx-g.rx-g.x)*z/g.z;s.y=cy-g.ry-(g.cy-g.ry-g.y)*z/g.z;
-   atlasApply108();e.preventDefault();
+   if(e.pointerType==='touch'||mouseId!==e.pointerId)return;
+   points.set('m'+e.pointerId,{x:e.clientX,y:e.clientY});update();e.preventDefault();
  });
- const end=e=>{
-   if(!points.has(e.pointerId))return;points.delete(e.pointerId);
-   if(dragged)suppressUntil=performance.now()+250;
-   if(!points.size)v.classList.remove('dragging');resetGesture();
+ const endMouse=(e,cancelled)=>{
+   if(e.pointerType==='touch'||mouseId!==e.pointerId)return;
+   points.delete('m'+e.pointerId);mouseId=null;finish(cancelled);
  };
- v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);v.addEventListener('lostpointercapture',end);
- v.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.stopImmediatePropagation();e.preventDefault()}},true);
+ v.addEventListener('pointerup',e=>endMouse(e,false));
+ v.addEventListener('pointercancel',e=>endMouse(e,true));
+ v.addEventListener('lostpointercapture',e=>endMouse(e,true));
+ // Drag/tap handlers select directly, whereas Enter/Space still activate buttons.
+ v.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<suppressUntil){e.stopImmediatePropagation();e.preventDefault()}},true);
  v.addEventListener('wheel',e=>{e.preventDefault();const r=v.getBoundingClientRect();atlasZoomAt108(atlasCurrent108().z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  v.addEventListener('keydown',e=>{
    const s=atlasCurrent108(),m={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};
@@ -2549,18 +2748,19 @@ function entries(kind,enhanced=false){
  return defs.filter(d=>d[3]===kind).map(d=>({d,enhanced,n:journal.counts[(enhanced?'plus.':'')+d[2]]||0}))
 }
 function statsHTML(){
+ syncRun109();
  const all=[],bars=[];
  for(const k of ['card','plus','repeat','level','foes']){
    const label=k==='foes'?types().foes:k==='plus'?T('強化カード','Enhanced'):categories()[k];
    const rows=k==='foes'?enemies.map(e=>({n:journal.foes[e.type]})):entries(k==='plus'?'card':k,k==='plus');
-   if(k!=='foes')all.push(...rows);
+   if(k==='card'||k==='plus'||k==='repeat')all.push(...rows);
    const count=rows.filter(r=>r.n).length;
    bars.push('<div class="progressLine"><span>'+label+'</span><progress value="'+count+'" max="'+rows.length+'"></progress><b>'+count+' / '+rows.length+'</b></div>')
  }
  const top=all.filter(r=>r.n).sort((a,b)=>b.n-a.n).slice(0,5);
  const labels={floor:T('最高到達階','Best floor'),score:T('ハイスコア','High score'),combo:T('最大コンボ','Best combo'),tile:T('最大タイル','Highest tile'),atk:T('最大基礎攻撃力','Peak base ATK'),hit:T('最大与ダメージ（1撃）','Strongest hit'),kills:T('累計撃破数','Enemies defeated'),plays:T('累計プレイ回数','Runs started')};
  return '<div class="metrics">'+Object.entries(labels).map(([k,l])=>'<div><span>'+l+'</span><b>'+total(journal[k])+'</b></div>').join('')+'</div><div class="summaryGrid"><section><h3>'+T('収集状況','Collection')+'</h3>'+bars.join('')+'</section><section><h3>'+T('習得回数 TOP 5','Most learned · Top 5')+'</h3>'+
- (top.map((r,i)=>'<div class="rank"><b>0'+(i+1)+'</b><span>'+skillName(r.d[0])+(r.enhanced?' · '+T('強化','Enhanced'):'')+'</span><strong>'+total(r.n)+T('回','×')+'</strong></div>').join('')||'<p>'+T('スキルを習得すると、ここに表示されます。','Learn a skill to start your ranking.')+'</p>')+'</section></div>'
+ (top.map((r,i)=>'<div class="rank"><b>0'+(i+1)+'</b><span>'+skillName(r.d[0])+(r.enhanced?' · '+T('強化','Enhanced'):'')+'</span><strong>'+total(r.n)+T('回','×')+'</strong></div>').join('')||'<p>'+T('スキルを習得すると、ここに表示されます。','Learn a skill to start your ranking.')+'</p>')+'</section></div>'+recentRunsHTML109()
 }
 function skillHTML(){
  const enhanced=group==='card'&&plus,rows=entries(group,enhanced);
@@ -2593,6 +2793,7 @@ function drawBook(reset=true){
  const scroll=$('bookScroll'),y=scroll.scrollTop;
  const firstAtlas=page==='goals'&&!atlasState108[atlasTree108];
  scroll.classList.toggle('atlasScroll',page==='goals');
+ book.classList.toggle('atlasFullscreen109',page==='goals'&&atlasFull109);
  $('bookNav').innerHTML=Object.entries(tabs89()).map(([k,l])=>'<button data-page="'+k+'" aria-pressed="'+(k===page)+'">'+l+'</button>').join('');
  scroll.innerHTML=(page==='goals'?achievementHTML():page==='records'?statsHTML():page==='skills'?skillHTML():foeHTML())+
  (page==='goals'?'':'<p class="bookNote">'+(saved?T('習得回数はこのブラウザでの本編プレイを集計します。通常と強化は別集計です。','Counts track runs in this browser. Normal and enhanced skills are counted separately.'):T('保存機能が使えないため、記録はこのページを閉じるまで有効です。','Storage unavailable. Records last only until this page closes.'))+'</p>');
@@ -2600,18 +2801,22 @@ function drawBook(reset=true){
  if(page==='goals'){atlasBind108();if(firstAtlas)atlasReset108()}
 }
 function openBook(section){
- flushJournal();
+ syncRun109();flushJournal();
  if(!earned.has('merge')&&!earned.has('win'))return;
  page=typeof section==='string'&&Object.hasOwn(tabs89(),section)?section:earned.has('merge')?'goals':'records';group='card';plus=false;order='default';bookLabels();book.showModal();drawBook();if(page==='goals'&&pendingAtlas108.size)atlasNew108()
 }
 $('bookStart').onclick=$('bookEnd').onclick=openBook;
 $('closeBook').onclick=()=>book.close();
+book.addEventListener('cancel',e=>{if(atlasFull109){e.preventDefault();atlasToggleFull109()}});
+book.addEventListener('close',()=>{atlasFull109=false;atlasDetailOpen109=true;book.classList.remove('atlasFullscreen109')});
 $('bookLang').onclick=()=>setLanguage(T('en','ja'));
 book.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
  if(d.atlasTree!==undefined){atlasSwitch108(Number(d.atlasTree));return}
- if(d.atlasNode!==undefined){atlasFocus108(d.atlasNode,false);return}
+ if(d.atlasNode!==undefined){atlasSelectInput109(d.atlasNode);return}
+ if(d.atlasFull!==undefined){atlasToggleFull109();return}
+ if(d.atlasDetails!==undefined){atlasToggleDetails109();return}
  if(d.atlasZoom!==undefined){atlasZoomAt108(atlasCurrent108().z+Number(d.atlasZoom)*.15);return}
  if(d.atlasReset!==undefined){atlasReset108();return}
  if(d.atlasNext!==undefined){atlasNext108();return}
@@ -3856,6 +4061,7 @@ async function move(dir,auto90=false){
       if(spent94>=20)got90(70);
       releaseCharge(spent94);
     }
+    if(!nap92&&skills.gambler)recordJackpot109(gamblerMultiplier);
     if(charged92&&!nap92){recordSin90('envy');envy92=0;}
     for(let i=0;i<attacks;i++){
       hit90(damage);best('hit',damage);enemy.hp-=damage;
@@ -3938,7 +4144,7 @@ async function move(dir,auto90=false){
   if(up('hero'))baseAttack*=1.01;
   if(up('blessing')){
     baseAttack*=1.03;
-    hurt(Math.ceil(maxHp*.03),false);if(playerHp<=0)got90(81);
+    hurt(Math.ceil(maxHp*.03),false,'blessing');if(playerHp<=0)got90(81);
     if(enemy.hp>0){const drain=Math.ceil(enemy.maxHp*.02);hit90(drain);best('hit',drain);enemy.hp-=drain;if(enemy.hp<=0&&playerHp>0)got90(80);curseFlash()}
     if(playerHp<=0){paintMove();gameOver();return}
   }
@@ -3960,7 +4166,7 @@ async function move(dir,auto90=false){
 
   if(playerHp>0&&skills.blessing&&!up('blessing')){
     baseAttack*=1.03;
-    hurt(Math.max(1,Math.ceil(maxHp*0.03)),false);if(playerHp<=0)got90(81);
+    hurt(Math.max(1,Math.ceil(maxHp*0.03)),false,'blessing');if(playerHp<=0)got90(81);
   }
 
   survived90();
@@ -4050,7 +4256,6 @@ function enemyAttack(){
   }
 
   if(skills.envy)d=Math.ceil(d*1.3);
-  if(playerHp>d)fillEnvy92(d);
   hurt(d,true);
   queueBoardDiff(beforeEnemyAttack,board);
 
@@ -4069,7 +4274,7 @@ function enemyAttack(){
 }
 
 async function win(){
-  if(playing){journal.kills++;clear90();changed(true);award89('win');award89(floor)}
+  if(playing){journal.kills++;if(activeRun109)activeRun109.kills++;clear90();changed(true);award89('win');award89(floor)}
   mageTarget=-1;
   hunterTarget=-1;
 
@@ -4130,7 +4335,7 @@ function canMoves(){
 
 function gameOver(){
   if(playing){award89('lost');if(floor===1)got90(117);if(floor===99)got90(120)}clearTimeout(moveJob);clearTimeout(choiceJob);
-  sample();flushJournal();playing=false;
+  sample();finishRun109('gameover');flushJournal();playing=false;
   $('final').textContent=currentLang==='en'?`Floor Reached: ${floor}　Score: ${score}`:`到達フロア: ${floor}　スコア: ${score}`;
   $('gameover').style.display='flex';
   canMove=false;
@@ -4548,7 +4753,7 @@ $('pauseFoes').onclick=()=>openBook('foes');
 $('pauseRecords').onclick=()=>openBook('goals');
 $('pauseRestart').onclick=()=>confirmMode(true);
 $('cancelRestart').onclick=()=>confirmMode(false);
-$('confirmRestart').onclick=()=>{flushJournal();location.reload()};
+$('confirmRestart').onclick=()=>{finishRun109('restart');flushJournal();location.reload()};
 pauseMenu.addEventListener('cancel',e=>{e.preventDefault();togglePause()});
 
 function start(){
@@ -4557,7 +4762,7 @@ function start(){
   const easyBanner=$('easyBanner89');
   clearTimeout(easyBannerTimer89);
   easyBanner.hidden=true;
-  refresh89();journal.plays++;noteEnemy();sample();changed(true);
+  refresh89();journal.plays++;beginRun109();noteEnemy();sample();changed(true);
   unlockAudio();
   ensureAudio();
   canMove=true;schedule89();
