@@ -2285,7 +2285,7 @@ function playOneShot(){
  const event=pendingOneShot;pendingOneShot=null;
  if(!event)return;
  if(event.id==='chaos')chaosMist();
- if(event.id==='ouroboros'&&motionOK())skillArt.devour();
+ if(event.id==='ouroboros'){playOuroborosSound();if(motionOK())skillArt.devour();}
  if(event.id==='bomb'){if(motionOK())skillArt.bomb();sample73(0,.8,1,.14)}
  if(event.id==='anger')sample73(1,.49);
  paintEffect(event)
@@ -2792,9 +2792,51 @@ function restFx94(amount,nap){
    napTimer94=setTimeout(()=>mark.remove(),920)
  }
 }
-function playSlothMissSound(){
- // Original short, descending retro-RPG miss cue; not a sample of an existing game sound.
- ensureAudio();tone(205,.085,'square',.035);setTimeout(()=>tone(148,.12,'triangle',.03),65);setTimeout(()=>tone(112,.09,'sine',.018),125)
+function playSlothNapSound(){
+ // 低く息が震える、短いいびき音「ぐごぉぉぉ」。
+ const a=ensureAudio();if(!a)return;
+ try{
+  const now=a.currentTime,dur=.92;
+  const count=Math.ceil(a.sampleRate*dur),buf=a.createBuffer(1,count,a.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<count;i++){
+   const t=i/a.sampleRate;
+   data[i]=(Math.random()*2-1)*(.65+.35*Math.sin(t* Math.PI*3));
+  }
+  const src=a.createBufferSource(),filter=a.createBiquadFilter(),gain=a.createGain();
+  src.buffer=buf;filter.type='lowpass';filter.frequency.setValueAtTime(260,now);
+  filter.frequency.exponentialRampToValueAtTime(105,now+.42);
+  filter.frequency.exponentialRampToValueAtTime(190,now+.82);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.075,now+.13);
+  gain.gain.setValueAtTime(.065,now+.48);gain.gain.exponentialRampToValueAtTime(.0001,now+dur);
+  src.connect(filter).connect(gain).connect(a.destination);src.start(now);src.stop(now+dur);
+  tone(72,.72,'sawtooth',.018);
+ }catch(e){}
+}
+function playOuroborosSound(){
+ // 電車が近づいて通過し、遠ざかるような重低音の風切り音。
+ const a=ensureAudio();if(!a)return;
+ try{
+  const now=a.currentTime,dur=1.65,count=Math.ceil(a.sampleRate*dur);
+  const buf=a.createBuffer(1,count,a.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<count;i++)data[i]=(Math.random()*2-1);
+  const src=a.createBufferSource(),filter=a.createBiquadFilter(),gain=a.createGain();
+  src.buffer=buf;filter.type='lowpass';
+  filter.frequency.setValueAtTime(95,now);
+  filter.frequency.exponentialRampToValueAtTime(720,now+.68);
+  filter.frequency.exponentialRampToValueAtTime(115,now+dur);
+  filter.Q.setValueAtTime(.8,now);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.linearRampToValueAtTime(.105,now+.62);
+  gain.gain.setValueAtTime(.105,now+.78);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+dur);
+  src.connect(filter).connect(gain).connect(a.destination);src.start(now);src.stop(now+dur);
+  const o=a.createOscillator(),og=a.createGain();
+  o.type='sine';o.frequency.setValueAtTime(58,now);
+  o.frequency.exponentialRampToValueAtTime(34,now+dur);
+  og.gain.setValueAtTime(.0001,now);og.gain.linearRampToValueAtTime(.045,now+.6);
+  og.gain.exponentialRampToValueAtTime(.0001,now+dur);
+  o.connect(og).connect(a.destination);o.start(now);o.stop(now+dur);
+ }catch(e){}
 }
 function rest92(n){
  const h=Math.min(maxHp-playerHp,Math.max(0,n));
@@ -3493,7 +3535,7 @@ async function move(dir,auto90=false){
       if(explosive&&up('overreaction'))noise(.18,460,.15);
     }
     triggerGreed();
-    if(nap92){playSlothMissSound();setLog('あなたはなまけている！','You are being lazy!')} 
+    if(nap92){playSlothNapSound();setLog('あなたはなまけている！','You are being lazy!')} 
     else     setLog(`合体攻撃！ ${fmtDamage(damage)}ダメージ ×${attacks}回 / ${combo}コンボ`,`Merge attack! ${fmtDamage(damage)} damage ×${attacks} attacks / ${combo} Combo`)
   }else{
     if(skills.accumulation)baseAttack*=1.01;
@@ -3504,7 +3546,7 @@ async function move(dir,auto90=false){
   if(skills.sloth&&!g.length&&!autoMerged){
     const h92=rest92(activeBoardTotal());
     if(h92)restFx94(h92,false);
-    if(h92){recordSin90('sloth');setLog('あなたはなまけている！','You are being lazy!')}
+    if(h92){playSlothNapSound();recordSin90('sloth');setLog('あなたはなまけている！','You are being lazy!')}
   }
   if(!skills.mummy){
     addRandom()
