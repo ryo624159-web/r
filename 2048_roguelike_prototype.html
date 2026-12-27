@@ -683,6 +683,31 @@ body:has(#archive[open]){overflow:hidden}
 #mobileInfoBody119 .history strong{display:none}
 #mobileInfoBody119 .history div{font-size:14px;line-height:1.5;padding:9px 3px;border-bottom:1px solid #354152;overflow-wrap:anywhere}
 #mobileResume119{flex:none;min-height:44px;margin:0}
+#mobileSkillTabs125{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#101720;border-radius:11px}
+#mobileSkillTabs125[hidden]{display:none!important}
+#mobileSkillTabs125 button{min-width:0;min-height:44px;padding:5px 3px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a9b7c9;font-size:12px;font-weight:700;line-height:1.3;touch-action:manipulation}
+#mobileSkillTabs125 button[aria-selected=true]{color:#fff;background:#344258;border-color:#60738b}
+#mobileInfoBody119.mobileSkillBody125{padding:2px;display:flex;flex-direction:column;gap:9px;text-align:left;scrollbar-width:thin}
+.mobileSkillCard125{flex:none;min-width:0;overflow:hidden;border:1px solid #3e4b5b;border-left:4px solid var(--skill-color);border-radius:12px;background:linear-gradient(105deg,var(--skill-tint),#232d3b 75%);color:#f2f6fb}
+.mobileSkillCard125.enhanced125{border:1px solid #f05d66;border-left-width:4px;box-shadow:inset 3px 0 0 var(--skill-color)}
+.mobileSkillCard125 summary{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:6px;min-height:60px;padding:10px;list-style:none;cursor:pointer;touch-action:pan-y}
+.mobileSkillCard125 summary::-webkit-details-marker{display:none}
+.mobileSkillCard125 summary::marker{content:''}
+.mobileSkillIcon125{width:38px;height:38px;border-radius:10px;background:var(--skill-tint);border:1px solid var(--skill-color);display:grid;place-items:center;color:var(--skill-color);font-size:22px;font-weight:700}
+.mobileSkillName125{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.4;font-size:15px;color:var(--skill-color);font-weight:800;overflow-wrap:anywhere}
+.mobileSkillBadge125{font-size:10px;line-height:1.4;padding:2px 6px;border-radius:5px;background:#702c38;color:#ffd6d9;border:1px solid #f05d66;white-space:nowrap}
+.mobileSkillCount125{font-size:12px;color:#f1f5fa;white-space:nowrap;font-weight:700}
+.mobileSkillValue125{grid-column:2/4;color:#e0e7f0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.mobileSkillArrow125{color:#aab7c9;font-size:14px;display:inline-block;margin-left:6px;transition:transform .15s}
+.mobileSkillCard125[open] .mobileSkillArrow125{transform:rotate(90deg)}
+.mobileSkillGauge125{grid-column:2/4;height:5px;background:#101720;border-radius:6px;overflow:hidden}
+.mobileSkillGauge125 span{display:block;height:100%;background:var(--skill-color);border-radius:6px}
+.mobileSkillDetail125{padding:10px 12px 12px;border-top:1px solid #435065;font-size:13px;line-height:1.6;color:#dce5ee;overflow-wrap:anywhere}
+.mobileSkillDetail125 p{margin:0}
+.mobileSkillDetail125 p+p{margin-top:8px}
+.mobileSkillDetail125 strong{color:#ffadb5}
+.mobileSkillEmpty125{text-align:center;color:#a9b7c9;padding:34px 8px;font-size:14px}
+#mobileSkillTabs125 button:focus-visible,.mobileSkillCard125 summary:focus-visible{outline:2px solid #c0e0ff;outline-offset:-3px}
 html.mobile119:not(.touring),html.mobile119:not(.touring) body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.mobile119:not(.touring) .wrap{
  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(100%,520px);height:100vh;height:100dvh;
@@ -692,12 +717,27 @@ html.mobile119:not(.touring) .wrap{
 html.mobile119:not(.touring) .wrap>h1,html.mobile119:not(.touring) .wrap>.help,html.mobile119:not(.touring) .wrap>.restart,html.mobile119:not(.touring) .wrap>.skills,html.mobile119:not(.touring) .wrap>#side{display:none!important}
 html.mobile119:not(.touring) body.playing119 #langBtn{display:none}
 html.mobile119:not(.touring) .wrap #mode89{display:none!important}
-html.mobile119:not(.touring) .wrap>.stats{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding-right:50px;gap:5px}
+/* v123: the mobile header is a single, unboxed readout, separate from the cards.
+   The existing desktop/tutorial stat cards and skill-driven effects remain intact. */
+html.mobile119:not(.touring) .wrap>.stats{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:44px;margin:0;padding-right:52px;gap:6px;container-type:inline-size}
 html.mobile119:not(.touring) .wrap>.stats .card:nth-child(3){display:none}
-html.mobile119:not(.touring) .wrap>.stats .card{padding:4px;min-height:44px}
-html.mobile119:not(.touring) .wrap>.stats .value{font-size:18px;line-height:1.15}
-html.mobile119:not(.touring) #pauseBtn{position:absolute;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;padding:0;font-size:0;z-index:10}
-html.mobile119:not(.touring) #pauseBtn::before{content:'Ⅱ';font-size:23px;line-height:1}
+html.mobile119:not(.touring) .wrap>.stats .card{background:transparent;border:0;padding:0;min-height:0;line-height:1}
+html.mobile119:not(.touring) .wrap>.stats .card:first-child{display:flex;align-items:center;flex:0 0 auto;text-align:left;white-space:nowrap}
+html.mobile119:not(.touring) .wrap>.stats .card:first-child .label{display:none}
+html.mobile119:not(.touring) #floor{font-size:clamp(22px,6.4vw,32px);font-size:clamp(21px,8cqw,32px);font-weight:650;letter-spacing:-.03em;color:#fff;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.mobile119:not(.touring) #floor::after{content:' F';font:inherit}
+html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2){display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;min-width:0;margin-left:auto;gap:clamp(4px,1.8vw,9px);gap:clamp(4px,2.4cqw,9px);text-align:right;white-space:nowrap}
+html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2) .label{font-size:clamp(10px,3.15vw,15px);font-size:clamp(10px,4.1cqw,15px);font-weight:500;letter-spacing:0}
+html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2):not(.grudgeMist) .label{color:#aeb2bb}
+html.mobile119:not(.touring) #atk{font-size:clamp(16px,5.1vw,25px);font-size:clamp(16px,6.9cqw,25px);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2):not(.grudgeMist) #atk{color:#ffd07e}
+html.mobile119:not(.touring) #pauseBtn{display:grid;place-items:center;position:absolute;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;padding:0;font-size:0;z-index:10;background:#25364b;border:0;border-radius:11px;color:#fff}
+html.mobile119:not(.touring) #pauseBtn::before{content:'Ⅱ';display:grid;place-items:center;width:21px;height:21px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-weight:900;line-height:1}
+@media(max-width:340px){
+ html.mobile119:not(.touring) .wrap>.stats{gap:3px;padding-right:49px}
+ html.mobile119:not(.touring) #floor{font-size:21px}
+ html.mobile119:not(.touring) #atk{font-size:16px}
+}
 html.mobile119:not(.touring) .wrap>.panel{flex:none;margin:0;padding:6px 8px;border-radius:11px}
 html.mobile119:not(.touring) .enemyTop,html.mobile119:not(.touring) .playerTop{font-size:clamp(12px,3.6vw,15px);gap:5px;white-space:nowrap}
 html.mobile119:not(.touring) .hpbar,html.mobile119:not(.touring) .playerHpBar{height:10px;margin-top:4px}
@@ -761,7 +801,7 @@ html.mobile119 #debut .modal,html.mobile119 #lesson .modal{max-height:calc(100dv
 #skillInfo small{display:block;color:#9ed6ff;margin-top:6px;font-size:13px}
 </style>
 <aside id="skillInfo" role="tooltip" hidden></aside>
-<dialog id="mobileInfo119" aria-labelledby="mobileInfoTitle119"><header><h2 id="mobileInfoTitle119">所持スキル</h2><button id="closeMobileInfo119" type="button" aria-label="閉じる">×</button></header><div id="mobileInfoBody119"></div><button class="primary" id="mobileResume119" type="button">戦闘に戻る</button></dialog>
+<dialog id="mobileInfo119" aria-labelledby="mobileInfoTitle119"><header><h2 id="mobileInfoTitle119">所持スキル</h2><button id="closeMobileInfo119" type="button" aria-label="閉じる">×</button></header><nav id="mobileSkillTabs125" role="tablist" aria-label="スキル種別" hidden><button type="button" id="mobileSkillTabCard125" data-kind="card" role="tab" aria-controls="mobileInfoBody119" aria-selected="true">カード</button><button type="button" id="mobileSkillTabLevel125" data-kind="level" role="tab" aria-controls="mobileInfoBody119" aria-selected="false" tabindex="-1">レベル</button><button type="button" id="mobileSkillTabRepeat125" data-kind="repeat" role="tab" aria-controls="mobileInfoBody119" aria-selected="false" tabindex="-1">使い切り</button></nav><div id="mobileInfoBody119"></div><button class="primary" id="mobileResume119" type="button">戦闘に戻る</button></dialog>
 <div class="overlay" id="start"><div class="modal"><button id="easy89" hidden type="button" role="switch" aria-checked="false"><span class="easySwitchLabel89">イージーモード</span><span class="easySwitchTrack89" aria-hidden="true"><span class="easySwitchKnob89"></span></span></button><h2>2048 ROGUELIKE</h2><div>数字を合体させて敵を倒そう。</div><button class="primary" id="startBtn">ゲーム開始</button><button class="bookBtn" id="bookStart">実績・図鑑</button><button class="bookBtn" id="configStart89" hidden></button><small id="memory89" hidden></small><button id="learn">チュートリアル</button></div></div>
 <div class="overlay" id="easyConfirm89" role="dialog" aria-modal="true" aria-labelledby="easyConfirmTitle89"><div class="modal" style="text-align:center"><h2 id="easyConfirmTitle89">イージーモード</h2><div id="easyConfirmText89" style="margin:14px 0 20px;line-height:1.7;white-space:pre-line">敵の攻撃ダメージとコンボ数による受付時間の減少量が半減します。
 
@@ -1252,40 +1292,63 @@ const skillArt=(()=>{
    })
  }
  function mummy(a,b){
-   const anchor=grid().children[a],target=grid().children[b];
-   add(345,(c,time,w,h)=>{
-     if(!anchor.isConnected||!target.isConnected||time<.21)return;
-     const t=(time-.21)/.79,s=size();
-     const [x,y]=center(a),[u,v]=center(b),len=Math.hypot(u-x,v-y);
+   const anchor=grid().children[a],target=grid().children[b],duration=350;
+   add(duration,(c,time,w,h)=>{
+     const ms=time*duration;
+     if(!anchor.isConnected||!target.isConnected||ms<72)return;
+     const [x,y]=center(a),[u,v]=center(b),s=size(),len=Math.hypot(u-x,v-y);
      if(!len||!s)return;
-     // Keep both the strands and their halos inside the board.
+     const ux=(u-x)/len,uy=(v-y)/len,nx=-uy,ny=ux;
+     const ease=p=>{p=clamp(p);return p*p*(3-2*p)};
+     const outline=(cx,cy,inset=0)=>{
+       const side=Math.max(1,s-2*inset);
+       c.beginPath();if(c.roundRect)c.roundRect(cx-side/2,cy-side/2,side,side,Math.min(10,side*.13));else c.rect(cx-side/2,cy-side/2,side,side)
+     };
+     // The transparent tile-shaped film is itself the source of the light strands.
+     // Never draw an extra opaque rectangle; keep everything inside the board.
      c.beginPath();c.rect(0,0,w,h);c.clip();
-     c.translate(x,y);c.rotate(Math.atan2(v-y,u-x));
-     c.lineCap='round';
-     const ease=p=>p*p*(3-2*p);
-     for(let j=0;j<25;j++){
-       const delay=(j%5)*.023;
-       const head=ease(clamp((t-delay)/.72));
-       const tail=ease(clamp((t-delay-.155)/.72));
-       const fade=clamp((t-delay)/.09)*clamp((.98-t)/.20);
-       if(!fade||tail>=1)continue;
-       const sx=((Math.floor(j/5)-2)*.125+Math.sin(j*2.31)*.055)*s;
-       const sy=((j%5-2)*.15+Math.sin(j*1.71)*.05)*s;
-       const extent=s*(.09+.035*(j%4));
-       const curve=s*(.08+.035*(j%3))*Math.sin(j*2.4);
-       const transverse=p=>sy*(1-p)+curve*Math.sin(Math.PI*p);
-       const x0=sx+(len-sx)*tail,y0=transverse(tail);
-       const x1=sx+extent+(len-sx-extent)*head,y1=transverse(head);
-       c.beginPath();c.moveTo(x0,y0);
-       c.quadraticCurveTo((x0+x1)/2,transverse((head+tail)/2),x1,y1);
-       c.globalAlpha=fade*.19;stroke(c,'#ffe1aa',Math.max(2,s*.045));
-       c.globalAlpha=fade*(.35+.055*(j%4));stroke(c,j%4===0?'#fff8e1':'#ffe9bf',Math.max(.8,s*(.010+.004*(j%3))));
+     c.lineCap='round';c.lineJoin='round';
+     const film=ease((ms-72)/34)*(1-ease((ms-132)/64));
+     if(film>0){
+       c.save();
+       outline(x,y,1);
+       const g=c.createLinearGradient(x-ux*s*.7,y-uy*s*.7,x+ux*s*.7,y+uy*s*.7);
+       g.addColorStop(0,'#a4e8ff16');g.addColorStop(.5,'#b0f3ff48');g.addColorStop(1,'#efffff24');
+       c.globalAlpha=film;c.fillStyle=g;c.fill();
+       c.globalAlpha=film*.74;stroke(c,'#d5f9ff',Math.max(1,s*.017));
+       c.clip();
+       // A subtle moving light band across the same tile, not a separate projectile.
+       const scan=(clamp((ms-72)/105)-.5)*s*1.55;
+       const cx=x+ux*scan,cy=y+uy*scan,r=s*.11;
+       const band=c.createLinearGradient(cx-ux*r,cy-uy*r,cx+ux*r,cy+uy*r);
+       band.addColorStop(0,'#b2eeff00');band.addColorStop(.5,'#dcfbff9e');band.addColorStop(1,'#b2eeff00');
+       c.globalAlpha=film*.55;c.fillStyle=band;c.fillRect(x-s/2,y-s/2,s,s);
+       c.restore()
      }
-     const gather=Math.sin(Math.PI*clamp((t-.47)/.51));
+     // A roughly 5x5 array starts throughout the original face, then bends gently
+     // towards the receiver. This leaves a recognizable rectangular collection
+     // of light during the transformation and distinct streaks during absorption.
+     for(let j=0;j<25;j++){
+       const col=j%5,row=Math.floor(j/5),delay=(j*7%11)*2;
+       const sx=x+((col-2)*.155+Math.sin(j*2.3)*.023)*s;
+       const sy=y+((row-2)*.155+Math.cos(j*1.7)*.023)*s;
+       const head=ease((ms-125-delay)/145),tail=ease((ms-147-delay)/145);
+       const fade=ease((ms-76-j%4*4)/38)*(1-ease((ms-287)/63));
+       if(fade<=0||tail>=1)continue;
+       const extent=s*(.075+.022*(j%4)),bend=s*(.06+.038*(j%3))*Math.sin(j*2.4);
+       const path=p=>[sx+(u-sx)*p+nx*bend*Math.sin(Math.PI*p),sy+(v-sy)*p+ny*bend*Math.sin(Math.PI*p)];
+       const [x0,y0]=path(tail),[hx,hy]=path(head),[mx,my]=path((head+tail)/2);
+       const x1=hx+ux*extent*(1-head),y1=hy+uy*extent*(1-head);
+       c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(mx+ux*extent*.45*(1-head),my+uy*extent*.45*(1-head),x1,y1);
+       c.globalAlpha=fade*.14;stroke(c,'#6fd8ff',Math.max(1.8,s*.037));
+       c.globalAlpha=fade*(.38+.075*(j%5));stroke(c,j%3===0?'#f4ffff':'#a5eaff',Math.max(.7,s*(.009+.003*(j%3))));
+     }
+     // A short illuminated edge and small central glow at the receiver.
+     const gather=Math.sin(Math.PI*clamp((ms-252)/98));
      if(gather>0){
-       c.globalAlpha=gather*.32;glow(c,len,0,s*.33,'#ffe5a5');
-       c.globalAlpha=gather*.58;c.beginPath();c.arc(len,0,s*(.12+.10*gather),0,2*Math.PI);
-       stroke(c,'#fff4d5',Math.max(.9,s*.014));
+       c.globalAlpha=gather*.24;glow(c,u,v,s*.36,'#a3edff');
+       outline(u,v,2);c.globalAlpha=gather*.56;stroke(c,'#b5edff',Math.max(2,s*.04));
+       c.globalAlpha=gather*.8;stroke(c,'#f0ffff',Math.max(.9,s*.013))
      }
    })
  }
@@ -2281,19 +2344,19 @@ const floor50SkillIds89=new Set([
  'devil','weakling','reaper','pride','anger'
 ]);
 // Preserve the permanently unlocked final skill group from older (F40) saves.
-// For new unlocks, the final milestone is reaching F50.
+// New milestone unlocks depend on clearing that floor, not just arriving.
 const storedUnlock120=Number.isFinite(profile89.skillUnlockFloor)?profile89.skillUnlockFloor:0;
 let skillUnlockFloor89=Math.max(
  storedUnlock120===40?50:storedUnlock120,
- journal.floor>=50?50:journal.floor>=30?30:journal.floor>=20?20:0
+ journal.floor>50?50:journal.floor>30?30:journal.floor>20?20:0
 );
 function skillUnlocked89(id){
  return starterSkillIds89.has(id) ||
    (skillUnlockFloor89>=30&&floor30SkillIds89.has(id)) ||
    (skillUnlockFloor89>=50&&floor50SkillIds89.has(id));
 }
-function unlockSkillsAtFloor89(reachedFloor){
- const milestone=[20,30,50].filter(n=>n<=reachedFloor).pop()||0;
+function unlockSkillsAtFloor89(clearedFloor){
+ const milestone=[20,30,50].filter(n=>n<=clearedFloor).pop()||0;
  if(milestone<=skillUnlockFloor89)return;
  skillUnlockFloor89=milestone;
  save89();
@@ -2646,7 +2709,7 @@ function atlasDetailHTML108(){
  if(!secret&&n.id==='a122'&&playing&&!atlasEarned108(n.id))h+='<p>'+T('今回の手動移動：','Manual moves this run: ')+total(run90.manualMoves)+(run90.manualMoves?' · '+T('今回は対象外','Ineligible this run'):'')+'</p>';
  if(!secret&&rewardText(g))h+='<p class="detailReward">'+atlasEsc108(rewardText(g))+'</p>';
  if(!secret&&[20,30,50].includes(g[0])){
-   const unlocks={20:T('20階到達時：カード強化を解放','On reaching floor 20: card enhancements'),30:T('30階到達時：追加スキルを解放','On reaching floor 30: additional skills'),50:T('50階到達時：全スキルを解放','On reaching floor 50: all skills')};
+   const unlocks={20:T('20階クリア時：カード強化を解放','On clearing floor 20: card enhancements'),30:T('30階クリア時：追加スキルを解放','On clearing floor 30: additional skills'),50:T('50階クリア時：全スキルを解放','On clearing floor 50: all skills')};
    h+='<p class="detailReward">'+atlasEsc108(unlocks[g[0]])+'</p>';
  }
  if(!secret&&n.ref)h+='<p><button data-atlas-home="'+n.id+'">'+T('所属ツリーへ','Go to original tree')+'</button></p>';
@@ -2926,7 +2989,7 @@ function rank89(){
 function planChoice89(){
  clearTimeout(choiceJob);
  if(!playing||!earned.has(150)||prefs89.select==='off'||$('hint89')||!offers)return;
- if(prefs89.select==='level'&&floor%2)return;
+ if(prefs89.select==='level'&&!rewardIsLevel124())return;
  const current=offers;
  choiceJob=setTimeout(()=>{
    if(!playing||offers!==current||paused||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
@@ -2934,7 +2997,7 @@ function planChoice89(){
    const full=defs.filter(d=>d[3]==='card'&&owned(d[2])).length>=5;
    const available=current.filter(d=>!full||d[3]!=='card'||owned(d[2]));
    available.sort((a,b)=>order89.indexOf(a[2])-order89.indexOf(b[2]));
-   if(available.length){run90.autoPicked=true;choose(available[0])}else if(floor%2)skipSkill()
+   if(available.length){run90.autoPicked=true;choose(available[0])}else if(!rewardIsLevel124())skipSkill()
  },200)
 }
 function bestMove89(){
@@ -3742,6 +3805,8 @@ function fmt(n){
   return String(n);
 }
 
+function mobileHeader123(){const root=document.documentElement;return root.classList.contains('mobile119')&&!root.classList.contains('touring')}
+function fmtAtk123(n){return mobileHeader123()&&Number.isFinite(n)&&n>=0&&n<1000000?Math.round(n).toLocaleString('en-US'):fmt(n)}
 function fmtDamage(n){return Math.max(0,Math.round(n)).toLocaleString('en-US')}
 
 function queueTileEffect(indices,type){
@@ -3831,7 +3896,7 @@ function render(){
   sample();
   renderTiles(board,pendingTileEffects.splice(0));
   $('floor').textContent=floor;
-  $('atk').textContent=fmt(baseAttack);
+  $('atk').textContent=fmtAtk123(baseAttack);
   $('score').textContent=fmt(score);
   $('enemyName').textContent=enemyDisplayName(enemy.name);
   $('enemyText').textContent=`${fmt(enemy.hp)} / ${fmt(enemy.maxHp)}`;
@@ -4006,20 +4071,20 @@ function showTravel(grid,paths,previous,pair){
       face.style.width='100%';face.style.height='100%';shell.append(face);grid.append(shell);
       const real=tiles[i];
       if(real.textContent){
-        const reveal=source?310:345;
-        real.animate([{opacity:0},{opacity:0,offset:source ? .74 : .70},{opacity:1,filter:source?'none':'brightness(1.25)',offset:.9},{opacity:1,filter:'none'}],{duration:reveal});
+        const reveal=source?310:350;
+        real.animate([{opacity:0},{opacity:0,offset:source ? .72 : .78},{opacity:1,filter:source?'none':'brightness(1.18)',offset:.92},{opacity:1,filter:'none'}],{duration:reveal});
       }
       const frames=source?[
-        {opacity:1,filter:'none',offset:0},
-        {opacity:1,filter:'none',offset:.40},
-        {opacity:.62,filter:'brightness(1.4) saturate(.45)',offset:.57},
-        {opacity:.22,filter:'brightness(1.6) saturate(.2)',offset:.78},
-        {opacity:0,filter:'brightness(1.6) saturate(.2)'}
+        {opacity:1,offset:0},
+        {opacity:1,offset:.46},
+        {opacity:.56,offset:.68},
+        {opacity:.16,offset:.86},
+        {opacity:0}
       ]:[
-        {opacity:1,offset:0},{opacity:1,offset:.68},
-        {opacity:.75,filter:'brightness(1.25)',offset:.82},{opacity:0,filter:'brightness(1.1)'}
+        {opacity:1,offset:0},{opacity:1,offset:.76},
+        {opacity:.60,filter:'brightness(1.12)',offset:.86},{opacity:0}
       ];
-      const anim=shell.animate(frames,{duration:source?178:345,fill:'forwards'});
+      const anim=shell.animate(frames,{duration:source?158:350,fill:'forwards'});
       anim.onfinish=anim.oncancel=()=>shell.remove();
       tiles[i]=face
     }
@@ -4605,6 +4670,7 @@ async function win(){
    if(record){journal.kills++;if(activeRun109)activeRun109.kills++}
    clear90();
    if(record){changed(true);award89('win');award89(floor)}
+   if(floor===20||floor===30||floor===50)unlockSkillsAtFloor89(floor);
   }
   mageTarget=-1;
   hunterTarget=-1;
@@ -4633,7 +4699,6 @@ async function win(){
   if(prideActive){baseAttack*=3;deactivatePride(true)}
   floor++;
   best("floor",floor);
-  if(floor===20||floor===30||floor===50)unlockSkillsAtFloor89(floor);
   playerHp=maxHp;
   skills.chaos=false;
   spawnEnemy();
@@ -4904,13 +4969,18 @@ function apply(id){
   if(!activeBoardHasTiles())ensureBoardNotEmpty()
 }
 
+// Win advances floor before the reward UI opens. All reward rules refer to the
+// defeated floor instead; skill application still prepares the upcoming enemy.
+function rewardFloor124(){return Math.max(1,floor-1)}
+function rewardIsLevel124(){return rewardFloor124()%2===0}
 function available(){
+  const cleared=rewardFloor124(),levels=rewardIsLevel124();
   return defs.filter(x=>{
-    if(floor%2===1&&x[3]==='level')return false;
-    if(floor%2===0&&x[3]!=='level')return false;
+    if(!levels&&x[3]==='level')return false;
+    if(levels&&x[3]!=='level')return false;
     if(x[3]!=='level'&&!skillUnlocked89(x[2]))return false;
-    // Card duplicates become enhancement choices only after reaching floor 20.
-    if(x[3]==='card'&&owned(x[2])&&floor<20)return false;
+    // Duplicates can enhance only after clearing floor 20 in this run.
+    if(x[3]==='card'&&owned(x[2])&&cleared<20)return false;
     if(x[3]==='card'&&up(x[2]))return false;
 
     // 強欲の基準値の半分に達したら、ウロボロスを候補から外す。
@@ -4953,7 +5023,9 @@ function showUpgrade(){
   paused=false;
   canMove=false;
   $('pauseBtn').textContent=currentLang==='en'?'⏸ Pause':'⏸ 一時停止';
-  $('floorRule').textContent=currentLang==='en'?(floor%2===1?LANG.ui.odd:LANG.ui.even):(floor%2===1?'カードスキルor使い切りスキル':'レベルアップスキル');
+  const cleared=rewardFloor124(),levels=rewardIsLevel124();
+  document.querySelector('#upgrade .modal h2').textContent=T(cleared+'階クリア！','FLOOR '+cleared+' CLEAR!');
+  $('floorRule').textContent=levels?T('レベルアップスキル',LANG.ui.even):T('カードスキル・使い切りスキル',LANG.ui.odd);
 
   let box=$('choices');
   box.innerHTML='';
@@ -4967,7 +5039,7 @@ function showUpgrade(){
     box.appendChild(b)
   });
 
-  if(floor%2===1){
+  if(!rewardIsLevel124()){
     let skip=document.createElement('button');
     skip.className='primary';
     skip.textContent=currentLang==='en'?LANG.ui.skip:'いらない';
@@ -5035,6 +5107,7 @@ function finishChoose(s){
   enterBattle();
 }
 function skipSkill(){
+  if(rewardIsLevel124())return;
   clearTimeout(choiceJob);dismissHint89();
   spread();
   setLog('今回はスキルを取得しなかった！',LANG.ui.noSkill);
@@ -5071,7 +5144,7 @@ function togglePause(){
    frozenRemaining=combo&&deadline?Math.max(0,deadline-freezeStarted):0;
    clearInterval(timerId);timerId=null;refreshTimer();
    $('pauseBtn').textContent=T('▶ 再開','▶ Resume');
-   $('pauseMeta').textContent='FLOOR '+floor+'  ·  SCORE '+fmt(score);
+   $('pauseMeta').textContent='FLOOR '+floor+'  ·  SCORE '+fmt(score)+(mobileHeader123()&&$('mode89').textContent?'  ·  '+$('mode89').textContent:'');
    pauseMenu.showModal();confirmMode(false)
  }else{
    if(!$('restartCheck').hidden){confirmMode(false);return}
@@ -5196,8 +5269,126 @@ const slots=['.stats','.playerPanel','.skills','#pauseBtn','#restart'].map(selec
  el.before(marker);return {el,marker};
 });
 const info119=$('mobileInfo119'),infoBody119=$('mobileInfoBody119');
-const list119=slots[2].el;
-let infoType119='',infoOwnPause119=false;
+const tabs125=$('mobileSkillTabs125'),tabButtons125=[...tabs125.querySelectorAll('button')];
+let infoType119='',infoOwnPause119=false,mobileSkillTab125='card';
+// Skill identity colors are independent of category and enhancement state.
+const skillColors125={
+ envy:'#f276ac',sloth:'#9e9bd0',sacrifice:'#f2cf9d',berserker:'#ff756b',
+ chainCannon:'#ff9d55',overreaction:'#ff694d',multiplication:'#73e3a3',dependence:'#c991e8',
+ embryo:'#b6f3d0',blessing:'#cf92d6',backwater:'#f04e67',emperor:'#ffcb35',
+ grudge:'#bd8bfa',hunger:'#b49bd6',mummy:'#b8eeff',greed:'#ffd232',
+ accumulation:'#5cd8ff',gambler:'#6fd8b9',colored:'#b5cef8',extraction:'#79c8ff',
+ hero:'#ff9574',magician:'#d195ff',lust:'#ff6cb6',ouroboros:'#ed5c70',
+ mushroom:'#adff61',devil:'#ff5358',chaos:'#ee65ff',weakling:'#ff8a9b',
+ alchemist:'#ffce47',reversal:'#62ecff',gluttony:'#f85275',reaper:'#bc8bff',
+ bomb:'#ffd536',pride:'#aebbc8',cleanse:'#6defff',anger:'#ff8116',
+ regen:'#82e29b',maxHp:'#56c28a',comboTime:'#6fb9ef',baseUp:'#eab45e',comboUp:'#b49cfa'
+};
+const levelIcons125={regen:'✚',maxHp:'♥',comboTime:'◷',baseUp:'⚔',comboUp:'⇧'};
+function num125(value,places=2){
+ if(!Number.isFinite(value))return value===Infinity?'∞':'—';
+ return Math.abs(value)>=100000?fmt(value):Number(value.toFixed(places)).toLocaleString('en-US',{maximumFractionDigits:places});
+}
+function mobileSkillStatus125(id){
+ const enhanced=up(id),n=level(id),val=(a,p=2)=>num125(a,p),multiplier=a=>'×'+val(a);
+ switch(id){
+  case 'envy':return enhanced?T('嫉妬ゲージ ','Charge ')+Math.floor(Math.max(0,Math.min(1,envy92))*100+1e-10)+'%'+(envy92>=1?T(' · 次の攻撃 ×10',' · Next hit ×10'):''):T('敵からの被ダメージ ×1.3','Enemy damage taken ×1.3');
+  case 'sloth':return enhanced?T('サボり確率 ','Skip chance ')+val(napChance93()*100)+'%':T('合体なしのターンに回復 ','Heal on no-merge turns ')+val(activeIndices().reduce((sum,i)=>sum+board[i],0));
+  case 'sacrifice':return T('致死ダメージから復活','Revive from lethal damage');
+  case 'berserker':return T('HP75%以下の与ダメージ ','Damage at HP ≤75% ')+multiplier(enhanced?3:2)+(playerHp<=maxHp*.75?T(' · 発動中',' · Active'):'');
+  case 'chainCannon':return enhanced?T('合体数に応じて追加攻撃','Extra hits per merge'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
+  case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3);
+  case 'multiplication':return T('スキル選択後に最大3枚生成','Spawn up to 3 tiles after selection');
+  case 'dependence':return enhanced?T('コンボ中の合体攻撃時 +6・さらに ×1.01','On combo merge attacks: +6, then ×1.01'):T('コンボ中の合体攻撃時 基礎攻撃力 +6','On combo merge attacks: Base ATK +6');
+  case 'embryo':return enhanced?T('発動時の回復量 ','Heal on activation ')+val(combo*mult()):T('合体数に応じてコンボ増加','Combo rises by merge count');
+  case 'blessing':return T('毎ターン 自傷3%'+(enhanced?' · 敵最大HPの2%追加':''),'Per turn: 3% self-damage'+(enhanced?' · 2% enemy max HP bonus':''));
+  case 'backwater':return T('現在の与ダメージ ','Current damage ')+multiplier(maxHp/Math.max(1,playerHp)/2);
+  case 'emperor':return T('累計基礎攻撃力加算 +','Total Base ATK added +')+val(emperorBonus);
+  case 'grudge':return T('被ダメージごとに基礎攻撃力 +1%','Base ATK +1% per hit taken');
+  case 'hunger':return T('空きマス '+activeIndices().filter(i=>!board[i]).length+' · 与ダメージ ','Empty spaces '+activeIndices().filter(i=>!board[i]).length+' · Damage ')+multiplier(activeIndices().filter(i=>!board[i]).length*(enhanced?.4:.25));
+  case 'mummy':return enhanced?T('与ダメージ ×2 · 自動合体','Damage ×2 · Auto-merge'):T('与ダメージ ×2','Damage ×2');
+  case 'greed':return T('基準値 ','Threshold ')+val(greedRecord)+T(' · コンボ倍率 ',' · Combo multiplier ')+multiplier(greedMultiplier);
+  case 'accumulation':return enhanced?T('次の攻撃 ','Next attack ')+multiplier(2**charge)+T(' · 未攻撃 ',' · Charge ')+charge:T('攻撃なしで基礎攻撃力 +1%','Base ATK +1% without attacks');
+  case 'gambler':return T('抽選倍率 ','Damage roll ')+(enhanced?'×0.01 – ×9':'×0.1 – ×3');
+  case 'colored':return enhanced?T('与ダメージ ×10','Damage ×10'):T('敵からの被ダメージ 最大HPの50%','Enemy damage: 50% of max HP');
+  case 'extraction':return enhanced?T('生成タイル ×4 · 生成ターンの攻撃 ×1.5','Spawned tiles ×4 · Spawn-turn damage ×1.5'):T('生成タイル ×4 · 生成2回に1回','Spawned tiles ×4 · Every other turn');
+  case 'hero':return T('コンボ倍率加算 +','Combo multiplier bonus +')+val(heroBonus);
+  case 'regen':return T('毎ターン回復 +','Heal per turn +')+val(2**n);
+  case 'maxHp':return T('現在の最大HP ','Current max HP ')+val(maxHp);
+  case 'comboTime':return T('受付時間の基本加算 +','Base combo time bonus +')+val(n*.3)+'s';
+  case 'baseUp':return T('現在のレベルによる倍率 ','Current level factor ')+multiplier(levelBaseUpFactor);
+  case 'comboUp':return T('コンボごとの倍率加算 +','Multiplier gain per combo +')+val(angerComboMode?.03:.08+n*.03);
+  case 'magician':return owned(id)?T('コンボ倍率 ×2 · 受付時間 ×0.4','Combo multiplier ×2 · Timer ×0.4'):T('効果終了','Effect ended');
+  case 'ouroboros':return T('現在の最小生成値 ','Current minimum spawn ')+val(minimumSpawn116());
+  case 'chaos':return skills.chaos?T('発動中 · 消滅1枚 / 生成最大2枚','Active · Remove 1 / Spawn up to 2'):T('効果終了','Effect ended');
+  case 'pride':return prideActive?T('発動中 · 3×3盤面','Active · 3×3 board'):T('効果終了','Effect ended');
+  case 'reaper':return T('敵攻撃力 ','Enemy ATK ')+multiplier(2**n)+T(' · 基準HP ',' · Base HP ')+multiplier(2**-n);
+  case 'anger':return angerComboMode?T('コンボ倍率上昇量 +0.03','Combo multiplier gain +0.03'):T('効果適用済み','Applied');
+  default:return T('取得時に効果適用済み','Applied on acquisition');
+ }
+}
+function setMobileSkillTab125(kind){
+ if(!['card','level','repeat'].includes(kind))return;
+ mobileSkillTab125=kind;
+ renderMobileSkills125();
+ infoBody119.scrollTop=0;
+}
+function mobileSkillLabels125(){
+ const cards=defs.filter(d=>d[3]==='card'&&owned(d[2])).length;
+ const levels=defs.filter(d=>d[3]==='level'&&owned(d[2])).length;
+ const repeats=defs.filter(d=>d[3]==='repeat'&&(run90.uses[d[2]]||0)>0).length;
+ tabs125.setAttribute('aria-label',T('スキル種別','Skill type'));
+ const labels=[T('カード','Cards')+' '+cards+'/5',T('レベル','Levels')+' '+levels,T('使い切り','One-use')+' '+repeats];
+ tabButtons125.forEach((b,i)=>{
+   b.textContent=labels[i];
+   const selected=b.dataset.kind===mobileSkillTab125;
+   b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;
+ });
+}
+function mobileSkillText125(tag,cls,content){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;
+}
+function renderMobileSkills125(){
+ mobileSkillLabels125();
+ const kind=mobileSkillTab125;
+ const arr=defs.filter(d=>d[3]===kind&&(kind==='repeat'?(run90.uses[d[2]]||0)>0:owned(d[2])));
+ infoBody119.classList.add('mobileSkillBody125');
+ infoBody119.setAttribute('role','tabpanel');
+ infoBody119.setAttribute('aria-labelledby',tabButtons125.find(b=>b.dataset.kind===kind).id);
+ const content=arr.map(d=>{
+  const [name,,id]=d,enhanced=up(id),color=skillColors125[id]||'#c8d3e0';
+  const row=mobileSkillText125('details','mobileSkillCard125'+(enhanced?' enhanced125':''));
+  row.dataset.skillId=id;row.style.setProperty('--skill-color',color);row.style.setProperty('--skill-tint',color+'26');
+  const summary=mobileSkillText125('summary','');
+  const icon=mobileSkillText125('span','mobileSkillIcon125',atlasSkillIcons108[id]||levelIcons125[id]||'◆');icon.setAttribute('aria-hidden','true');
+  const title=mobileSkillText125('span','mobileSkillName125',skillName(name));
+  if(enhanced)title.append(mobileSkillText125('span','mobileSkillBadge125',T('強化済み','Enhanced')));
+  const count=mobileSkillText125('span','mobileSkillCount125',kind==='level'?'Lv'+level(id):kind==='repeat'?(run90.uses[id]||0)+T('回','×'):'');
+  const arrow=mobileSkillText125('span','mobileSkillArrow125','›');arrow.setAttribute('aria-hidden','true');count.append(arrow);
+  summary.append(icon,title,count,mobileSkillText125('span','mobileSkillValue125',mobileSkillStatus125(id)));
+  if(id==='envy'&&enhanced){
+   const g=mobileSkillText125('span','mobileSkillGauge125'),fill=mobileSkillText125('span','');
+   const percent=Math.floor(Math.max(0,Math.min(1,envy92))*100+1e-10);
+   g.setAttribute('role','progressbar');g.setAttribute('aria-label',T('嫉妬ゲージ','Envy charge'));g.setAttribute('aria-valuemin','0');g.setAttribute('aria-valuemax','100');g.setAttribute('aria-valuenow',String(percent));fill.style.width=percent+'%';g.append(fill);summary.append(g);
+  }
+  const detail=mobileSkillText125('div','mobileSkillDetail125');
+  detail.append(mobileSkillText125('p','',skillDesc(name)));
+  if(enhanced){
+   const p=mobileSkillText125('p','');p.append(mobileSkillText125('strong','',T('強化効果：','Enhanced: ')),document.createTextNode(upgrades[id][currentLang==='en'?3:2]));detail.append(p);
+  }
+  row.append(summary,detail);return row;
+ });
+ if(!content.length)content.push(mobileSkillText125('p','mobileSkillEmpty125',T('まだ取得していません','No skills acquired yet')));
+ infoBody119.replaceChildren(...content);
+}
+tabButtons125.forEach(b=>{
+ b.onclick=()=>setMobileSkillTab125(b.dataset.kind);
+ b.addEventListener('keydown',e=>{
+  const i=tabButtons125.indexOf(b);
+  const next=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;
+  if(next>=0){e.preventDefault();setMobileSkillTab125(tabButtons125[next].dataset.kind);tabButtons125[next].focus()}
+ });
+});
 function arrange(){
  const phone=isMobile119();
  const mobile=phone&&(!document.documentElement.classList.contains('touring')||!desktop.matches);
@@ -5207,7 +5398,7 @@ function arrange(){
   const [stats,hp,list,pause,restart]=slots.map(x=>x.el);
   side.append(stats,hp,list,historyPanel,pause,restart);
  }else{
-  slots.forEach(({el,marker})=>{if(!(info119.open&&el===list119&&infoType119==='skills'))marker.after(el)});
+  slots.forEach(({el,marker})=>marker.after(el));
   if(!(info119.open&&infoType119==='log'))historyPanel.remove();
  }
  window.mobileLabels119?.();
@@ -5223,7 +5414,13 @@ window.mobileLabels119=()=>{
  $('mobileFull119').hidden=!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
  $('mobileFull119').textContent=document.fullscreenElement?T('全画面を終了','Exit fullscreen'):T('全画面表示','Fullscreen');
  $('mobileInfoTitle119').textContent=infoType119==='log'?T('戦闘ログ','Battle log'):T('所持スキル','Skills');
- const label=document.querySelector('.stats .label');if(label)label.textContent='FLOOR'+(isMobile119()&&playing&&$('mode89').textContent?' · '+$('mode89').textContent:'');
+ const labels=document.querySelectorAll('.stats .label');
+ if(labels.length>=2){
+  labels[0].textContent='FLOOR';
+  labels[1].textContent=mobileHeader123()?T('基礎攻撃力','BASE ATK'):'BASE ATK';
+ }
+ if(infoType119==='skills')mobileSkillLabels125();
+ const atkText=fmtAtk123(baseAttack);if($('atk').textContent!==atkText)$('atk').textContent=atkText;
 };
 mobileLabels119();
 document.addEventListener('fullscreenchange',mobileLabels119);
@@ -5236,8 +5433,9 @@ function showMobileInfo119(type){
  togglePause();
  if(!paused)return;
  infoOwnPause119=true;pauseMenu.close();infoType119=type;
- infoBody119.replaceChildren(type==='skills'?list119:historyPanel);
- info119.appendChild($('skillInfo'));
+ tabs125.hidden=type!=='skills';
+ if(type==='skills'){setMobileSkillTab125('card')}
+ else{infoBody119.classList.remove('mobileSkillBody125');infoBody119.removeAttribute('role');infoBody119.removeAttribute('aria-labelledby');infoBody119.replaceChildren(historyPanel)}
  mobileLabels119();info119.showModal();infoBody119.scrollTop=0;
  $('closeMobileInfo119').focus({preventScroll:true});
 }
@@ -5245,7 +5443,11 @@ $('mobileSkills119').onclick=()=>showMobileInfo119('skills');
 $('mobileLog119').onclick=()=>showMobileInfo119('log');
 $('closeMobileInfo119').onclick=$('mobileResume119').onclick=()=>info119.close();
 info119.addEventListener('close',()=>{
- closeSkillInfo();document.body.appendChild($('skillInfo'));
+ closeSkillInfo();
+ tabs125.hidden=true;
+ infoBody119.classList.remove('mobileSkillBody125');
+ infoBody119.removeAttribute('role');infoBody119.removeAttribute('aria-labelledby');
+ infoBody119.replaceChildren();
  infoType119='';arrange();
  if(infoOwnPause119&&playing&&canMove&&paused)togglePause();
  infoOwnPause119=false
@@ -5450,7 +5652,7 @@ if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the to
  $('tryMove').onclick=()=>attempt(step?'up':'left');
  $('tryMove').focus({preventScroll:true});
  }else{
-if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Odd floors offer cards and repeatable skills. Even floors offer level-up skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階ではカードや繰り返し取れるスキル、偶数階ではレベルアップスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
+if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Clearing odd floors offers cards and repeatable skills; clearing even floors offers level-up skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階をクリアするとカードや繰り返し取れるスキル、偶数階をクリアするとレベルアップスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
  defs.slice(0,3).forEach(([name,desc])=>{
  const btn=document.createElement('button');btn.className='choice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
  btn.onclick=()=>{
