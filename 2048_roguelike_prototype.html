@@ -145,19 +145,17 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 @keyframes envyWave94{from{mask-position:0 0}to{mask-position:-160px 0}}
 .board{background:#8d8174;padding:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:none;user-select:none;position:relative}
 #board.prideBoard .tile.prideLocked{background:linear-gradient(145deg,#56474a,#302a31)!important;color:#bcaeb0;position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #161418,inset 0 0 13px #140d16a0}
-/* Pride: each sealed tile is wrapped by two interlocking steel chains.
-   All artwork lives inside the tile, so it cannot resize the board. */
-#board .prideWrap111{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none;isolation:isolate}
-#board .prideChain111{position:absolute;left:-20%;width:140%;height:16%;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 2px 1px #08080bd9)}
-#board .prideChain111.upper111{top:24%;transform:rotate(24deg)}
-#board .prideChain111.lower111{top:65%;transform:rotate(-24deg)}
-#board .prideChain111 i{display:block;position:relative;box-sizing:border-box;flex:0 0 15.5%;height:100%;margin-left:-3.1%;border:clamp(1.5px,.46vw,3px) solid;border-color:#f0edf0 #79858c #3c414b #b5bcc1;border-radius:48%;background:transparent;box-shadow:inset 0 1px 0 #fff6,inset 0 -1px 0 #151921,0 1px 1px #121318}
-#board .prideChain111 i:first-child{margin-left:0}
-#board .prideChain111 i:nth-child(2n){height:48%;border-width:clamp(1px,.34vw,2.5px);border-color:#d3d8dc #565e67 #2f333c #8d9ba4;background:linear-gradient(180deg,#d9dfe4 0%,#8b969e 36%,#3c424b 65%,#707980 100%);z-index:1;border-radius:999px}
-#board .prideChain111 i:nth-child(odd)::after{content:'';position:absolute;inset:-1px 15% auto;height:1px;background:#fff9;border-radius:50%;pointer-events:none}
-#board .prideWrap111 .prideClasp111{position:absolute;right:9%;top:46%;width:17%;height:15%;border-radius:22%;background:linear-gradient(135deg,#d1c7aa,#777063 55%,#39332f);border:1px solid #bdbaa4;box-shadow:0 1px 3px #0a080bd9;z-index:4}
-#board .prideWrap111 .prideClasp111::before{content:'';position:absolute;left:25%;right:25%;height:75%;bottom:100%;border:clamp(1px,.35vw,2px) solid #a5a7a4;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:inset 0 1px 1px #45464b}
-#board .prideWrap111 .prideClasp111::after{content:'';position:absolute;left:45%;top:32%;width:12%;height:42%;background:#252429;border-radius:50%}
+/* Pride: four continuous chains, two crossing the sealed row and two
+   crossing the sealed column. The separate overlay matches the board's grid. */
+#prideOverlay115{position:absolute;inset:0;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;padding:8px;z-index:3;pointer-events:none;overflow:hidden;border-radius:16px;isolation:isolate}
+#prideOverlay115[hidden]{display:none}
+#prideOverlay115 .prideStrip115{position:relative;min-width:0;min-height:0;overflow:hidden;pointer-events:none}
+#prideOverlay115 .prideChain115{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 1px 1px #08080bd9)}
+#prideOverlay115 .prideChain115 i{display:block;position:absolute;box-sizing:border-box;transform:translate(-50%,-50%) rotate(var(--turn));border:clamp(1.4px,.39vw,2.8px) solid;border-color:#e1e8ea #87939e #3b444d #b7c3cc;border-radius:48%;background:transparent;box-shadow:inset 0 1px 0 #fff6,inset 0 -1px 0 #121820,0 1px 1px #161a20}
+#prideOverlay115 .row115 i{width:4.7%;height:13%}
+#prideOverlay115 .col115 i{width:18.5%;height:3.0%}
+#prideOverlay115 .prideChain115 i:nth-child(even){transform:translate(-50%,-50%) rotate(var(--turn)) scaleY(.43);border-width:clamp(1px,.35vw,2px);border-color:#e2e6e9 #67737d #3e454c #aab6bd;background:linear-gradient(180deg,#e1e5e7 0%,#a4b0b9 35%,#565e67 70%,#a7b4bd 100%);z-index:1;border-radius:999px}
+#prideOverlay115 .prideChain115 i:nth-child(odd)::after{content:'';position:absolute;inset:-1px 15% auto;height:1px;background:#fff9;border-radius:50%;pointer-events:none}
 #accumulationDisplay{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:italic 1000 clamp(34px,10vw,58px)/1 system-ui;color:#bff3ff;text-align:center;text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 17px #087cff,0 9px 22px #00d9ff;filter:drop-shadow(0 0 8px #00aaff);animation:accumulationFlame94 .72s ease-in-out infinite alternate;background:transparent;box-shadow:none}
 #accumulationDisplay[hidden]{display:none}
 /* Keep the multiplier glow, but force the display itself to have no panel or decorative backing. */
@@ -168,8 +166,8 @@ body.prideMist::after{content:'';position:fixed;inset:0;z-index:2;pointer-events
 @keyframes prideMist94{from{opacity:.55}to{opacity:1}}
 body.prideAbsorb::before{content:'';position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle,rgba(255,90,120,.6),rgba(130,0,25,.25) 45%,transparent 75%);animation:prideAbsorb94 .85s ease-out forwards}
 @keyframes prideAbsorb94{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
-body.prideAbsorb #board.prideBoard .tile.prideLocked .prideWrap111{animation:prideChainAbsorb94 .82s ease-in forwards}
-@keyframes prideChainAbsorb94{0%{opacity:1;transform:scale(1)}35%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(.12) rotate(16deg) translateY(-15px)}}
+body.prideAbsorb #prideOverlay115{animation:prideChainAbsorb94 .82s ease-in forwards}
+@keyframes prideChainAbsorb94{0%{opacity:1;filter:brightness(1)}26%{opacity:1;filter:brightness(1.7)}100%{opacity:0;filter:brightness(.5)}}
 .tile{aspect-ratio:1;border-radius:10px;background:#b8aea2;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,8vw,42px);font-weight:950;color:#333}
 #board .hungerMist{position:relative}
 #board .hungerMist::before{
@@ -322,6 +320,23 @@ body.intro89 #startBtn{margin:0;min-height:58px;letter-spacing:.05em;font-size:1
 #notice89 small{letter-spacing:.12em;color:#ffd079;font-weight:800;font-size:11px}
 #notice89 strong{font-size:17px;margin:3px 0}
 #notice89 span{font-size:12px;color:#ffedcb}
+/* Achievement notification tier: regular and skill-unlock retain the original gold. */
+#notice89[data-achievement-tier="hidden"]{
+ background:linear-gradient(110deg,#392546,#171a2c 80%);
+ border-color:#9e78cc;border-left-color:#c4a0ff;
+ box-shadow:0 5px 24px #0007,0 0 16px #a479db30;
+}
+#notice89[data-achievement-tier="hidden"] small{color:#d6baff}
+#notice89[data-achievement-tier="hidden"] span{color:#eadbff}
+#notice89[data-achievement-tier="true-hidden"]{
+ background:linear-gradient(110deg,#292039,#141c2e 78%) padding-box,
+  linear-gradient(115deg,#ff8fa8,#ffd379 22%,#a9efb1 43%,#8adfff 62%,#bd9aff 83%,#ff8fa8) border-box;
+ border-color:transparent;
+ box-shadow:0 5px 24px #0009,0 0 20px #b495ff48;
+}
+#notice89[data-achievement-tier="true-hidden"] small{color:#ffdaed}
+#notice89[data-achievement-tier="true-hidden"] span{color:#eae5ff}
+
 #hint89{border-radius:11px;background:#42252e;border:1px solid #dd6474;padding:10px 12px;text-align:left;position:relative;line-height:1.5;font-size:13px;color:#ffe9ed;margin-bottom:4px}
 #hint89 strong{font-size:15px;color:#ffb3bf}
 #hint89 button{float:right;background:transparent;border:none;color:#ffd6de;width:32px;height:30px;padding:0;font-size:21px;cursor:pointer}
@@ -473,7 +488,7 @@ body.luckGold .comboReadout{
 #upgrade .choice small,#discard .choice small{font-size:13px}
 #upgrade .choice i,#discard .choice i{letter-spacing:.02em}
 @media(max-height:680px){#upgrade .choice,#discard .choice{padding:8px}#upgrade .modal,#discard .modal{padding:12px}}
-@media(prefers-reduced-motion:reduce){.grudgeMist::before,body.heroic::after,body.dependent,body.cornered .playerPanel,.prism .boardShell::after,.lucky .comboPanel::after,#board.envy92::before,#accumulationDisplay,body.prideMist::after,body.prideAbsorb::before,body.prideAbsorb #board.prideBoard .tile.prideLocked .prideWrap111{animation:none}}
+@media(prefers-reduced-motion:reduce){.grudgeMist::before,body.heroic::after,body.dependent,body.cornered .playerPanel,.prism .boardShell::after,.lucky .comboPanel::after,#board.envy92::before,#accumulationDisplay,body.prideMist::after,body.prideAbsorb::before,body.prideAbsorb #prideOverlay115{animation:none}}
 </style><style>/* Achievement atlas · v108 */
 #bookScroll.atlasScroll{display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 12px;gap:8px;scrollbar-gutter:auto}
 .atlasSummary{display:flex;align-items:center;gap:11px;font-size:12px;color:#b7c5d8;min-height:25px}
@@ -649,7 +664,7 @@ body:has(#archive[open]){overflow:hidden}
 <div class="stats"><div class="card"><div class="label">FLOOR</div><div class="value" id="floor">1</div></div><div class="card"><div class="label">BASE ATK</div><div class="value" id="atk">5</div></div><div class="card"><div class="label">SCORE</div><div class="value" id="score">0</div></div></div>
 <div class="panel enemy"><div class="enemyTop"><span id="enemyName"></span><span id="enemyText"></span></div><div class="hpbar"><div id="hpTrail"></div><div class="hp" id="enemyHp"></div></div></div>
 <div class="panel comboPanel"><div class="comboHeader"><span class="comboReadout">COMBO <span class="comboNum" id="combo">0</span></span><span class="mult" id="mult">×1.00</span><span id="chargePower" hidden><svg aria-hidden="true" width="15" height="19" viewBox="0 0 20 26"><path fill="#27c3ff" d="M10 0Q21 9 15 14Q18 13 18 10C26 30 -5 31 2 12L5 7Q4 13 8 13Q12 9 10 0"/><path fill="white" d="M10 24Q2 21 11 13Q10 17 14 18Q15 22 10 24"/></svg><span id="chargeValue"></span></span><span id="timer">-</span></div><div class="comboBar"><div class="comboFill" id="comboFill"></div></div></div>
-<div class="boardShell"><div class="board" id="board"></div><div class="damageStage" id="damageStage"></div><div id="accumulationDisplay" hidden></div></div>
+<div class="boardShell"><div class="board" id="board"></div><div id="prideOverlay115" hidden aria-hidden="true"></div><div class="damageStage" id="damageStage"></div><div id="accumulationDisplay" hidden></div></div>
 <div class="playerDamageStage" id="playerDamageStage"></div>
 <div class="panel playerPanel"><div class="playerTop"><span>PLAYER HP</span><span id="playerHp"></span></div><div class="playerHpBar"><div id="playerHpPreview94"></div><div class="playerHpFill" id="playerHpFill"></div></div></div>
 <div class="panel skills"><div class="skillTitle">SKILLS / Up to 5 cards + one-time skills</div><div class="skillList" id="skillList"></div></div>
@@ -742,6 +757,29 @@ body:has(#archive[open]){overflow:hidden}
  .recentBody109{padding:0 8px 9px}
  .recentRunMain109 b{font-size:14px}
  .recentRunMeta109{font-size:11px}
+}
+
+/* Records v116 — single-column sections and two-column metric rows. */
+#archive .recordStack116{display:grid;gap:12px;max-width:820px;margin:0 auto}
+#archive .recordSection116{padding:14px 16px;background:#1b2633;border:1px solid #2d3e50;border-radius:13px;min-width:0}
+#archive .recordSection116 h3{margin:0 0 5px;color:#edf4fc;font-size:17px}
+#archive .recordRows116{display:grid;gap:0;margin:0}
+#archive .recordRow116{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:12px;min-height:39px;padding:8px 0;border-bottom:1px solid #ffffff10;min-width:0}
+#archive .recordRow116:last-child{border-bottom:0}
+#archive .recordRow116 dt{display:flex;align-items:baseline;gap:8px;min-width:0;margin:0;font-size:14px;color:#c9d7e6;overflow-wrap:anywhere;line-height:1.35}
+#archive .recordRow116 dd{margin:0;min-width:0;max-width:min(48vw,30rem);text-align:right;font-size:clamp(14px,2.1vw,19px);font-weight:800;color:#ffcf85;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35}
+#archive .recordRank116{display:inline-block;min-width:1.2em;text-align:right;color:#90aac3;font-variant-numeric:tabular-nums}
+#archive .recordRow116 dd small{display:block;color:#a4b7cd;font-weight:500;font-size:11px}
+#archive .recordStack116 .recentRuns109{margin-top:0}
+#archive .recentBody109 .recordRows116{margin-top:7px}
+#archive .recentBody109 .recordRow116{min-height:32px;padding:6px 0}
+#archive .recentBody109 .recordRow116 dt{font-size:12px}
+#archive .recentBody109 .recordRow116 dd{font-size:13px;color:#dcecff}
+@media(max-width:650px){
+ #archive .recordSection116{padding:11px 12px}
+ #archive .recordRow116{gap:8px;min-height:36px}
+ #archive .recordRow116 dt{font-size:13px}
+ #archive .recordRow116 dd{max-width:43vw}
 }
 </style>
 <dialog id="archive" aria-labelledby="archiveTitle"><div id="bookHead"><h2 id="archiveTitle"></h2><button id="bookLang"></button><button id="closeBook" autofocus></button></div><nav class="bookTabs" id="bookNav"></nav><div id="bookScroll"></div></dialog>
@@ -932,7 +970,7 @@ function spread(){
  const enhanced=up('multiplication');
  if(enhanced)ids.forEach(i=>board[i]*=2);
  const value=min*(enhanced?2:1)*(skills.extraction?4:1);
- if(value>minSpawnValue)for(let k=0;k<3&&free.length;k++){
+ if(value>=minimumSpawn116())for(let k=0;k<3&&free.length;k++){
    const i=free.splice(Math.floor(Math.random()*free.length),1)[0];board[i]=value;chaosStatic(i);
  }
  if(enhanced)skillArt.spreadFx(ids,board.flatMap((v,i)=>v&&!before[i]?[i]:[]));
@@ -959,7 +997,7 @@ function rescue(){
  combo=0;deadline=0;frozenRemaining=0;clearInterval(timerId);timerId=null;
  const stuck=board.slice();
  revive90(true); skills.sacrifice=false;unlocked.delete('sacrifice');
- board=empty();skills.ouroboros=0;minSpawnValue=0;greedUroborosUsed=false;
+ board=empty();skills.ouroboros=0;minSpawnValue=0;ouroborosPlainMinimum116=2;greedUroborosUsed=false;
  mageTarget=hunterTarget=-1;pendingTileEffects=[];turnNewTiles=[];
  const active=activeIndices();spawnTileAt(active[0]);spawnTileAt(active[active.length-1]);previousMax=Math.max(...board);
  if(motionOK())rebirthTask=rebirth(stuck).finally(()=>{rebirthTask=null});
@@ -1128,34 +1166,41 @@ const skillArt=(()=>{
    })
  }
  function mummy(a,b){
-   const anchor=grid().children[a];
-   add(445,(c,time)=>{
-     if(!anchor.isConnected||time<.16)return;
-     const t=(time-.16)/.84;
+   const anchor=grid().children[a],target=grid().children[b];
+   add(345,(c,time,w,h)=>{
+     if(!anchor.isConnected||!target.isConnected||time<.21)return;
+     const t=(time-.21)/.79,s=size();
      const [x,y]=center(a),[u,v]=center(b),len=Math.hypot(u-x,v-y);
+     if(!len||!s)return;
+     // Keep both the strands and their halos inside the board.
+     c.beginPath();c.rect(0,0,w,h);c.clip();
      c.translate(x,y);c.rotate(Math.atan2(v-y,u-x));
-     const start=len*clamp((t-.37)/.58)**1.6,end=len*(1-(1-clamp(t/.39))**2);
-     const band=size()*.135;c.globalAlpha=clamp((1-t)*5);
-     const wave=q=>band*Math.sin(q/len*8-t*5)*(1-t);
-     c.beginPath();for(let q=start;q<end;q+=2)c.lineTo(q,wave(q));
-     stroke(c,'#8d6240',band+2);stroke(c,'#f5e5b8',band);
-     for(let q=start+4;q<end-3;q+=band*.85){
-       c.beginPath();c.moveTo(q-2,wave(q)-band/2);c.lineTo(q+2,wave(q)+band/2);stroke(c,'#b48d5c',1.3)
+     c.lineCap='round';
+     const ease=p=>p*p*(3-2*p);
+     for(let j=0;j<25;j++){
+       const delay=(j%5)*.023;
+       const head=ease(clamp((t-delay)/.72));
+       const tail=ease(clamp((t-delay-.155)/.72));
+       const fade=clamp((t-delay)/.09)*clamp((.98-t)/.20);
+       if(!fade||tail>=1)continue;
+       const sx=((Math.floor(j/5)-2)*.125+Math.sin(j*2.31)*.055)*s;
+       const sy=((j%5-2)*.15+Math.sin(j*1.71)*.05)*s;
+       const extent=s*(.09+.035*(j%4));
+       const curve=s*(.08+.035*(j%3))*Math.sin(j*2.4);
+       const transverse=p=>sy*(1-p)+curve*Math.sin(Math.PI*p);
+       const x0=sx+(len-sx)*tail,y0=transverse(tail);
+       const x1=sx+extent+(len-sx-extent)*head,y1=transverse(head);
+       c.beginPath();c.moveTo(x0,y0);
+       c.quadraticCurveTo((x0+x1)/2,transverse((head+tail)/2),x1,y1);
+       c.globalAlpha=fade*.19;stroke(c,'#ffe1aa',Math.max(2,s*.045));
+       c.globalAlpha=fade*(.35+.055*(j%4));stroke(c,j%4===0?'#fff8e1':'#ffe9bf',Math.max(.8,s*(.010+.004*(j%3))));
      }
-     glow(c,end,wave(end),band*1.65,'#ffe6a1');
-     const s=size();
-     for(let j=0;j<42;j++){
-       const p=clamp((t-.12-.21*(j%11)/10)/.52);
-       if(!p||p===1)continue;
-       const angle=j*2.4,R=s*(.15+.28*Math.sin(j*17)**2)*(1-p);
-       const q=len*p*p;
-       c.globalAlpha=Math.min(1,p*9,(1-p)*6);
-       c.fillStyle=['#ffedb9','#966235','#e2b369','#fff9db'][j%4];
-       const z=(1+j%4)*s/92;
-       c.fillRect(q+R*Math.cos(angle),wave(q)+R*Math.sin(angle+p*1.2),z,z)
+     const gather=Math.sin(Math.PI*clamp((t-.47)/.51));
+     if(gather>0){
+       c.globalAlpha=gather*.32;glow(c,len,0,s*.33,'#ffe5a5');
+       c.globalAlpha=gather*.58;c.beginPath();c.arc(len,0,s*(.12+.10*gather),0,2*Math.PI);
+       stroke(c,'#fff4d5',Math.max(.9,s*.014));
      }
-     c.globalAlpha=Math.sin(Math.PI*clamp((t-.53)/.45));
-     glow(c,len,0,s*.39,'#ffcf73')
    })
  }
  function spreadFx(sources,targets){
@@ -1517,7 +1562,7 @@ function fire(t){
 }
 const S=4;
 const initialHp=50;
-let board=[],playerHp=initialHp,maxHp=initialHp,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,audioCtx=null,enemyTurn=0,mageTarget=-1,hunterTarget=-1,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,pendingTileEffects=[];
+let board=[],playerHp=initialHp,maxHp=initialHp,floor=1,score=0,enemy=null,baseAttack=5,combo=0,heroBonus=0,greedMultiplier=1,embryoTimeBonus=0,deadline=0,timerId=null,canMove=false,touch=null,previousMax=0,minSpawnValue=0,ouroborosPlainMinimum116=2,audioCtx=null,enemyTurn=0,mageTarget=-1,hunterTarget=-1,emperorBonus=0,freezeStarted=0,spawnCount=0,paused=false,greedRecord=0,turnNewTiles=[],greedUroborosUsed=false,greedExtractionScaled116=false,pendingTileEffects=[];
 
 let skills={regen:0,maxHp:0,comboTime:0,baseUp:0,comboUp:0,sacrifice:false,magician:false,ouroboros:false,mushroom:false,devil:false,chaos:false,weakling:false,berserker:false,chainCannon:false,overreaction:false,multiplication:false,dependence:false,embryo:false,blessing:false,backwater:false,emperor:false,grudge:false,hunger:false,mummy:false,greed:false,lust:false,accumulation:0,alchemist:0,reversal:0,gluttony:0,reaper:0,gambler:0,bomb:0,anger:0,pride:0};
 
@@ -1756,16 +1801,19 @@ function paintPlayerHp94(){
  }
 }
 
+function minimumSpawn116(){
+  // A cutoff set while Extraction is active already reflects real tile values.
+  // Only the baseline set without Extraction receives the new ×4 multiplier.
+  return Math.max(minSpawnValue*2,ouroborosPlainMinimum116*(skills.extraction?4:1),2);
+}
 function spawnCandidates(){
-  // ここでは「実際に盤面へ出る値」を候補として返す。
-  // 抽出による×4を先に適用してから、ウロボロスの生成下限を判定する。
+  const minimum=minimumSpawn116();
+  // Chaos still uses real board values, but never offers an invalid low value.
   let boardValues=[...new Set(board.filter(Boolean))]
     .map(v=>skills.extraction?v*4:v)
-    .filter(v=>v>minSpawnValue);
+    .filter(v=>v>=minimum);
   if(skills.chaos&&boardValues.length)return boardValues;
 
-  // 抽出とウロボロスの下限を反映した後も、最小値とその2倍を9対1で抽選する。
-  const minimum=Math.max(skills.extraction?8:2,minSpawnValue*2);
   return [...Array(9).fill(minimum),minimum*2]
 }
 
@@ -1774,7 +1822,7 @@ function spawnTileAt(i){
   let c=spawnCandidates();
   if(!c.length)return false;
   let v=c[Math.floor(Math.random()*c.length)];
-  if(v<=minSpawnValue)return false;
+  if(v<minimumSpawn116())return false;
   const mx=Math.max(...board);board[i]=v;crown([v],mx,[i]);
   chaosStatic(i);
   turnNewTiles.push({i,v});
@@ -1813,8 +1861,9 @@ function addMummyMergeTile(){
 function spawnMummyMinTile(){
   let vals=board.filter(Boolean),e=activeIndices().filter(i=>!board[i]);
   if(!vals.length||!e.length)return false;
-  const v=Math.min(...vals)*(skills.extraction?4:1);
-  if(v<=minSpawnValue)return false;
+  // If the old board minimum is below the newly raised floor, use the
+  // lowest legal value rather than getting stuck without a Mummy spawn.
+  const v=Math.max(minimumSpawn116(),Math.min(...vals)*(skills.extraction?4:1));
   let i=e[Math.floor(Math.random()*e.length)];
   const oldMax=Math.max(...board);board[i]=v;crown([v],oldMax,[i]);
   chaosStatic(i);
@@ -1838,7 +1887,7 @@ function ensureBoardNotEmpty(){
   if(!available.length)return false;
   let i=available[Math.floor(Math.random()*available.length)];
   if(!spawnTileAt(i)){
-    let fallback=minSpawnValue>0?minSpawnValue*2:2;
+    let fallback=minimumSpawn116();
     board[i]=fallback;chaosStatic(i);
     turnNewTiles.push({i,v:fallback})
   }
@@ -1997,13 +2046,13 @@ function recentRunsHTML109(){
  return title+list.map((r,i)=>{
    const metrics=[
      [T('最高コンボ','Best combo'),r.combo],[T('最大タイル','Highest tile'),r.tile],[T('最大基礎攻撃力','Peak base ATK'),r.atk],[T('最大与ダメージ','Strongest hit'),r.hit],
-     [T('敵撃破数','Enemies defeated'),r.kills],[T('合体数','Merged pairs'),r.pairs],[T('操作回数','Moves'),r.moves],[T('操作時間','Active time'),runDuration109(r.active)]
+     [T('敵撃破数','Enemies defeated'),r.kills],[T('合体数','Merged pairs'),r.pairs],[T('操作回数','Moves'),r.moves],[T('手動操作','Manual moves'),r.manual],[T('自動操作','Auto moves'),r.auto],[T('操作時間','Active time'),runDuration109(r.active)]
    ];
-   const metricHTML=metrics.map(([label,value])=>'<div><span>'+label+'</span><b>'+atlasEsc108(typeof value==='number'?total(value):value)+'</b></div>').join('');
+   const metricHTML=recordRows116(metrics);
    const cardHTML=r.cards.map(x=>skillChip(x,'card')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
    const repeatHTML=r.repeats.map(x=>skillChip(x,'repeat')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
    const levelHTML=r.levels.map(x=>skillChip(x,'level')).join('')||'<span class="recentNone109">'+T('なし','None')+'</span>';
-   return '<details class="recentRun109" '+(i===0?'open':'')+'><summary><span class="recentRunMain109"><b>FLOOR '+total(r.floor)+'</b><span>'+T('スコア','Score')+' '+total(r.score)+'</span></span><span class="recentRunMeta109"><span>'+atlasEsc108(recentDate109(r.started))+'</span><span class="recentStatus109 '+(r.status==='active'?'active109':'')+'">'+statusText[r.status]+' · '+(r.mode==='easy'?T('イージー','Easy'):T('通常','Normal'))+'</span></span></summary><div class="recentBody109"><div class="recentMetrics109">'+metricHTML+'</div><p class="recentMoves109">'+T('手動','Manual')+' '+total(r.manual)+' · '+T('オート','Auto')+' '+total(r.auto)+'</p><h4>'+T('最終カード','Final cards')+'</h4><div class="recentChips109">'+cardHTML+'</div><h4>'+T('使い切りスキル','One-time skills')+'</h4><div class="recentChips109">'+repeatHTML+'</div><h4>'+T('レベルアップスキル','Level-up skills')+'</h4><div class="recentChips109">'+levelHTML+'</div></div></details>';
+   return '<details class="recentRun109" '+(i===0?'open':'')+'><summary><span class="recentRunMain109"><b>FLOOR '+total(r.floor)+'</b><span>'+T('スコア','Score')+' '+total(r.score)+'</span></span><span class="recentRunMeta109"><span>'+atlasEsc108(recentDate109(r.started))+'</span><span class="recentStatus109 '+(r.status==='active'?'active109':'')+'">'+statusText[r.status]+' · '+(r.mode==='easy'?T('イージー','Easy'):T('通常','Normal'))+'</span></span></summary><div class="recentBody109">'+metricHTML+'<h4>'+T('最終カード','Final cards')+'</h4><div class="recentChips109">'+cardHTML+'</div><h4>'+T('使い切りスキル','One-time skills')+'</h4><div class="recentChips109">'+repeatHTML+'</div><h4>'+T('レベルアップスキル','Level-up skills')+'</h4><div class="recentChips109">'+levelHTML+'</div></div></details>';
  }).join('')+'</section>';
 }
 
@@ -2076,7 +2125,7 @@ const goals89=[
  ['lost','So Easy, So Easy','So Easy, So Easy','初めて負ける。','Lose for the first time.','イージーモード','Easy mode']
 ];
 goals89.find(g=>g[0]===300).mask='!';
-for(const [id,ja,en,j,e,mask,group90] of [["a15","2048","2048","2048のタイルを作る","Make a 2048 tile","",1],["a17","桁違い","Another Order of Magnitude","16384のタイルを作る","Make a 16,384 tile","",1],["a126","まだまだあります","There's More","1Mのタイルを作る","Make a 1M tile","*",1],["a21","完璧な整列","Perfect Alignment","一度の操作で8組合体させる","Merge 8 pairs in one move","*",1],["a23","個性豊か","One of Each","盤面に10種類以上の数字を並べる","Have 10 different tile values on the board","",1],["a30","確変突入","Hot Streak","50コンボを達成する","Reach a 50 combo","",1],["a31","ずっと俺のターン","Still My Turn","100コンボを達成する","Reach a 100 combo","",1],["a127","無呼吸連打","Without a Breath","500コンボを達成する","Reach a 500 combo","*",1],["a34","会心の一撃","Critical Hit","一撃で1,000以上のダメージを与える","Deal 1,000 damage in one hit","",2],["a37","世界の終わり","End of the World","一撃で100万以上のダメージを与える","Deal 1 million damage in one hit","",2],["a38","もう何桁かわからない","Lost Count of the Digits","一撃で10億以上のダメージを与える","Deal 1 billion damage in one hit","*",2],["a39","瞬殺","Instant Kill","敵を1ターンで倒す","Defeat an enemy in one turn","",2],["a40","伝説の通り魔","Legendary Hit and Run","20体連続で敵を1ターンで倒す","Defeat 20 enemies in a row in one turn each","*",2],["a41","オーバーキル","Overkill","一撃で敵の最大HPの100倍以上のダメージを与える","Deal 100 times the enemy's max HP in one hit","",2],["a43","ぴったり賞","Exact Change","敵の残りHPと同じダメージで倒す","Deal exactly the enemy's remaining HP in damage","!",2],["a45","長期戦","Long Haul","同じ敵と50ターン戦う","Fight one enemy for 50 turns","",2],["a46","もう友達だよね","Friends by Now","同じ敵と100ターン戦う","Fight one enemy for 100 turns","*",2],["a47","満身創痍","Battered and Bruised","残りHP10%以下で敵を倒す","Win with 10% HP or less","",2],["a48","首の皮一枚","By a Thread","残りHP1で敵を倒す","Win with exactly 1 HP","*",2],["a50","無傷の生還","Unscathed","HP満タンで10階を制覇する","Clear floor 10 at full HP","",2],["a53","痛くも痒くもない","Barely a Scratch","敵から受けたダメージ以上のHPを同じターンに回復する","Heal at least as much as an enemy hits you for in the same turn","*",2],["a56","湧き出る力","Surge of Power","初めてカードを強化する","Enhance your first card","",3],["a58","完成形","Final Form","強化カードを5枚同時に所持する","Hold 5 enhanced cards at once","",3],["a59","別れの時","Time to Part","初めてカードを交換する","Replace a card for the first time","",3],["a60","断捨離","Letting Go","強化カードを手放す","Give up an enhanced card","",3],["a61","収集家","Collector","カードスキルを全種類習得する","Acquire every card skill across runs","",3],["a62","探究者","Seeker","強化カードを全種類習得する","Acquire every enhanced card across runs","",3],["a64","全知","Omniscience","すべてのスキルと敵の図鑑を埋める","Complete the skill and enemy collections","",3],["a65","浮気性","Fickle Heart","1プレイでカードを10回交換する","Replace 10 cards in one run","",3],["a66","一途","Faithful","カードを交換せず100階を制覇する","Clear floor 100 without replacing a card","*",3],["a67","一攫千金","Jackpot","ギャンブラー強化の虹演出を見る","Reach the rainbow tier with enhanced Gambler","",4],["a69","まだ足りない","Not Enough","蓄積強化で7回連続で力を溜める","Charge 7 times in a row with enhanced Accumulation","",4],["a70","力の解放","Power Unleashed","蓄積強化で20回以上溜めた攻撃を放つ","Attack after building up 20 charges with enhanced Accumulation","!",4],["a71","生贄","Sacrifice","生贄で致死ダメージを回避する","Survive lethal damage with Sacrifice","",4],["a72","落ち着いて聞いてください","Please Stay Calm","生贄強化で手詰まりから復活する","Escape a deadlock with enhanced Sacrifice","",4],["a73","奴隷は2度死ぬ","A Slave Dies Twice","1プレイで生贄による復活を2回経験する","Revive twice with Sacrifice in one run","*",4],["a128","2度あることは……？","Third Time's the…?","1プレイで強化生贄を3回消費する","Consume enhanced Sacrifice 3 times in one run","!",4],["a75","死してなお","Even in Death","1プレイでミイラの自動合体を100回発動する","Trigger 100 automatic Mummy merges in one run","",4],["a76","底なしの胃袋","Bottomless Pit","空腹を所持して空きマスを13個以上にする","Have 13 empty spaces while holding Hunger","",4],["a77","強欲の果て","Insatiable","強欲で1ターンに5枚以上のタイルを消滅させる","Remove 5 tiles with Greed in one turn","",4],["a78","勇ましく、美しい","Brave and Beautiful","勇者強化を所持して同じ敵と30ターン戦う","Fight one enemy for 30 turns with enhanced Hero","",4],["a79","暴君","Tyrant","帝王を1ターンに3回以上発動する","Trigger Emperor 3 times in one turn","",4],["a80","呪いか、祝福か","Curse or Blessing?","呪福強化の割合ダメージで敵を倒す","Finish an enemy with enhanced Cursed Blessing's HP drain","",4],["a81","人を呪わば","Dig Two Graves","呪福の自傷ダメージでとどめを刺される","Die from Cursed Blessing's self-damage","*",4],["a84","等価交換","Equivalent Exchange","錬金術師で2048以上のタイルを消滅させる","Remove a tile worth at least 2048 with Alchemist","!",4],["a87","七つの大罪","Seven Deadly Sins","1プレイで強欲を発動し、色欲・暴食・憤怒・嫉妬・怠惰を使用する","Trigger Greed and use Lust, Gluttony, Anger, Envy and Sloth in one run","*",4],["a92","命を燃やせ","Burn Bright","呪福・狂戦士・背水を同時に所持する","Hold Cursed Blessing, Berserker and Last Stand together","",4],["a99","真の勇者","True Hero","勇者強化だけを所持して50階を制覇する","Clear floor 50 with enhanced Hero as your only card","*",5],["a100","丸腰","Unarmed","カードを一度も習得せず10階を制覇する","Clear floor 10 without acquiring a card","",5],["a101","己の力","My Own Strength","カードを一度も習得せず30階を制覇する","Clear floor 30 without acquiring a card","",5],["a102","原点回帰","Back to Basics","カードを一度も習得せず50階を制覇する","Clear floor 50 without acquiring a card","*",5],["a103","もったいない精神","Waste Not","使い切りスキルを使わず50階を制覇する","Clear floor 50 without using a one-time skill","",5],["a104","未完成の美学","Beauty in Imperfection","カードを一度も強化せず50階を制覇する","Clear floor 50 without enhancing a card","",5],["a108","一方通行","One Way","上下方向にしか操作せず10階を制覇する","Clear floor 10 using only up and down moves","*",5],["a113","生ける伝説","Living Legend","累計10,000体の敵を倒す","Defeat 10,000 enemies across runs","",2],["a114","合体職人","Merge Master","累計100,000組のタイルを合体させる","Merge a total of 100,000 pairs of tiles","",1],["a117","えっ？","Huh?","1階で敗北する","Lose on floor 1","*",5],["a120","あと一歩","So Close","99階で敗北する","Lose on floor 99","!",5],["a121","人任せ","Leave It to Them","オートプレイで累計100体の敵を倒す","Defeat 100 enemies using autoplay","*",5],["a122","機械に支配された世界","Rise of the Machines","一度も手動で盤面を動かさず100階を制覇する","Clear floor 100 without ever moving the board manually","*",5],["a123","休憩も大切","Take a Break","1プレイの操作時間が1時間を超える","Spend over an hour in active play in one run","*",5],["a160","苦行じみたビルド","A Grueling Build","色眼鏡を強化せず10ターン生存する","Survive 10 turns with unenhanced Colored Glasses","*",4],["a161","どうやってここまで？","How Did You Get Here?","1プレイで全40種のスキルを使用し、カード全21種を強化する","Use all 40 skills and enhance all 21 cards in one run","!",5],["a129","捧げるもの","An Offering","生贄を500ターン連続で所持する","Hold Sacrifice for 500 consecutive turns","",6],["a130","血に飢えて","Bloodthirsty","狂戦士を500ターン連続で所持する","Hold Berserker for 500 consecutive turns","",6],["a131","一斉射撃","Volley","連鎖砲を500ターン連続で所持する","Hold Chain Cannon for 500 consecutive turns","",6],["a132","そんなに驚く？","Startled Much?","過剰反応を500ターン連続で所持する","Hold Overreaction for 500 consecutive turns","",6],["a133","ネズミ算","Exponential Growth","増殖を500ターン連続で所持する","Hold Multiplication for 500 consecutive turns","",6],["a134","もう手放せない","Can't Let Go","依存を500ターン連続で所持する","Hold Dependence for 500 consecutive turns","",6],["a135","生命の神秘","Miracle of Life","胚を500ターン連続で所持する","Hold Embryo for 500 consecutive turns","",6],["a136","祝福をあなたに","Bless You","呪福を500ターン連続で所持する","Hold Cursed Blessing for 500 consecutive turns","",6],["a137","退路はない","No Way Back","背水を500ターン連続で所持する","Hold Last Stand for 500 consecutive turns","",6],["a138","朕が国家なり","I Am the State","帝王を500ターン連続で所持する","Hold Emperor for 500 consecutive turns","",6],["a139","末代まで","For Generations","恨みを500ターン連続で所持する","Hold Grudge for 500 consecutive turns","",6],["a140","いただきます","Bon Appétit","空腹を500ターン連続で所持する","Hold Hunger for 500 consecutive turns","",6],["a141","安らかに眠れない","No Rest for the Dead","ミイラを500ターン連続で所持する","Hold Mummy for 500 consecutive turns","",6],["a142","もっと、もっと！","More, More!","強欲を500ターン連続で所持する","Hold Greed for 500 consecutive turns","",6],["a143","継続は力なり","Persistence Pays","蓄積を500ターン連続で所持する","Hold Accumulation for 500 consecutive turns","",6],["a144","明日は勝てる","Tomorrow I'll Win","ギャンブラーを500ターン連続で所持する","Hold Gambler for 500 consecutive turns","",6],["a145","偏見の塊","Clouded Judgment","色眼鏡を500ターン連続で所持する","Hold Colored Glasses for 500 consecutive turns","",6],["a146","濃縮還元","From Concentrate","抽出を500ターン連続で所持する","Hold Extraction for 500 consecutive turns","",6],["a147","勇者の旅路","A Hero's Journey","勇者を500ターン連続で所持する","Hold Hero for 500 consecutive turns","",6],["a148","タネも仕掛けも","No Tricks Here","マジシャンを1プレイで5回使用する","Use Magician 5 times in one run","",7],["a149","煩悩まみれ","Earthly Desires","色欲を1プレイで5回使用する","Use Lust 5 times in one run","",7],["a85","延々","On and On","ウロボロスを1プレイで5回使用する","Use Ouroboros 5 times in one run","",7],["a150","菌類の逆襲","Fungal Revenge","キノコを1プレイで5回使用する","Use Mushroom 5 times in one run","",7],["a151","契約書は読みましたか？","Read the Fine Print?","悪魔の契約を1プレイで5回使用する","Use Devil’s Contract 5 times in one run","",7],["a152","秩序の崩壊","Order Unraveled","混沌を1プレイで5回使用する","Use Chaos 5 times in one run","",7],["a153","弱きを極めし者","Master of Weakness","弱者を1プレイで5回使用する","Use Weakling 5 times in one run","",7],["a154","黄金の手","Golden Touch","錬金術師を1プレイで5回使用する","Use Alchemist 5 times in one run","",7],["a155","ひっくり返せ！","Flip It!","反転を1プレイで5回使用する","Use Reversal 5 times in one run","",7],["a156","おかわり！","Seconds, Please!","暴食を1プレイで5回使用する","Use Gluttony 5 times in one run","",7],["a86","立派な死神だ","A Fine Reaper","死神を1プレイで5回使用する","Use Reaper 5 times in one run","",7],["a157","芸術は爆発だ","Art Is an Explosion","爆弾を1プレイで5回使用する","Use Bomb 5 times in one run","",7],["a158","潔癖症","Squeaky Clean","洗浄を1プレイで5回使用する","Use Cleanse 5 times in one run","",7],["a159","堪忍袋の緒が切れた","The Last Straw","憤怒を1プレイで5回使用する","Use Anger 5 times in one run","",7],["a162","新たなる力","Newfound Power","初めてスキルを習得する","Learn a skill for the first time","",3],["a163","切り札","Trump Card","初めて使い切りスキルを使用する","Use a one-time skill for the first time","",4],["a164","長い付き合い","Longtime Companion","いずれかのカードを50ターン連続で所持する","Hold any card for 50 consecutive turns","",6],["a165","隣の芝生","The Grass Is Greener","嫉妬を500ターン連続で所持する","Hold Envy for 500 consecutive turns","",6],["a166","果報は寝て待て","Good Things Come to Those Who Wait","怠惰を500ターン連続で所持する","Hold Sloth for 500 consecutive turns","",6],["a167","我こそは","I Am the One","傲慢を1プレイで5回使用する","Use Pride 5 times in a run","",7],["a168","伝説の一夜","A Legendary Night","ギャンブラーでジャックポットを7回連続で引く","Roll seven consecutive Gambler jackpots","!",4],["a169","地産地消","Locally Sourced","嫉妬強化と呪福強化を同時に所持する","Hold enhanced Envy and enhanced Blessing at the same time","",4]])goals89.push(Object.assign([id,ja,en,j,e],{mask,group90}));
+for(const [id,ja,en,j,e,mask,group90] of [["a15","2048","2048","2048のタイルを作る","Make a 2048 tile","",1],["a17","桁違い","Another Order of Magnitude","16384のタイルを作る","Make a 16,384 tile","",1],["a126","まだまだあります","There's More","1Mのタイルを作る","Make a 1M tile","*",1],["a21","完璧な整列","Perfect Alignment","一度の操作で8組合体させる","Merge 8 pairs in one move","*",1],["a23","個性豊か","One of Each","盤面に10種類以上の数字を並べる","Have 10 different tile values on the board","",1],["a30","確変突入","Hot Streak","50コンボを達成する","Reach a 50 combo","",1],["a31","ずっと俺のターン","Still My Turn","100コンボを達成する","Reach a 100 combo","",1],["a127","無呼吸連打","Without a Breath","500コンボを達成する","Reach a 500 combo","*",1],["a34","会心の一撃","Critical Hit","一撃で1,000以上のダメージを与える","Deal 1,000 damage in one hit","",2],["a37","世界の終わり","End of the World","一撃で100万以上のダメージを与える","Deal 1 million damage in one hit","",2],["a38","もう何桁かわからない","Lost Count of the Digits","一撃で10億以上のダメージを与える","Deal 1 billion damage in one hit","*",2],["a39","瞬殺","Instant Kill","敵を1ターンで倒す","Defeat an enemy in one turn","",2],["a40","伝説の通り魔","Legendary Hit and Run","20体連続で敵を1ターンで倒す","Defeat 20 enemies in a row in one turn each","*",2],["a41","オーバーキル","Overkill","一撃で敵の最大HPの100倍以上のダメージを与える","Deal 100 times the enemy's max HP in one hit","",2],["a43","ぴったり賞","Exact Change","敵の残りHPと同じダメージで倒す","Deal exactly the enemy's remaining HP in damage","!",2],["a45","長期戦","Long Haul","同じ敵と50ターン戦う","Fight one enemy for 50 turns","",2],["a46","もう友達だよね","Friends by Now","同じ敵と100ターン戦う","Fight one enemy for 100 turns","*",2],["a47","満身創痍","Battered and Bruised","残りHP10%以下で敵を倒す","Win with 10% HP or less","",2],["a48","首の皮一枚","By a Thread","残りHP1で敵を倒す","Win with exactly 1 HP","*",2],["a50","無傷の生還","Unscathed","HP満タンで10階を制覇する","Clear floor 10 at full HP","",2],["a53","痛くも痒くもない","Barely a Scratch","敵から受けたダメージ以上のHPを同じターンに回復する","Heal at least as much as an enemy hits you for in the same turn","*",2],["a56","湧き出る力","Surge of Power","初めてカードを強化する","Enhance your first card","",3],["a58","完成形","Final Form","強化カードを5枚同時に所持する","Hold 5 enhanced cards at once","",3],["a59","別れの時","Time to Part","初めてカードを交換する","Replace a card for the first time","",3],["a60","断捨離","Letting Go","強化カードを手放す","Give up an enhanced card","",3],["a61","収集家","Collector","カードスキルを全種類習得する","Acquire every card skill across runs","",3],["a62","探究者","Seeker","強化カードを全種類習得する","Acquire every enhanced card across runs","",3],["a64","全知","Omniscience","すべてのスキルと敵の図鑑を埋める","Complete the skill and enemy collections","",3],["a65","浮気性","Fickle Heart","1プレイでカードを10回交換する","Replace 10 cards in one run","",3],["a66","一途","Faithful","カードを交換せず100階を制覇する","Clear floor 100 without replacing a card","*",3],["a67","一攫千金","Jackpot","ギャンブラー強化の虹演出を見る","Reach the rainbow tier with enhanced Gambler","",4],["a69","まだ足りない","Not Enough","蓄積強化で7回連続で力を溜める","Charge 7 times in a row with enhanced Accumulation","",4],["a70","力の解放","Power Unleashed","蓄積強化で20回以上溜めた攻撃を放つ","Attack after building up 20 charges with enhanced Accumulation","!",4],["a71","生贄","Sacrifice","生贄で致死ダメージを回避する","Survive lethal damage with Sacrifice","",4],["a72","落ち着いて聞いてください","Please Stay Calm","生贄強化で手詰まりから復活する","Escape a deadlock with enhanced Sacrifice","",4],["a73","奴隷は2度死ぬ","A Slave Dies Twice","1プレイで生贄による復活を2回経験する","Revive twice with Sacrifice in one run","*",4],["a128","2度あることは……？","Third Time's the…?","1プレイで強化生贄を3回消費する","Consume enhanced Sacrifice 3 times in one run","!",4],["a75","死してなお","Even in Death","1プレイでミイラの自動合体を100回発動する","Trigger 100 automatic Mummy merges in one run","",4],["a76","底なしの胃袋","Bottomless Pit","空腹を所持して空きマスを13個以上にする","Have 13 empty spaces while holding Hunger","",4],["a77","強欲の果て","Insatiable","強欲で1ターンに5枚以上のタイルを消滅させる","Remove 5 tiles with Greed in one turn","",4],["a78","勇ましく、美しい","Brave and Beautiful","勇者強化を所持して同じ敵と30ターン戦う","Fight one enemy for 30 turns with enhanced Hero","",4],["a79","暴君","Tyrant","帝王を1ターンに3回以上発動する","Trigger Emperor 3 times in one turn","",4],["a80","呪いか、祝福か","Curse or Blessing?","呪福強化の割合ダメージで敵を倒す","Finish an enemy with enhanced Cursed Blessing's HP drain","",4],["a81","人を呪わば","Dig Two Graves","呪福の自傷ダメージでとどめを刺される","Die from Cursed Blessing's self-damage","*",4],["a84","等価交換","Equivalent Exchange","錬金術師で2048以上のタイルを消滅させる","Remove a tile worth at least 2048 with Alchemist","!",4],["a87","七つの大罪","Seven Deadly Sins","1プレイで強欲を発動し、色欲・暴食・憤怒・嫉妬・怠惰を使用する","Trigger Greed and use Lust, Gluttony, Anger, Envy and Sloth in one run","*",4],["a92","命を燃やせ","Burn Bright","呪福・狂戦士・背水を同時に所持する","Hold Cursed Blessing, Berserker and Last Stand together","",4],["a99","真の勇者","True Hero","勇者強化だけを所持して50階を制覇する","Clear floor 50 with enhanced Hero as your only card","*",5],["a100","丸腰","Unarmed","カードを一度も習得せず10階を制覇する","Clear floor 10 without acquiring a card","",5],["a101","己の力","My Own Strength","カードを一度も習得せず30階を制覇する","Clear floor 30 without acquiring a card","",5],["a102","原点回帰","Back to Basics","カードを一度も習得せず50階を制覇する","Clear floor 50 without acquiring a card","*",5],["a103","もったいない精神","Waste Not","使い切りスキルを使わず50階を制覇する","Clear floor 50 without using a one-time skill","",5],["a104","未完成の美学","Beauty in Imperfection","カードを一度も強化せず50階を制覇する","Clear floor 50 without enhancing a card","",5],["a108","一方通行","One Way","上下方向にしか操作せず10階を制覇する","Clear floor 10 using only up and down moves","*",5],["a172","熟練冒険者","Seasoned Adventurer","累計1,000体の敵を倒す","Defeat 1,000 enemies across runs","",2],["a113","戦闘の達人","Master of Combat","累計10,000体の敵を倒す","Defeat 10,000 enemies across runs","",2],["a173","生きる伝説","Living Legend","累計100,000体の敵を倒す","Defeat 100,000 enemies across runs","",2],["a114","合体職人","Merge Artisan","累計10,000組のタイルを合体させる","Merge a total of 10,000 pairs of tiles","",1],["a170","合体王","Merge King","累計100,000組のタイルを合体させる","Merge a total of 100,000 pairs of tiles","",1],["a171","合体神","Merge God","累計1,000,000組のタイルを合体させる","Merge a total of 1,000,000 pairs of tiles","!",1],["a117","えっ？","Huh?","1階で敗北する","Lose on floor 1","*",5],["a120","あと一歩","So Close","99階で敗北する","Lose on floor 99","!",5],["a121","人任せ","Leave It to Them","オートプレイで累計100体の敵を倒す","Defeat 100 enemies using autoplay","*",5],["a122","機械に支配された世界","Rise of the Machines","一度も手動で盤面を動かさず100階を制覇する","Clear floor 100 without ever moving the board manually","*",5],["a123","休憩も大切","Take a Break","1プレイの操作時間が1時間を超える","Spend over an hour in active play in one run","*",5],["a160","苦行じみたビルド","A Grueling Build","色眼鏡を強化せず10ターン生存する","Survive 10 turns with unenhanced Colored Glasses","*",4],["a161","どうやってここまで？","How Did You Get Here?","1プレイで全40種のスキルを使用し、カード全21種を強化する","Use all 40 skills and enhance all 21 cards in one run","!",5],["a129","捧げるもの","An Offering","生贄を500ターン連続で所持する","Hold Sacrifice for 500 consecutive turns","",6],["a130","血に飢えて","Bloodthirsty","狂戦士を500ターン連続で所持する","Hold Berserker for 500 consecutive turns","",6],["a131","一斉射撃","Volley","連鎖砲を500ターン連続で所持する","Hold Chain Cannon for 500 consecutive turns","",6],["a132","そんなに驚く？","Startled Much?","過剰反応を500ターン連続で所持する","Hold Overreaction for 500 consecutive turns","",6],["a133","ネズミ算","Exponential Growth","増殖を500ターン連続で所持する","Hold Multiplication for 500 consecutive turns","",6],["a134","もう手放せない","Can't Let Go","依存を500ターン連続で所持する","Hold Dependence for 500 consecutive turns","",6],["a135","生命の神秘","Miracle of Life","胚を500ターン連続で所持する","Hold Embryo for 500 consecutive turns","",6],["a136","祝福をあなたに","Bless You","呪福を500ターン連続で所持する","Hold Cursed Blessing for 500 consecutive turns","",6],["a137","退路はない","No Way Back","背水を500ターン連続で所持する","Hold Last Stand for 500 consecutive turns","",6],["a138","朕が国家なり","I Am the State","帝王を500ターン連続で所持する","Hold Emperor for 500 consecutive turns","",6],["a139","末代まで","For Generations","恨みを500ターン連続で所持する","Hold Grudge for 500 consecutive turns","",6],["a140","いただきます","Bon Appétit","空腹を500ターン連続で所持する","Hold Hunger for 500 consecutive turns","",6],["a141","安らかに眠れない","No Rest for the Dead","ミイラを500ターン連続で所持する","Hold Mummy for 500 consecutive turns","",6],["a142","もっと、もっと！","More, More!","強欲を500ターン連続で所持する","Hold Greed for 500 consecutive turns","",6],["a143","継続は力なり","Persistence Pays","蓄積を500ターン連続で所持する","Hold Accumulation for 500 consecutive turns","",6],["a144","明日は勝てる","Tomorrow I'll Win","ギャンブラーを500ターン連続で所持する","Hold Gambler for 500 consecutive turns","",6],["a145","偏見の塊","Clouded Judgment","色眼鏡を500ターン連続で所持する","Hold Colored Glasses for 500 consecutive turns","",6],["a146","濃縮還元","From Concentrate","抽出を500ターン連続で所持する","Hold Extraction for 500 consecutive turns","",6],["a147","勇者の旅路","A Hero's Journey","勇者を500ターン連続で所持する","Hold Hero for 500 consecutive turns","",6],["a148","タネも仕掛けも","No Tricks Here","マジシャンを1プレイで5回使用する","Use Magician 5 times in one run","",7],["a149","煩悩まみれ","Earthly Desires","色欲を1プレイで5回使用する","Use Lust 5 times in one run","",7],["a85","延々","On and On","ウロボロスを1プレイで5回使用する","Use Ouroboros 5 times in one run","",7],["a150","菌類の逆襲","Fungal Revenge","キノコを1プレイで5回使用する","Use Mushroom 5 times in one run","",7],["a151","契約書は読みましたか？","Read the Fine Print?","悪魔の契約を1プレイで5回使用する","Use Devil’s Contract 5 times in one run","",7],["a152","秩序の崩壊","Order Unraveled","混沌を1プレイで5回使用する","Use Chaos 5 times in one run","",7],["a153","弱きを極めし者","Master of Weakness","弱者を1プレイで5回使用する","Use Weakling 5 times in one run","",7],["a154","黄金の手","Golden Touch","錬金術師を1プレイで5回使用する","Use Alchemist 5 times in one run","",7],["a155","ひっくり返せ！","Flip It!","反転を1プレイで5回使用する","Use Reversal 5 times in one run","",7],["a156","おかわり！","Seconds, Please!","暴食を1プレイで5回使用する","Use Gluttony 5 times in one run","",7],["a86","立派な死神だ","A Fine Reaper","死神を1プレイで5回使用する","Use Reaper 5 times in one run","",7],["a157","芸術は爆発だ","Art Is an Explosion","爆弾を1プレイで5回使用する","Use Bomb 5 times in one run","",7],["a158","潔癖症","Squeaky Clean","洗浄を1プレイで5回使用する","Use Cleanse 5 times in one run","",7],["a159","堪忍袋の緒が切れた","The Last Straw","憤怒を1プレイで5回使用する","Use Anger 5 times in one run","",7],["a162","新たなる力","Newfound Power","初めてスキルを習得する","Learn a skill for the first time","",3],["a163","切り札","Trump Card","初めて使い切りスキルを使用する","Use a one-time skill for the first time","",4],["a164","長い付き合い","Longtime Companion","いずれかのカードを50ターン連続で所持する","Hold any card for 50 consecutive turns","",6],["a165","隣の芝生","The Grass Is Greener","嫉妬を500ターン連続で所持する","Hold Envy for 500 consecutive turns","",6],["a166","果報は寝て待て","Good Things Come to Those Who Wait","怠惰を500ターン連続で所持する","Hold Sloth for 500 consecutive turns","",6],["a167","我こそは","I Am the One","傲慢を1プレイで5回使用する","Use Pride 5 times in a run","",7],["a168","伝説の一夜","A Legendary Night","ギャンブラーでジャックポットを7回連続で引く","Roll seven consecutive Gambler jackpots","!",4],["a169","地産地消","Locally Sourced","嫉妬強化と呪福強化を同時に所持する","Hold enhanced Envy and enhanced Blessing at the same time","",4]])goals89.push(Object.assign([id,ja,en,j,e],{mask,group90}));
 const hold90={"129": "sacrifice", "130": "berserker", "131": "chainCannon", "132": "overreaction", "133": "multiplication", "134": "dependence", "135": "embryo", "136": "blessing", "137": "backwater", "138": "emperor", "139": "grudge", "140": "hunger", "141": "mummy", "142": "greed", "143": "accumulation", "144": "gambler", "145": "colored", "146": "extraction", "147": "hero"},use90={"148": "magician", "149": "lust", "85": "ouroboros", "150": "mushroom", "151": "devil", "152": "chaos", "153": "weakling", "154": "alchemist", "155": "reversal", "156": "gluttony", "86": "reaper", "157": "bomb", "158": "cleanse", "159": "anger"},holdMap90={"sacrifice": 129, "berserker": 130, "chainCannon": 131, "overreaction": 132, "multiplication": 133, "dependence": 134, "embryo": 135, "blessing": 136, "backwater": 137, "emperor": 138, "grudge": 139, "hunger": 140, "mummy": 141, "greed": 142, "accumulation": 143, "gambler": 144, "colored": 145, "extraction": 146, "hero": 147},useMap90={"magician": 148, "lust": 149, "ouroboros": 85, "mushroom": 150, "devil": 151, "chaos": 152, "weakling": 153, "alchemist": 154, "reversal": 155, "gluttony": 156, "reaper": 86, "bomb": 157, "cleanse": 158, "anger": 159};
 hold90[165]="envy";hold90[166]="sloth";holdMap90.envy=165;holdMap90.sloth=166;use90[167]="pride";useMap90.pride=167;
 const progressKey='2048rogue.progress.89';
@@ -2149,9 +2198,14 @@ function award89(id){
  earned.add(id);pendingAtlas108.add(String(id));save89();refresh89();notices89.push(g);
  if(notices89.length===1)notify89()
 }
+function achievementNoticeTier114(g){
+ if(g.kind==='skillUnlock')return 'unlock';
+ return g.mask==='!'?'true-hidden':g.mask==='*'?'hidden':'normal';
+}
 function notify89(){
  const box=$('notice89'),g=notices89[0];
- if(!g){box.hidden=true;return}
+ if(!g){box.hidden=true;delete box.dataset.achievementTier;return}
+ box.dataset.achievementTier=achievementNoticeTier114(g);
  box.innerHTML='<small></small><strong></strong><span></span>';
  if(g.kind==='skillUnlock'){
    box.firstChild.textContent=T('★ 解放通知','★ UNLOCK');
@@ -2172,9 +2226,14 @@ const cards90=defs.filter(d=>d[3]==='card').map(d=>d[2]);
 const repeats90=defs.filter(d=>d[3]==='repeat').map(d=>d[2]);
 const groupCount90=()=>cards90.filter(id=>journal.counts[id]||journal.counts['plus.'+id]).length;
 const plusCount90=()=>cards90.filter(id=>journal.counts['plus.'+id]).length;
+const cumulativeMilestones116=[
+ ['pairs',10000,114],['pairs',100000,170],['pairs',1000000,171],
+ ['kills',1000,172],['kills',10000,113],['kills',100000,173]
+];
 function progress90(key){
  const n=Number(key.slice?.(1)),r=run90;
- const counts={61:[groupCount90(),cards90.length],62:[plusCount90(),cards90.length],113:[journal.kills,10000],114:[journal.pairs,100000]};
+ const counts={61:[groupCount90(),cards90.length],62:[plusCount90(),cards90.length]};
+ for(const [k,target,id] of cumulativeMilestones116)counts[id]=[journal[k],target];
  if(playing){
    counts[65]=[r.swaps,10];counts[75]=[r.autoPairs,100];
    if(hold90[n])counts[n]=[r.held[hold90[n]]||0,500];
@@ -2183,7 +2242,7 @@ function progress90(key){
  return counts[n]?.map(total).join(' / ');
 }
 function checkHistory90(grant){
- for(const [k,min,id] of [['tile',2048,15],['tile',16384,17],['tile',1048576,126],['combo',50,30],['combo',100,31],['combo',500,127],['hit',1000,34],['hit',1e6,37],['hit',1e9,38],['kills',10000,113],['pairs',100000,114],['autokills',100,121]])
+ for(const [k,min,id] of [['tile',2048,15],['tile',16384,17],['tile',1048576,126],['combo',50,30],['combo',100,31],['combo',500,127],['hit',1000,34],['hit',1e6,37],['hit',1e9,38],...cumulativeMilestones116,['autokills',100,121]])
    if(journal[k]>=min)grant(id);
  const plus=plusCount90();
  if(plus)grant(56);
@@ -2193,10 +2252,15 @@ function checkHistory90(grant){
    if(defs.every(d=>journal.counts[d[2]])&&enemies.every(e=>journal.foes[e.type]))grant(64);
  }
 }
-if(!prefs89.easy)checkHistory90(n=>earned.add('a'+n));
+if(!prefs89.easy){
+ const prevCount116=earned.size;
+ checkHistory90(n=>earned.add('a'+n));
+ if(earned.size!==prevCount116)save89();
+}
 function countPairs90(n){
  if(!n)return;
- journal.pairs+=n;if(activeRun109)activeRun109.pairs+=n;changed();if(journal.pairs>=100000)award89('a114');
+ journal.pairs+=n;if(activeRun109)activeRun109.pairs+=n;changed();
+ for(const [k,target,id] of cumulativeMilestones116)if(k==='pairs'&&journal[k]>=target)award89('a'+id);
 }
 function board90(){
  if(!playing)return;
@@ -2317,13 +2381,13 @@ A108(0,'merge',0,1); A108(0,'win',1,1,['merge']); A108(0,'lost',1,0,['merge']);
 A108(1,'merge',0,1,[],true);
 A108(1,'a15',1,0,['merge']);A108(1,'a17',2,0,['a15']);A108(1,'a126',3,0,['a17']);
 A108(1,'a23',1,1,['merge']);A108(1,'a21',2,1,['a23']);
-A108(1,'a30',1,2,['merge']);A108(1,'a31',2,2,['a30']);A108(1,'a127',3,2,['a31']);A108(1,'a114',1,3,['merge']);
+A108(1,'a30',1,2,['merge']);A108(1,'a31',2,2,['a30']);A108(1,'a127',3,2,['a31']);A108(1,'a114',1,3,['merge']);A108(1,'a170',2,3,['a114']);A108(1,'a171',3,3,['a170']);
 A108(2,'win',0,2,[],true);
 A108(2,'a34',1,0,['win']);A108(2,'a37',2,0,['a34']);A108(2,'a38',3,0,['a37']);
 A108(2,'a39',1,1,['win']);A108(2,'a40',2,1,['a39']);
 A108(2,'a41',1,2,['win']);A108(2,'a43',2,2,['a41']);
 A108(2,'a45',1,3,['win']);A108(2,'a46',2,3,['a45']);
-A108(2,'a47',1,4,['win']);A108(2,'a48',2,4,['a47']);A108(2,'a50',1,5,['win']);A108(2,'a53',2,5,['a50']);A108(2,'a113',1,6,['win']);
+A108(2,'a47',1,4,['win']);A108(2,'a48',2,4,['a47']);A108(2,'a50',1,5,['win']);A108(2,'a53',2,5,['a50']);A108(2,'a172',1,6,['win']);A108(2,'a113',2,6,['a172']);A108(2,'a173',3,6,['a113']);
 A108(3,'a162',0,1);
 A108(3,'a56',1,0,['a162']);A108(3,'a58',2,0,['a56']);A108(3,'a60',2,1,['a56']);
 A108(3,'a61',1,2,['a162']);A108(3,'a62',3,2,['a61','a56']);A108(3,'a64',4,2,['a62']);
@@ -2415,8 +2479,9 @@ function atlasProgress108(n){
   a30:[journal.combo,50],a31:[journal.combo,100],a127:[journal.combo,500],
   a34:[journal.hit,1000],a37:[journal.hit,1e6],a38:[journal.hit,1e9],
   a61:[groupCount90(),cards90.length],a62:[plusCount90(),cards90.length],
-  a113:[journal.kills,10000],a114:[journal.pairs,100000],a121:[journal.autokills,100]
+  a121:[journal.autokills,100]
  };
+ for(const [key,target,goal] of cumulativeMilestones116)values['a'+goal]=[journal[key],target];
  if(typeof g[0]==='number')return [Math.max(0,journal.floor-1),g[0],T('最高制覇階層','Best floor cleared')];
  if(values[id])return [...values[id],T('記録の進捗','Recorded progress')];
  if(!playing)return null;
@@ -2724,7 +2789,7 @@ function planChoice89(){
    const available=current.filter(d=>!full||d[3]!=='card'||owned(d[2]));
    available.sort((a,b)=>order89.indexOf(a[2])-order89.indexOf(b[2]));
    if(available.length){run90.autoPicked=true;choose(available[0])}else if(floor%2)skipSkill()
- },950)
+ },200)
 }
 function bestMove89(){
  const ids=activeIndices(),set=new Set(ids);
@@ -2762,26 +2827,56 @@ function schedule89(){
      if(dir)await move(dir,true)
    }
    schedule89()
- },350)
+ },400)
 }
 
 function entries(kind,enhanced=false){
  return defs.filter(d=>d[3]===kind).map(d=>({d,enhanced,n:journal.counts[(enhanced?'plus.':'')+d[2]]||0}))
 }
+function recordRows116(rows){
+ return '<dl class="recordRows116">'+rows.map(([label,value,sub,rank])=>
+   '<div class="recordRow116"><dt>'+(rank?'<b class="recordRank116">'+rank+'</b>':'')+atlasEsc108(label)+'</dt><dd>'+
+   atlasEsc108(typeof value==='number'?total(value):value)+(sub?'<small>'+atlasEsc108(sub)+'</small>':'')+'</dd></div>'
+ ).join('')+'</dl>';
+}
+function recordSection116(title,rows,empty=''){
+ return '<section class="recordSection116"><h3>'+atlasEsc108(title)+'</h3>'+(rows.length?recordRows116(rows):'<p>'+atlasEsc108(empty)+'</p>')+'</section>';
+}
 function statsHTML(){
  syncRun109();
- const all=[],bars=[];
+ const all=[],collection=[];
  for(const k of ['card','plus','repeat','level','foes']){
-   const label=k==='foes'?types().foes:k==='plus'?T('強化カード','Enhanced'):categories()[k];
+   const label=k==='foes'?types().foes:k==='plus'?T('強化カード','Enhanced cards'):categories()[k];
    const rows=k==='foes'?enemies.map(e=>({n:journal.foes[e.type]})):entries(k==='plus'?'card':k,k==='plus');
    if(k==='card'||k==='plus'||k==='repeat')all.push(...rows);
    const count=rows.filter(r=>r.n).length;
-   bars.push('<div class="progressLine"><span>'+label+'</span><progress value="'+count+'" max="'+rows.length+'"></progress><b>'+count+' / '+rows.length+'</b></div>')
+   collection.push([label,Math.round(count/Math.max(1,rows.length)*100)+'%',total(count)+' / '+total(rows.length)])
  }
- const top=all.filter(r=>r.n).sort((a,b)=>b.n-a.n).slice(0,5);
- const labels={floor:T('最高到達階','Best floor'),score:T('ハイスコア','High score'),combo:T('最大コンボ','Best combo'),tile:T('最大タイル','Highest tile'),atk:T('最大基礎攻撃力','Peak base ATK'),hit:T('最大与ダメージ（1撃）','Strongest hit'),kills:T('累計撃破数','Enemies defeated'),plays:T('累計プレイ回数','Runs started')};
- return '<div class="metrics">'+Object.entries(labels).map(([k,l])=>'<div><span>'+l+'</span><b>'+total(journal[k])+'</b></div>').join('')+'</div><div class="summaryGrid"><section><h3>'+T('収集状況','Collection')+'</h3>'+bars.join('')+'</section><section><h3>'+T('習得回数 TOP 5','Most learned · Top 5')+'</h3>'+
- (top.map((r,i)=>'<div class="rank"><b>0'+(i+1)+'</b><span>'+skillName(r.d[0])+(r.enhanced?' · '+T('強化','Enhanced'):'')+'</span><strong>'+total(r.n)+T('回','×')+'</strong></div>').join('')||'<p>'+T('スキルを習得すると、ここに表示されます。','Learn a skill to start your ranking.')+'</p>')+'</section></div>'+recentRunsHTML109()
+ const [achievementDone,achievementTotal]=atlasTotals108();
+ collection.push([T('実績','Achievements'),Math.round(achievementDone/Math.max(1,achievementTotal)*100)+'%',total(achievementDone)+' / '+total(achievementTotal)]);
+ const overall=[
+   [T('累計プレイ回数','Runs started'),journal.plays],
+   [T('累計撃破数','Enemies defeated'),journal.kills],
+   [T('累計合体数','Merged pairs'),journal.pairs],
+   [T('オートプレイ撃破数','Autoplay defeats'),journal.autokills]
+ ];
+ const bestRows=[
+   [T('最高到達階','Best floor'),journal.floor],
+   [T('ハイスコア','High score'),journal.score],
+   [T('最大コンボ','Best combo'),journal.combo],
+   [T('最大タイル','Highest tile'),journal.tile],
+   [T('最大基礎攻撃力','Peak base ATK'),journal.atk],
+   [T('最大与ダメージ（1撃）','Strongest hit'),journal.hit]
+ ];
+ const top=all.filter(r=>r.n).sort((a,b)=>b.n-a.n).slice(0,5).map((r,i)=>[
+   skillName(r.d[0])+(r.enhanced?' · '+T('強化','Enhanced'):''),total(r.n)+T('回','×'),'',i+1
+ ]);
+ return '<div class="recordStack116">'+
+   recordSection116(T('全体','Overall'),overall)+
+   recordSection116(T('自己ベスト','Personal best'),bestRows)+
+   recordSection116(T('収集状況','Collection'),collection)+
+   recordSection116(T('習得回数 TOP 5','Most learned · Top 5'),top,T('スキルを習得すると、ここに表示されます。','Learn a skill to start your ranking.'))+
+   recentRunsHTML109()+'</div>';
 }
 function skillHTML(){
  const enhanced=group==='card'&&plus,rows=entries(group,enhanced);
@@ -3298,7 +3393,7 @@ function resumeBattle(){
 }
 function reducedTile(v,divisor){
  const result=Math.floor(v/divisor);
- return result>minSpawnValue&&result>=(skills.extraction?8:2)?result:0;
+ return result>=minimumSpawn116()?result:0;
 }
 function enemyInfo(type){
   const en=currentLang==='en',L=(ja,eng)=>en?eng:ja;
@@ -3428,13 +3523,16 @@ function rest92(n){
  if(h>0){playerHp+=h;run90.heal+=h;return h}
  return 0
 }
-function enemyBaseAttack112(atFloor){
+function enemyBaseAttack113(atFloor){
  // Calibrated to Vitality-first expected max HP / target hits at F50, F100 and F200.
  // Each level-up offers 3 of 5 skills; choosing Vitality whenever offered gives p = 0.6.
  const a1=3,a50=1927,a100=12227009,a200=331881295990513;
  let atk;
  if(atFloor<=50){
-   atk=a1*Math.pow(a50/a1,(atFloor-1)/49);
+   // Add 1 after each multiplicative step. Calibrate the multiplier to keep F50 at 1,927.
+   const r=1.108991007017821;
+   atk=a1;
+   for(let f=2;f<=atFloor;f++)atk=atk*r+1;
  }else if(atFloor<=100){
    atk=a50*Math.pow(a100/a50,(atFloor-50)/50);
  }else{
@@ -3448,7 +3546,7 @@ function spawnEnemy(){
   const prev92=enemy?.atk||0;
   let {foe:t,debut}=encounter(floor),
       hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>100?floor/50:1.4)),
-      atk=enemyBaseAttack112(floor);
+      atk=enemyBaseAttack113(floor);
 
   if(skills.backwater)playerHp=up('backwater')?Math.max(1,maxHp/10):maxHp/2;
 
@@ -3498,15 +3596,39 @@ function queueBoardDiff(before,after){
   }
 }
 
-function prideChainArt111(){
- const wrap=document.createElement('span');wrap.className='prideWrap111';wrap.setAttribute('aria-hidden','true');
- for(const orientation of ['upper111','lower111']){
-   const chain=document.createElement('span');chain.className='prideChain111 '+orientation;
-   for(let k=0;k<11;k++)chain.appendChild(document.createElement('i'));
-   wrap.appendChild(chain);
+function renderPride115(){
+ const overlay=$('prideOverlay115');
+ if(!overlay)return;
+ if(!(prideActive||prideVisual)||prideRow<0||prideCol<0){
+   overlay.hidden=true;return
  }
- const clasp=document.createElement('span');clasp.className='prideClasp111';wrap.appendChild(clasp);
- return wrap;
+ overlay.hidden=false;
+ const key=prideRow+':'+prideCol;
+ if(overlay.dataset.layout===key)return;
+ overlay.dataset.layout=key;
+ overlay.replaceChildren();
+ for(const axis of ['row','col']){
+   const strip=document.createElement('div');strip.className='prideStrip115 '+axis+'115';
+   if(axis==='row'){
+     strip.style.gridRow=String(prideRow+1);strip.style.gridColumn='1 / -1';
+   }else{
+     strip.style.gridColumn=String(prideCol+1);strip.style.gridRow='1 / -1';
+   }
+   for(const reverse of [false,true]){
+     const chain=document.createElement('span');chain.className='prideChain115';
+     const turn=axis==='row'?(reverse?-10:10):(reverse?100:80);
+     chain.style.setProperty('--turn',turn+'deg');
+     for(let k=0;k<29;k++){
+       const link=document.createElement('i'),t=k/28;
+       const long=2+96*t,cross=14+72*(reverse?1-t:t);
+       link.style.left=(axis==='row'?long:cross)+'%';
+       link.style.top=(axis==='row'?cross:long)+'%';
+       chain.appendChild(link);
+     }
+     strip.appendChild(chain);
+   }
+   overlay.appendChild(strip);
+ }
 }
 function renderTiles(values,effects){
   let b=$('board');
@@ -3527,7 +3649,6 @@ function renderTiles(values,effects){
       if(types.includes('devil'))d.classList.add('tileFxDevil');
     }
     d.textContent=v?fmt(v):'';
-    if(prideVisualLocked(i))d.appendChild(prideChainArt111());
     if(fx.some(e=>e.type==='zero')){
       d.classList.add('hunterZero');
       const zero=document.createElement('span');zero.className='hunterTimer';zero.textContent='0';d.appendChild(zero);
@@ -3541,7 +3662,7 @@ function renderTiles(values,effects){
     }
     b.appendChild(d)
   });
-
+  renderPride115();
 }
 function render(){
   refreshEnvy92();
@@ -3711,24 +3832,31 @@ function showTravel(grid,paths,previous,pair){
   if(pair){
     const {a,b,v}=pair;
     skillArt.mummy(a,b);
-    // Slide the pre-merge faces. The real tiles already contain this turn's result.
+    // Display pre-merge faces for the short ordinary slide. The source dissolves
+    // into the canvas filaments; the destination reveals the actual result.
     for(const i of [a,b]){
       const [x,y,w,h]=positions[i],source=i===a;
       const face=document.createElement('div'),shell=document.createElement('div');
       shell.setAttribute('aria-hidden','true');
       shell.style.cssText='position:absolute;pointer-events:none;z-index:1;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
       face.className='tile t'+v;face.textContent=fmt(v);
-      face.style.width='100%';shell.append(face);grid.append(shell);
-      const ms=source?244:246;
+      face.style.width='100%';face.style.height='100%';shell.append(face);grid.append(shell);
       const real=tiles[i];
-      if(real.textContent)real.animate([{opacity:0},{opacity:0,offset:.83},{opacity:1}],{duration:source?344:282});
+      if(real.textContent){
+        const reveal=source?310:345;
+        real.animate([{opacity:0},{opacity:0,offset:source ? .74 : .70},{opacity:1,filter:source?'none':'brightness(1.25)',offset:.9},{opacity:1,filter:'none'}],{duration:reveal});
+      }
       const frames=source?[
-        {transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.32},
-        {transform:'scale(1.05)',filter:'sepia(.6) brightness(1.22)',offset:.5},
-        {transform:'scale(.64)',filter:'sepia(1) brightness(.65)',opacity:1,offset:.77},
-        {transform:'scale(.06)',filter:'sepia(1) brightness(.35)',opacity:0}
-      ]:[{opacity:1},{opacity:1,offset:.86},{opacity:0}];
-      const anim=shell.animate(frames,{duration:ms,fill:'forwards'});
+        {opacity:1,filter:'none',offset:0},
+        {opacity:1,filter:'none',offset:.40},
+        {opacity:.62,filter:'brightness(1.4) saturate(.45)',offset:.57},
+        {opacity:.22,filter:'brightness(1.6) saturate(.2)',offset:.78},
+        {opacity:0,filter:'brightness(1.6) saturate(.2)'}
+      ]:[
+        {opacity:1,offset:0},{opacity:1,offset:.68},
+        {opacity:.75,filter:'brightness(1.25)',offset:.82},{opacity:0,filter:'brightness(1.1)'}
+      ];
+      const anim=shell.animate(frames,{duration:source?178:345,fill:'forwards'});
       anim.onfinish=anim.oncancel=()=>shell.remove();
       tiles[i]=face
     }
@@ -4403,7 +4531,9 @@ function apply(id){
   }
 
   if(id==='extraction'){
-    if(skills.greed&&Number.isFinite(greedRecord)&&greedRecord>0)greedRecord*=4
+    if(skills.greed&&!greedExtractionScaled116&&Number.isFinite(greedRecord)&&greedRecord>0){
+      greedRecord*=4;greedExtractionScaled116=true
+    }
   }
 
   if(id==='emperor'){
@@ -4415,7 +4545,7 @@ function apply(id){
   if(id==='greed'){
     let v=board.filter(Boolean);
     greedRecord=v.length?Math.max(...v):0;
-    greedUroborosUsed=false
+    greedUroborosUsed=false;greedExtractionScaled116=!!skills.extraction
   }
 
   if(id==='maxHp'){
@@ -4437,6 +4567,7 @@ function apply(id){
     if(v.length){
       let mn=Math.min(...v),mx=Math.max(...v);
       minSpawnValue=Math.max(minSpawnValue,mn);
+      if(!skills.extraction)ouroborosPlainMinimum116=Math.max(ouroborosPlainMinimum116,minSpawnValue*2);
       board=board.map(x=>(x===mn||x===mx)?0:x)
     }
   }
@@ -4698,7 +4829,7 @@ function choose(s){
         if(d[2]==='accumulation')charge=0;
         if(d[2]==='backwater'&&up('backwater'))playerHp=maxHp;
         if(d[2]==='emperor')baseAttack-=emperorBonus,emperorBonus=0;
-        if(d[2]==='greed')greedRecord=0,greedMultiplier=1,pendingGold.clear(),greedUroborosUsed=false;
+        if(d[2]==='greed')greedRecord=0,greedMultiplier=1,pendingGold.clear(),greedUroborosUsed=false,greedExtractionScaled116=false;
         loseCard90(d[2]);if(d[2]==='envy')envy92=0;got90(59);if(++run90.swaps>=10)got90(65);
         skills[d[2]]=false;
         $('discard').style.display='none';
