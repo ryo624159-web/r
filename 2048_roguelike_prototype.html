@@ -144,11 +144,20 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 #board.envy92.full92 .tile:empty{background-color:rgba(255,132,177,.25)}
 @keyframes envyWave94{from{mask-position:0 0}to{mask-position:-160px 0}}
 .board{background:#8d8174;padding:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:none;user-select:none;position:relative}
-#board.prideBoard .tile.prideLocked{background:#4b3439!important;color:#9b747b;filter:saturate(.55);position:relative;overflow:hidden}
-/* 傲慢：封鎖した横一列に横向きの鎖を2本、縦一列に縦向きの鎖を2本通す。 */
-#board.prideBoard .tile.prideRowLock::before,#board.prideBoard .tile.prideColLock::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.98;filter:drop-shadow(0 1px 2px #16090b)}
-#board.prideBoard .tile.prideRowLock::before{background:linear-gradient(to bottom,transparent 25%,#51433e 26%,#e9d9c2 29%,#a99a88 34%,#554b46 38%,transparent 39% 61%,#51433e 62%,#e9d9c2 65%,#a99a88 70%,#554b46 74%,transparent 75%),repeating-linear-gradient(90deg,transparent 0 5px,#f0e2ce 5px 8px,#766b61 8px 11px,#c8b9a5 11px 14px,transparent 14px 18px)}
-#board.prideBoard .tile.prideColLock::after{background:linear-gradient(to right,transparent 25%,#51433e 26%,#e9d9c2 29%,#a99a88 34%,#554b46 38%,transparent 39% 61%,#51433e 62%,#e9d9c2 65%,#a99a88 70%,#554b46 74%,transparent 75%),repeating-linear-gradient(0deg,transparent 0 5px,#f0e2ce 5px 8px,#766b61 8px 11px,#c8b9a5 11px 14px,transparent 14px 18px)}
+#board.prideBoard .tile.prideLocked{background:linear-gradient(145deg,#56474a,#302a31)!important;color:#bcaeb0;position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #161418,inset 0 0 13px #140d16a0}
+/* Pride: each sealed tile is wrapped by two interlocking steel chains.
+   All artwork lives inside the tile, so it cannot resize the board. */
+#board .prideWrap111{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none;isolation:isolate}
+#board .prideChain111{position:absolute;left:-20%;width:140%;height:16%;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 2px 1px #08080bd9)}
+#board .prideChain111.upper111{top:24%;transform:rotate(24deg)}
+#board .prideChain111.lower111{top:65%;transform:rotate(-24deg)}
+#board .prideChain111 i{display:block;position:relative;box-sizing:border-box;flex:0 0 15.5%;height:100%;margin-left:-3.1%;border:clamp(1.5px,.46vw,3px) solid;border-color:#f0edf0 #79858c #3c414b #b5bcc1;border-radius:48%;background:transparent;box-shadow:inset 0 1px 0 #fff6,inset 0 -1px 0 #151921,0 1px 1px #121318}
+#board .prideChain111 i:first-child{margin-left:0}
+#board .prideChain111 i:nth-child(2n){height:48%;border-width:clamp(1px,.34vw,2.5px);border-color:#d3d8dc #565e67 #2f333c #8d9ba4;background:linear-gradient(180deg,#d9dfe4 0%,#8b969e 36%,#3c424b 65%,#707980 100%);z-index:1;border-radius:999px}
+#board .prideChain111 i:nth-child(odd)::after{content:'';position:absolute;inset:-1px 15% auto;height:1px;background:#fff9;border-radius:50%;pointer-events:none}
+#board .prideWrap111 .prideClasp111{position:absolute;right:9%;top:46%;width:17%;height:15%;border-radius:22%;background:linear-gradient(135deg,#d1c7aa,#777063 55%,#39332f);border:1px solid #bdbaa4;box-shadow:0 1px 3px #0a080bd9;z-index:4}
+#board .prideWrap111 .prideClasp111::before{content:'';position:absolute;left:25%;right:25%;height:75%;bottom:100%;border:clamp(1px,.35vw,2px) solid #a5a7a4;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:inset 0 1px 1px #45464b}
+#board .prideWrap111 .prideClasp111::after{content:'';position:absolute;left:45%;top:32%;width:12%;height:42%;background:#252429;border-radius:50%}
 #accumulationDisplay{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:italic 1000 clamp(34px,10vw,58px)/1 system-ui;color:#bff3ff;text-align:center;text-shadow:0 0 4px #fff,0 0 10px #18caff,0 -7px 17px #087cff,0 9px 22px #00d9ff;filter:drop-shadow(0 0 8px #00aaff);animation:accumulationFlame94 .72s ease-in-out infinite alternate;background:transparent;box-shadow:none}
 #accumulationDisplay[hidden]{display:none}
 /* Keep the multiplier glow, but force the display itself to have no panel or decorative backing. */
@@ -159,8 +168,8 @@ body.prideMist::after{content:'';position:fixed;inset:0;z-index:2;pointer-events
 @keyframes prideMist94{from{opacity:.55}to{opacity:1}}
 body.prideAbsorb::before{content:'';position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle,rgba(255,90,120,.6),rgba(130,0,25,.25) 45%,transparent 75%);animation:prideAbsorb94 .85s ease-out forwards}
 @keyframes prideAbsorb94{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
-body.prideAbsorb #board.prideBoard .tile.prideLocked::before,body.prideAbsorb #board.prideBoard .tile.prideLocked::after{animation:prideChainAbsorb94 .82s ease-in forwards}
-@keyframes prideChainAbsorb94{0%{opacity:1;transform:rotate(var(--chain-angle,45deg)) scale(.75)}65%{opacity:.8;transform:rotate(var(--chain-angle,45deg)) scale(.42) translateY(-8px)}100%{opacity:0;transform:rotate(var(--chain-angle,45deg)) scale(.08) translateY(-20px)}}
+body.prideAbsorb #board.prideBoard .tile.prideLocked .prideWrap111{animation:prideChainAbsorb94 .82s ease-in forwards}
+@keyframes prideChainAbsorb94{0%{opacity:1;transform:scale(1)}35%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(.12) rotate(16deg) translateY(-15px)}}
 .tile{aspect-ratio:1;border-radius:10px;background:#b8aea2;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,8vw,42px);font-weight:950;color:#333}
 #board .hungerMist{position:relative}
 #board .hungerMist::before{
@@ -464,7 +473,7 @@ body.luckGold .comboReadout{
 #upgrade .choice small,#discard .choice small{font-size:13px}
 #upgrade .choice i,#discard .choice i{letter-spacing:.02em}
 @media(max-height:680px){#upgrade .choice,#discard .choice{padding:8px}#upgrade .modal,#discard .modal{padding:12px}}
-@media(prefers-reduced-motion:reduce){.grudgeMist::before,body.heroic::after,body.dependent,body.cornered .playerPanel,.prism .boardShell::after,.lucky .comboPanel::after,#board.envy92::before,#accumulationDisplay,body.prideMist::after,body.prideAbsorb::before,body.prideAbsorb #board.prideBoard .tile.prideLocked::before,body.prideAbsorb #board.prideBoard .tile.prideLocked::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.grudgeMist::before,body.heroic::after,body.dependent,body.cornered .playerPanel,.prism .boardShell::after,.lucky .comboPanel::after,#board.envy92::before,#accumulationDisplay,body.prideMist::after,body.prideAbsorb::before,body.prideAbsorb #board.prideBoard .tile.prideLocked .prideWrap111{animation:none}}
 </style><style>/* Achievement atlas · v108 */
 #bookScroll.atlasScroll{display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 12px;gap:8px;scrollbar-gutter:auto}
 .atlasSummary{display:flex;align-items:center;gap:11px;font-size:12px;color:#b7c5d8;min-height:25px}
@@ -959,7 +968,8 @@ function rescue(){
  return true;
 }
 function spawnDue(){
- return !skills.extraction||(skills.chaos&&!skills.mummy)||spawnCount%2===0
+ // Chaos always gets its two spawn attempts, even with Mummy and Extraction.
+ return !skills.extraction||skills.chaos||spawnCount%2===0
 }
 function prime(){
  armed=up('extraction')&&spawnDue();
@@ -1512,14 +1522,14 @@ let board=[],playerHp=initialHp,maxHp=initialHp,floor=1,score=0,enemy=null,baseA
 let skills={regen:0,maxHp:0,comboTime:0,baseUp:0,comboUp:0,sacrifice:false,magician:false,ouroboros:false,mushroom:false,devil:false,chaos:false,weakling:false,berserker:false,chainCannon:false,overreaction:false,multiplication:false,dependence:false,embryo:false,blessing:false,backwater:false,emperor:false,grudge:false,hunger:false,mummy:false,greed:false,lust:false,accumulation:0,alchemist:0,reversal:0,gluttony:0,reaper:0,gambler:0,bomb:0,anger:0,pride:0};
 
 let hpWithoutVitality=initialHp,levelBaseUpFactor=1,frozenRemaining=0,angerComboMode=false;
-let prideActive=false,prideVisual=false,prideRow=-1,prideCol=-1,healAnim94=null;
+let prideActive=false,prideVisual=false,prideRow=-1,prideCol=-1,healAnim94=null,prideReleaseJob111=0;
 let currentLang='ja';
 
 const LANG={
   skills:{
     '嫉妬':['Envy','Add each increase in enemy ATK between floors to Base ATK. Take 1.3× enemy damage.'],
     '怠惰':['Sloth','When no tiles merge, recover HP equal to the active board total.'],
-    '傲慢':['Pride','For the next floor, lock one outer row and one outer column. Clear that floor to double Base ATK.'],
+    '傲慢':['Pride','For the next floor, lock one outer row and one outer column. Clear that floor to triple Base ATK.'],
 
     '生贄':['Sacrifice','When you take lethal damage, sacrifice one of your highest tiles to revive.'],
     'マジシャン':['Magician','Double your combo multiplier. The combo timer is 60% shorter.'],
@@ -1544,7 +1554,7 @@ const LANG={
     'ウロボロス':['Ouroboros','Destroy all tiles with the highest or lowest value. Tiles at or below the lowest value destroyed can no longer spawn.'],
     'キノコ':['Mushroom','Double every tile with the lowest value.'],
     '悪魔の契約':['Devil’s Contract','Double every tile on the board and reset one level-up skill to Lv. 0.'],
-    '混沌':['Chaos','For the next battle, tiles spawn with random values. Each turn, 2 tiles appear and 1 disappears.'],
+    '混沌':['Chaos','For the next battle, after attack resolution, remove one random tile and spawn up to two random-valued tiles each turn, even with Mummy.'],
     '弱者':['Weakling','Halve your max HP. Add half the HP lost to Base ATK.'],
     '錬金術師':['Alchemist','Remove all tiles with the lowest value and add their total to Base ATK.'],
     '反転':['Reversal','Swap the highest and lowest tile values on the board.'],
@@ -1674,14 +1684,14 @@ const defs=[
 ['ウロボロス','最大のタイルと最小のタイルを全て破壊。破壊した最小のタイル以下の大きさのタイルは出現しなくなる。','ouroboros','repeat'],
 ['キノコ','現在の最小のタイルを全て2倍。','mushroom','repeat'],
 ['悪魔の契約','盤面にある全てのタイルを2倍にし、レベルアップスキルを1つLv0にする。','devil','repeat'],
-['混沌','次の戦闘、出現するタイルがランダムになり、毎ターン2個出現＋1個消滅。','chaos','repeat'],
+['混沌','次の戦闘、攻撃処理後にランダムなタイルを1個消滅させ、ランダムな値のタイルを最大2個生成する。ミイラより優先。','chaos','repeat'],
 ['弱者','最大HPを半分にし、減ったHPの半分を基礎攻撃力に加える。','weakling','repeat'],
 ['錬金術師','取得時、最小のタイルを全て消し、消した合計を基礎攻撃力へ加算する。','alchemist','repeat'],
 ['反転','取得時、盤面の最大タイルと最小タイルの値を入れ替える。','reversal','repeat'],
 ['暴食','取得時、最大のタイルを1つ消し、その値の1.2倍を基礎攻撃力へ加える。','gluttony','repeat'],
 ['死神','敵HPが半分、敵の攻撃力が2倍になる。','reaper','repeat'],
 ['爆弾','盤面の最大のタイルを1つだけ残して破壊。破壊した数の合計の2倍を基礎攻撃力に加算する。','bomb','repeat'],
-['傲慢','次のフロアのみ、縦横一列ずつを鎖で封じて3×3盤面にする。フロアクリア時、基礎攻撃力が2倍になる。','pride','repeat'],
+['傲慢','次のフロアのみ、縦横一列ずつを鎖で封じて3×3盤面にする。フロアクリア時、基礎攻撃力が3倍になる。','pride','repeat'],
 ['勇者','被ダメージ1.3倍。毎ターンコンボ倍率+0.01。','hero','card'],
 ['洗浄','最小タイルをランダムで2つ破壊し、破壊した数字の合計をコンボ数に追加する。','cleanse','repeat'],
 ['再生','Lv1で毎ターン2回復。Lvごとに回復量2倍。','regen','level'],
@@ -1704,6 +1714,11 @@ function activeIndices(){
  const rows=[0,1,2,3].filter(r=>r!==prideRow),cols=[0,1,2,3].filter(c=>c!==prideCol);
  return rows.flatMap(r=>cols.map(c=>r*4+c));
 }
+function moveLines111(dir){
+ const ids=activeIndices(),rows=[...new Set(ids.map(i=>Math.floor(i/4)))],cols=[...new Set(ids.map(i=>i%4))];
+ const vertical=dir==='up'||dir==='down';
+ return vertical?cols.map(c=>rows.map(r=>r*4+c)):rows.map(r=>cols.map(c=>r*4+c));
+}
 function activeBoardHasTiles(){
  return activeIndices().some(i=>board[i]!==0);
 }
@@ -1717,16 +1732,18 @@ function prideLayoutCanMove(row,col){
  return false;
 }
 function activatePride(){
+ clearTimeout(prideReleaseJob111);prideReleaseJob111=0;prideVisual=false;document.body.classList.remove('prideAbsorb');
  const candidates=[[0,0],[0,3],[3,0],[3,3]].filter(([r,c])=>prideLayoutCanMove(r,c));
  const [r,c]=pick(candidates.length?candidates:[[0,0],[0,3],[3,0],[3,3]]);
  prideRow=r;prideCol=c;prideActive=true;document.body.classList.add('prideMist');
  render();
 }
 function deactivatePride(absorb=false){
+ clearTimeout(prideReleaseJob111);prideReleaseJob111=0;
  prideActive=false;document.body.classList.remove('prideMist');
  if(absorb){
   prideVisual=true;document.body.classList.remove('prideAbsorb');void document.body.offsetWidth;document.body.classList.add('prideAbsorb');
-  render();setTimeout(()=>{prideVisual=false;prideRow=prideCol=-1;document.body.classList.remove('prideAbsorb');render()},900);
+  render();prideReleaseJob111=setTimeout(()=>{prideReleaseJob111=0;if(prideActive)return;prideVisual=false;prideRow=prideCol=-1;document.body.classList.remove('prideAbsorb');render()},900);
  }else{prideVisual=false;prideRow=prideCol=-1;render()}
 }
 function activeBoardTotal(){return activeIndices().reduce((sum,i)=>sum+board[i],0)}
@@ -2710,22 +2727,26 @@ function planChoice89(){
  },950)
 }
 function bestMove89(){
+ const ids=activeIndices(),set=new Set(ids);
+ const rows=[...new Set(ids.map(i=>Math.floor(i/4)))],cols=[...new Set(ids.map(i=>i%4))];
+ const corners=[rows[0]*4+cols[0],rows[0]*4+cols.at(-1),rows.at(-1)*4+cols[0],rows.at(-1)*4+cols.at(-1)];
  let best=-Infinity,dir=null;
  for(const action of ['left','down','right','up']){
-   const dest=board.slice(),vertical=action==='up'||action==='down',rev=action==='down'||action==='right';
+   const dest=board.slice(),rev=action==='down'||action==='right';
    let points=0;
-   for(let j=0;j<4;j++){
-     const line=[0,1,2,3].map(i=>vertical?i*4+j:j*4+i);
+   for(const line of moveLines111(action)){
      const r=slide(line.map(i=>board[i]),rev);
      points+=r.g.length*48+r.g.reduce((a,v)=>a+Math.log2(v),0);
-     line.forEach((i,k)=>dest[i]=r.v[k])
+     line.forEach((i,k)=>dest[i]=r.v[k]);
    }
-   if(dest.every((v,i)=>v===board[i]))continue;
-   points+=dest.filter(v=>!v).length*9;
-   if([0,3,12,15].some(i=>dest[i]===Math.max(...dest)))points+=13;
-   for(let i=0;i<16;i++)if(dest[i]){
-     if(i%4<3&&dest[i+1]===dest[i])points+=5;
-     if(i<12&&dest[i+4]===dest[i])points+=5
+   // Never select a direction that only changes sealed tiles.
+   if(ids.every(i=>dest[i]===board[i]))continue;
+   points+=ids.filter(i=>!dest[i]).length*9;
+   const max=Math.max(...ids.map(i=>dest[i]));
+   if(corners.some(i=>dest[i]===max))points+=13;
+   for(const i of ids)if(dest[i]){
+     if(i%4<3&&set.has(i+1)&&dest[i+1]===dest[i])points+=5;
+     if(set.has(i+4)&&dest[i+4]===dest[i])points+=5;
    }
    if(points>best){best=points;dir=action}
  }
@@ -3407,24 +3428,29 @@ function rest92(n){
  if(h>0){playerHp+=h;run90.heal+=h;return h}
  return 0
 }
+function enemyBaseAttack112(atFloor){
+ // Calibrated to Vitality-first expected max HP / target hits at F50, F100 and F200.
+ // Each level-up offers 3 of 5 skills; choosing Vitality whenever offered gives p = 0.6.
+ const a1=3,a50=1927,a100=12227009,a200=331881295990513;
+ let atk;
+ if(atFloor<=50){
+   atk=a1*Math.pow(a50/a1,(atFloor-1)/49);
+ }else if(atFloor<=100){
+   atk=a50*Math.pow(a100/a50,(atFloor-50)/50);
+ }else{
+   // Continue the F101–200 growth rate after F200 as well.
+   atk=a100*Math.pow(a200/a100,(atFloor-100)/100);
+ }
+ // Round the final value only, not each step, to avoid compounding rounding error.
+ return Math.max(1,Math.round(atk));
+}
 function spawnEnemy(){
   const prev92=enemy?.atk||0;
   let {foe:t,debut}=encounter(floor),
       hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>100?floor/50:1.4)),
-      atk=3;
+      atk=enemyBaseAttack112(floor);
 
   if(skills.backwater)playerHp=up('backwater')?Math.max(1,maxHp/10):maxHp/2;
-
-  for(let f=2;f<=floor;f++){
-    if(f<=100){
-      if(f%10===1)atk=Math.round(atk*1.5);
-      if(f%50===0)atk*=f/5;
-      else atk+=1
-    }else{
-      atk*=1.2;
-      if(f%10===0)atk*=1.7;
-    }
-  }
 
   if(t.type==='ogre')atk*=1.5;
   enemy={name:t.name,hp,maxHp:hp,baseMaxHp:hp,atk,type:t.type,debut};
@@ -3472,6 +3498,16 @@ function queueBoardDiff(before,after){
   }
 }
 
+function prideChainArt111(){
+ const wrap=document.createElement('span');wrap.className='prideWrap111';wrap.setAttribute('aria-hidden','true');
+ for(const orientation of ['upper111','lower111']){
+   const chain=document.createElement('span');chain.className='prideChain111 '+orientation;
+   for(let k=0;k<11;k++)chain.appendChild(document.createElement('i'));
+   wrap.appendChild(chain);
+ }
+ const clasp=document.createElement('span');clasp.className='prideClasp111';wrap.appendChild(clasp);
+ return wrap;
+}
 function renderTiles(values,effects){
   let b=$('board');
   b.classList.toggle('prideBoard',prideActive||prideVisual);
@@ -3479,7 +3515,7 @@ function renderTiles(values,effects){
   values.forEach((v,i)=>{
     let d=document.createElement('div');
     let fx=effects.filter(e=>e.i===i);
-    d.className='tile '+(v?'t'+v:'')+(i===mageTarget?' mageTarget':'')+(i===hunterTarget?' hunterTarget':'')+(prideVisualLocked(i)?' prideLocked':'')+((prideActive||prideVisual)&&Math.floor(i/4)===prideRow?' prideRowLock':'')+((prideActive||prideVisual)&&i%4===prideCol?' prideColLock':'');
+    d.className='tile '+(v?'t'+v:'')+(i===mageTarget?' mageTarget':'')+(i===hunterTarget?' hunterTarget':'')+(prideVisualLocked(i)?' prideLocked':'');
     if(fx.length){
       let types=[...new Set(fx.map(e=>e.type))];
       if(!v&&types.includes('hunger'))d.classList.add('hungerMist');
@@ -3491,6 +3527,7 @@ function renderTiles(values,effects){
       if(types.includes('devil'))d.classList.add('tileFxDevil');
     }
     d.textContent=v?fmt(v):'';
+    if(prideVisualLocked(i))d.appendChild(prideChainArt111());
     if(fx.some(e=>e.type==='zero')){
       d.classList.add('hunterZero');
       const zero=document.createElement('span');zero.className='hunterTimer';zero.textContent='0';d.appendChild(zero);
@@ -3700,6 +3737,7 @@ function showTravel(grid,paths,previous,pair){
   for(const [from,to] of paths)groups[to].push(from);
   const timing={duration:78,easing:'cubic-bezier(.18,.7,.32,1)'};
   groups.forEach((sources,to)=>{
+    if(prideLocked(to))return;
     const tile=tiles[to];
     if(!sources.length){
       if(pair&&(to===pair.a||to===pair.b))return;
@@ -3933,11 +3971,7 @@ async function move(dir,auto90=false){
   }
   turnNewTiles=[];
 
-  const active=activeIndices(),rows=[...new Set(active.map(i=>Math.floor(i/4)))],cols=[...new Set(active.map(i=>i%4))];
-  const lineCount=prideActive?3:4,lineLength=prideActive?3:4;
-  for(let l=0;l<lineCount;l++){
-    let idx=[];
-    for(let k=0;k<lineLength;k++)idx.push((dir==='left'||dir==='right')?rows[l]*4+cols[k]:rows[k]*4+cols[l]);
+  for(const idx of moveLines111(dir)){
     let r=slide(idx.map(i=>board[i]),dir==='right'||dir==='down');
     collectTravel(paths,idx,r);
     idx.forEach((i,k)=>board[i]=r.v[k]);
@@ -3976,8 +4010,6 @@ async function move(dir,auto90=false){
   }
 
   previousMax=Math.max(...before);
-
-  if(skills.chaos)removeRandom();
 
   if(g.length){
     if(skills.embryo){
@@ -4108,12 +4140,16 @@ async function move(dir,auto90=false){
     setLog('スライド！','Slide!')
   }
 
+  // Chaos must not erase the tiles used to calculate this turn's attack.
+  if(skills.chaos)removeRandom();
+
   if(skills.sloth&&!g.length&&!autoMerged){
     const h92=rest92(activeBoardTotal());
     if(h92)restFx94(h92,false);
     if(h92){playSlothNapSound();recordSin90('sloth');setLog('あなたはなまけている！','You are being lazy!')}
   }
-  if(!skills.mummy){
+  if(skills.chaos||!skills.mummy){
+    // Chaos's two random spawns override Mummy's conditional spawn rule.
     addRandom()
   }else if(g.length || autoMerged || !canMerge()){
     // Both Mummy spawn paths share one Extraction cycle per eligible move.
@@ -4299,7 +4335,7 @@ async function win(){
 
   if(rebirthTask)await rebirthTask;
   score+=enemy.baseMaxHp;
-  if(prideActive){baseAttack*=2;deactivatePride(true)}
+  if(prideActive){baseAttack*=3;deactivatePride(true)}
   floor++;
   best("floor",floor);
   if(floor===20||floor===30||floor===40)unlockSkillsAtFloor89(floor);
