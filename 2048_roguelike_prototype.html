@@ -101,13 +101,30 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 .playerTop>span:first-child{position:relative}
 .playerTop>span[data-rest94]::after{content:attr(data-rest94);display:grid;place-items:center;position:absolute;inset:-2px -3px;background:#10362e;color:#93ffcd;box-shadow:inset 0 0 0 1px #54cfa788;border-radius:6px;font-size:13px;line-height:1;pointer-events:none;overflow:hidden;white-space:nowrap}
 #playerHpFill.rest94{box-shadow:inset 0 0 7px #f1fff5}
-#nap94{position:absolute;inset:0;pointer-events:none;z-index:7;display:grid;place-items:center;overflow:visible}
-#nap94 i{font:italic 1000 clamp(38px,12vw,56px)/1 system-ui;color:#f3edff;text-shadow:0 0 7px #fff,0 0 18px #bca2ff,0 0 30px #8063ff;white-space:nowrap}
+/* Enhanced Sloth: a missed attack becomes healing, with no layout changes. */
+.slothFx132{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden;contain:layout paint;user-select:none}
+.slothFx132 .slothOrigin132{position:absolute;left:var(--sx);top:var(--sy);width:0;height:0}
+.slothFx132 .slothSleep132,.slothFx132 .slothAmount132{position:absolute;left:0;top:0;display:block;white-space:nowrap;font-weight:950;line-height:1;text-align:center;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
+.slothFx132 .slothSleep132{font-style:italic;font-size:clamp(28px,8vw,46px);color:#f7ecff;text-shadow:0 2px 3px #33214b,0 0 7px #a37ce9,0 0 15px #9c65ff;animation:slothSleep132 .58s ease-out both}
+.slothFx132 .slothAmount132{font-size:clamp(24px,7vw,39px);color:#a6ffce;text-shadow:0 2px 3px #073a29,0 0 6px #2ee78b,0 0 16px #20ce7999;animation:slothHeal132 .58s linear both}
+@keyframes slothSleep132{
+  0%{opacity:.8;transform:translate(-50%,-50%) scale(.8)}
+  10%,24%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  36%,100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+}
+@keyframes slothHeal132{
+  0%,24%{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  37%,52%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  86%{opacity:1;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) scale(.72)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.22)}
+}
+@media(prefers-reduced-motion:reduce){
+  .slothFx132 .slothSleep132{animation:none;transform:translate(-50%,-110%);font-size:clamp(20px,5vw,28px)}
+  .slothFx132 .slothAmount132{animation:none;transform:translate(-50%,20%);font-size:clamp(20px,5vw,28px)}
+}
 @media(prefers-reduced-motion:no-preference){
- #nap94 i{animation:sleep94 .9s ease-out both}
  .playerTop>span[data-rest94]::after{animation:heal94 .82s ease-out both}
 }
-@keyframes sleep94{0%{opacity:0;transform:translateY(8px) scale(.72)}18%,55%{opacity:1}100%{opacity:0;transform:translateY(-25px) scale(1.12)}}
 @keyframes heal94{0%{opacity:.4}15%,76%{opacity:1}100%{opacity:0}}
 .playerTop{display:flex;justify-content:space-between;font-weight:900}
 .playerHpBar{position:relative}
@@ -142,6 +159,17 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 #board.envy92.full92{box-shadow:0 0 12px 3px rgba(255,83,145,.72),0 0 28px 8px rgba(255,54,125,.42),inset 0 0 0 2px #ffb4cf,inset 0 0 24px rgba(255,76,137,.5)}
 #board.envy92.full92 .tile{box-shadow:inset 0 0 12px rgba(255,92,151,.24)}
 #board.envy92.full92 .tile:empty{background-color:rgba(255,132,177,.25)}
+/* Full-charge confirmation: a brief rose-magenta light across the frame
+   and the gaps, followed by the original steady full-charge glow.
+   Do not animate tile contents or target outlines. */
+#board.envy92.full92.envyReady135{animation:envyReady135 .4s cubic-bezier(.17,.77,.25,1) both}
+@keyframes envyReady135{
+ 0%{background-color:#d25b8a;box-shadow:0 0 0 2px #ffb5d4,0 0 16px 5px #ff5594d9,0 0 30px 9px #ed3a7d88,inset 0 0 0 3px #ffd7e8,inset 0 0 24px #f84c8b}
+ 18%{background-color:#ef77a5;box-shadow:0 0 0 2px #ffd6e7,0 0 18px 7px #ff549bd9,0 0 34px 11px #e8428380,inset 0 0 0 3px #ffe4ef,inset 0 0 30px #ff589c}
+ 100%{background-color:#8d8174;box-shadow:0 0 12px 3px rgba(255,83,145,.72),0 0 28px 8px rgba(255,54,125,.42),inset 0 0 0 2px #ffb4cf,inset 0 0 24px rgba(255,76,137,.5)}
+}
+@media(prefers-reduced-motion:reduce){#board.envy92.full92.envyReady135{animation:none}}
+
 @keyframes envyWave94{from{mask-position:0 0}to{mask-position:-160px 0}}
 .board{background:#8d8174;padding:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;touch-action:none;user-select:none;position:relative}
 #board.prideBoard .tile.prideLocked{background:linear-gradient(145deg,#56474a,#302a31)!important;color:#bcaeb0;position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #161418,inset 0 0 13px #140d16a0}
@@ -164,10 +192,17 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 @keyframes accumulationFlame94{0%{text-shadow:0 0 4px #fff,0 0 10px #18caff,0 0 13px #00aaff,0 -7px 17px #087cff,0 9px 22px #00d9ff;transform:translate(-50%,-50%) scale(1) skewX(-2deg)}100%{text-shadow:0 0 6px #fff,0 0 14px #42eaff,0 0 17px #00aaff,0 -12px 24px #087cff,0 12px 28px #00d9ff;transform:translate(-50%,-52%) scale(1.045) skewX(2deg)}}
 body.prideMist::after{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(155,12,34,.10),rgba(112,0,20,.34)),linear-gradient(135deg,rgba(125,0,20,.10),rgba(255,45,70,.08));animation:prideMist94 3.2s ease-in-out infinite alternate}
 @keyframes prideMist94{from{opacity:.55}to{opacity:1}}
-body.prideAbsorb::before{content:'';position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle,rgba(255,90,120,.6),rgba(130,0,25,.25) 45%,transparent 75%);animation:prideAbsorb94 .85s ease-out forwards}
-@keyframes prideAbsorb94{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
-body.prideAbsorb #prideOverlay115{animation:prideChainAbsorb94 .82s ease-in forwards}
-@keyframes prideChainAbsorb94{0%{opacity:1;filter:brightness(1)}26%{opacity:1;filter:brightness(1.7)}100%{opacity:0;filter:brightness(.5)}}
+/* The existing mist collapses into points instead of a screen-wide flash. */
+body.prideAbsorb::before{content:'';position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(155,12,34,.10),rgba(112,0,20,.34)),linear-gradient(135deg,rgba(125,0,20,.10),rgba(255,45,70,.08));animation:prideMistDissolve134 .34s ease-out both}
+@keyframes prideMistDissolve134{0%{opacity:var(--prideMistOpacity134,.8)}100%{opacity:0}}
+body.prideAbsorb #prideOverlay115 .prideChain115 i{animation:prideLinkDissolve134 .19s ease-out both;animation-delay:var(--releaseDelay134,0ms)}
+@keyframes prideLinkDissolve134{
+  0%{opacity:1}
+  32%{opacity:1;border-color:#ffb9b7 #ff5e66 #a91431 #ff576f;box-shadow:0 0 7px #ff365e,inset 0 0 3px #ffb5bc;filter:brightness(1.25)}
+  100%{opacity:0;border-color:#f42d4a;box-shadow:0 0 1px #ff183e;filter:brightness(.7)}
+}
+#prideRelease134{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9;display:block;overflow:hidden;contain:strict}
+@media(prefers-reduced-motion:reduce){#prideRelease134{display:none}body.prideAbsorb #prideOverlay115 .prideChain115 i{animation:none}}
 .tile{aspect-ratio:1;border-radius:10px;background:#b8aea2;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,8vw,42px);font-weight:950;color:#333}
 #board .hungerMist{position:relative}
 #board .hungerMist::before{
@@ -1952,8 +1987,116 @@ function prideLayoutCanMove(row,col){
  for(const c of cols)for(let j=0;j<2;j++){const a=rows[j]*4+c,b=rows[j+1]*4+c;if(board[a]===board[b])return true}
  return false;
 }
+const prideReleaseDuration134=790;
+function capturePrideRelease134(){
+ const chains=$('prideOverlay115'),atk=$('atk');
+ if(!chains||chains.hidden||!atk)return null;
+ const a=atk.getBoundingClientRect(),b=chains.getBoundingClientRect();
+ if(a.width<1||a.height<1||b.width<1||b.height<1)return null;
+ const points=[];
+ chains.querySelectorAll('.prideChain115 i').forEach((link,i)=>{
+  const r=link.getBoundingClientRect();
+  if(r.width<1||r.height<1)return;
+  const delay=(i%29)/28*72+(Math.floor(i/29)%2)*12;
+  link.style.setProperty('--releaseDelay134',delay+'ms');
+  points.push({x:r.left+r.width/2,y:r.top+r.height/2,delay});
+ });
+ if(!points.length)return null;
+ const opacity=parseFloat(getComputedStyle(document.body,'::after').opacity);
+ return {points,board:b,w:Math.max(1,innerWidth),h:Math.max(1,innerHeight),mistOpacity:Number.isFinite(opacity)?opacity:.8};
+}
+function prideParticleFlight134(snapshot){
+ // A single, viewport-clipped canvas. Sample the real four chain strips;
+ // mist points are spread over the visible red veil. No gameplay RNG is used.
+ const canvas=document.createElement('canvas');
+ canvas.id='prideRelease134';canvas.setAttribute('aria-hidden','true');
+ const c=canvas.getContext('2d');
+ if(!c)return Promise.resolve();
+ const sprite=document.createElement('canvas');sprite.width=sprite.height=32;
+ const sc=sprite.getContext('2d');
+ if(!sc)return Promise.resolve();
+ const glow=sc.createRadialGradient(16,16,0,16,16,16);
+ glow.addColorStop(0,'rgba(255,165,159,1)');glow.addColorStop(.18,'rgba(255,47,71,.96)');
+ glow.addColorStop(.43,'rgba(245,15,48,.46)');glow.addColorStop(1,'rgba(222,6,44,0)');
+ sc.fillStyle=glow;sc.fillRect(0,0,32,32);
+ $('prideRelease134')?.remove();
+ document.body.append(canvas);
+ let seed=134726+(snapshot.points.length*7919)+Math.floor(snapshot.board.left*13+snapshot.board.top*17);
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const particles=[];
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function emit(x,y,delay,mist){
+  const angle=rand()*Math.PI*2,drift=(mist?12:5)+rand()*(mist?22:13);
+  const r=mist?1.15+rand()*1.8:1.4+rand()*1.65;
+  particles.push({x:clamp(x,0,snapshot.w),y:clamp(y,0,snapshot.h),
+   dx:Math.cos(angle)*drift,dy:Math.sin(angle)*drift,
+   bend:(rand()-.5)*(mist?130:76),lift:15+rand()*(mist?82:38),
+   start:delay,end:590+rand()*145,r,mist});
+ }
+ for(let i=0;i<snapshot.points.length;i++){
+  const p=snapshot.points[i];
+  emit(p.x,p.y,p.delay+14,false);
+  if(i%3===0)emit(p.x+(rand()-.5)*6,p.y+(rand()-.5)*6,p.delay+30,false);
+ }
+ const fogCount=snapshot.w<600?68:86;
+ for(let i=0;i<fogCount;i++){
+  // Spread some across the actual viewport and concentrate the rest near the board.
+  const b=snapshot.board,around=i%3!==0;
+  const x=around?b.left+b.width*(rand()*1.4-.2):rand()*snapshot.w;
+  const y=around?b.top+b.height*(rand()*1.4-.2):rand()*snapshot.h;
+  emit(x,y,40+rand()*120,true)
+ }
+ const start=performance.now();let pulsed=false,w=0,h=0,ratio=1,frameId=0;
+ let finished=false;
+ function frame(now){
+  if(finished||!canvas.isConnected)return;
+  const elapsed=now-start;
+  if(elapsed>=prideReleaseDuration134)return;
+  const vw=Math.max(1,innerWidth),vh=Math.max(1,innerHeight);
+  if(vw!==w||vh!==h){
+   w=vw;h=vh;ratio=Math.min(1.5,Math.max(1,window.devicePixelRatio||1));
+   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  }
+  c.setTransform(ratio,0,0,ratio,0,0);
+  c.clearRect(0,0,w,h);
+  const target=$('atk'),a=target?.getBoundingClientRect();
+  if(!a||a.width<1||a.height<1)return;
+  const tx=a.left+a.width/2,ty=a.top+a.height/2;
+  const sx=w/snapshot.w,sy=h/snapshot.h;
+  c.globalCompositeOperation='lighter';
+  for(const p of particles){
+   if(elapsed<p.start||elapsed>=p.end)continue;
+   const t=clamp((elapsed-p.start)/(p.end-p.start),0,1);
+   // A short separating drift, then a curved, accelerating convergence.
+   const u=t*t*(.55+.45*t),curve=Math.sin(Math.PI*u);
+   const spread=Math.sin(Math.PI*Math.min(1,t/.58))*(1-u);
+   const x=p.x*sx*(1-u)+tx*u+p.dx*spread+p.bend*curve;
+   const y=p.y*sy*(1-u)+ty*u+p.dy*spread-p.lift*curve;
+   const alpha=Math.min(1,t/.11+.15)*Math.min(1,(1-t)/.13)*(p.mist?.47:.87);
+   const radius=p.r*(1-.64*u);
+   c.globalAlpha=alpha;
+   c.drawImage(sprite,x-radius*4,y-radius*4,radius*8,radius*8);
+   c.fillStyle=p.mist?'#ff4961':'#ffb2ae';
+   c.globalAlpha=alpha*.82;
+   c.beginPath();c.arc(x,y,Math.max(.45,radius*.56),0,Math.PI*2);c.fill();
+  }
+  if(elapsed>=540){
+   const k=clamp((elapsed-540)/240,0,1),r=13+12*Math.sin(k*Math.PI);
+   c.globalAlpha=.28*Math.sin(k*Math.PI);
+   c.drawImage(sprite,tx-r,ty-r,2*r,2*r);
+   if(!pulsed){pulsed=true;pulseStat(target,'#ff3859')}
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  frameId=requestAnimationFrame(frame);
+ }
+ frameId=requestAnimationFrame(frame);
+ return new Promise(resolve=>setTimeout(()=>{
+  finished=true;cancelAnimationFrame(frameId);canvas.remove();resolve()
+ },prideReleaseDuration134));
+}
 function activatePride(){
  clearTimeout(prideReleaseJob111);prideReleaseJob111=0;prideVisual=false;document.body.classList.remove('prideAbsorb');
+ $('prideRelease134')?.remove();
  const candidates=[[0,0],[0,3],[3,0],[3,3]].filter(([r,c])=>prideLayoutCanMove(r,c));
  const [r,c]=pick(candidates.length?candidates:[[0,0],[0,3],[3,0],[3,3]]);
  prideRow=r;prideCol=c;prideActive=true;document.body.classList.add('prideMist');
@@ -1961,11 +2104,27 @@ function activatePride(){
 }
 function deactivatePride(absorb=false){
  clearTimeout(prideReleaseJob111);prideReleaseJob111=0;
- prideActive=false;document.body.classList.remove('prideMist');
- if(absorb){
-  prideVisual=true;document.body.classList.remove('prideAbsorb');void document.body.offsetWidth;document.body.classList.add('prideAbsorb');
-  render();prideReleaseJob111=setTimeout(()=>{prideReleaseJob111=0;if(prideActive)return;prideVisual=false;prideRow=prideCol=-1;document.body.classList.remove('prideAbsorb');render()},900);
- }else{prideVisual=false;prideRow=prideCol=-1;render()}
+ const snapshot=absorb&&motionOK()&&!document.hidden?capturePrideRelease134():null;
+ prideActive=false;
+ document.body.classList.remove('prideMist','prideAbsorb');
+ if(snapshot){
+  prideVisual=true;
+  document.body.style.setProperty('--prideMistOpacity134',snapshot.mistOpacity);
+  document.body.classList.add('prideAbsorb');
+  render();
+  // Restore the tile visuals as soon as the last links disintegrate.
+  prideReleaseJob111=setTimeout(()=>{
+   prideReleaseJob111=0;if(prideActive)return;
+   prideVisual=false;prideRow=prideCol=-1;render()
+  },285);
+  return prideParticleFlight134(snapshot).finally(()=>{
+   if(!prideActive){
+    document.body.classList.remove('prideAbsorb');
+    document.body.style.removeProperty('--prideMistOpacity134');
+   }
+  })
+ }
+ prideVisual=false;prideRow=prideCol=-1;render();
 }
 function activeBoardTotal(){return activeIndices().reduce((sum,i)=>sum+board[i],0)}
 let playerBarPct119=null,playerBarMax119=null,playerShake119=null;
@@ -3053,17 +3212,22 @@ function bestMove89(){
  }
  return dir
 }
-function schedule89(){
+const autoMoveInterval133=400;
+function schedule89(delay=autoMoveInterval133){
  clearTimeout(moveJob);
  if(!prefs89.auto||!earned.has(100)||!playing||!canMove||paused)return;
- moveJob=setTimeout(async()=>{
-   if(!prefs89.auto||!playing||!canMove||paused)return;
+ const job=setTimeout(async()=>{
+   if(!prefs89.auto||!earned.has(100)||!playing||!canMove||paused)return;
+   const tick=performance.now();
    if(!document.hidden&&!rebirthTask&&!document.querySelector('dialog[open]')){
      const dir=bestMove89();
      if(dir)await move(dir,true)
    }
-   schedule89()
- },400)
+   // Target 400 ms between move starts, including computation/rendering time.
+   // Never queue overlapping moves or catch up a backlog after a long animation.
+   if(moveJob===job)schedule89(Math.max(0,autoMoveInterval133-(performance.now()-tick)))
+ },delay);
+ moveJob=job
 }
 
 function entries(kind,enhanced=false){
@@ -3681,32 +3845,83 @@ function fillEnvy92(d){
  const wasFull=envy92===1;
  envy92=Math.min(1,envy92+20*d/maxHp);
  if(envy92>=1-1e-12)envy92=1;
- if(!wasFull&&envy92===1)playEnvyReady118();
+ if(!wasFull&&envy92===1){
+  flashEnvyReady135();
+  playEnvyReady118();
+ }
+}
+let envyReadyTimer135=0;
+function flashEnvyReady135(){
+ const b=$('board');
+ if(!b)return;
+ refreshEnvy92();
+ clearTimeout(envyReadyTimer135);
+ b.classList.remove('envyReady135');
+ if(!motionOK())return;
+ // Restart only for a new crossing to 100%, never for ordinary re-renders.
+ void b.offsetWidth;
+ b.classList.add('envyReady135');
+ envyReadyTimer135=setTimeout(()=>{b.classList.remove('envyReady135');envyReadyTimer135=0},420)
 }
 function playEnvyReady118(){
- // A single quiet metallic resonance ("チィーン"), using decaying inharmonic partials.
+ // A taut, clear single tone ("ピーンッ"), not a struck metallic chime.
  const a=ensureAudio();if(!a)return;
- try{
-  const t=a.currentTime;
-  for(const [freq,peak,dur] of [[1060,.033,.32],[1687,.019,.24],[2810,.010,.14],[4130,.004,.085]]){
+ const play=()=>{
+  try{
+   const t=a.currentTime,dur=.30;
    const o=a.createOscillator(),g=a.createGain();
-   o.type='sine';o.frequency.setValueAtTime(freq,t);
-   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.003);
+   o.type='sine';
+   // A very quick rise, then an almost perfectly steady, tense high pitch.
+   o.frequency.setValueAtTime(1370,t);
+   o.frequency.exponentialRampToValueAtTime(1830,t+.025);
+   o.frequency.exponentialRampToValueAtTime(1800,t+.055);
+   o.frequency.setValueAtTime(1800,t+.22);
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.linearRampToValueAtTime(.061,t+.019);
+   g.gain.exponentialRampToValueAtTime(.046,t+.095);
+   g.gain.exponentialRampToValueAtTime(.020,t+.17);
    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
    o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur);
-  }
- }catch(e){}
+  }catch(e){}
+ };
+ if(a.state==='suspended')a.resume().then(play).catch(()=>{});else play();
 }
 function refreshEnvy92(){
  const b=$('board'),on=up('envy');
  b.classList.toggle('envy92',on);
  b.classList.toggle('full92',on&&envy92===1);
+ if(!on||envy92!==1){
+  clearTimeout(envyReadyTimer135);envyReadyTimer135=0;
+  b.classList.remove('envyReady135');
+ }
  b.style.setProperty('--envy',(100*envy92)+'%');
 }
 function napChance93(){
  return maxHp>0?Math.max(0,Math.min(.5,(maxHp-playerHp)/(2*maxHp))):0;
 }
-let napTimer94,healTimer94;
+let healTimer94;
+function slothConversionFx132(amount){
+ const stage=$('damageStage'),bar=document.querySelector('.playerHpBar');
+ if(!stage||!bar)return;
+ const a=stage.getBoundingClientRect(),b=bar.getBoundingClientRect();
+ if(a.width<=0||a.height<=0||b.width<=0||b.height<=0)return;
+ const sx=a.left+a.width/2,sy=a.top+a.height/2;
+ // Aim for the left portion of the HP bar rather than the central enemy-hit badge.
+ const tx=b.left+Math.min(b.width*.18,65),ty=b.top+b.height/2;
+ const dx=tx-sx,dy=ty-sy;
+ const fx=document.createElement('div'),origin=document.createElement('div');
+ const sleep=document.createElement('span'),heal=document.createElement('span');
+ fx.className='slothFx132';fx.setAttribute('aria-hidden','true');
+ origin.className='slothOrigin132';sleep.className='slothSleep132';heal.className='slothAmount132';
+ sleep.textContent='ZZZ';heal.textContent='+'+(amount<1000000?fmtDamage(amount):fmt(amount));
+ for(const [key,value] of Object.entries({sx,sy,dx,dy,mx:dx*.83,my:dy*.83}))fx.style.setProperty('--'+key,value+'px');
+ origin.append(sleep,heal);fx.append(origin);
+ // Cap concurrent effects without restarting the previous turn's animation.
+ const active=document.querySelectorAll('.slothFx132');
+ for(let i=0;i<active.length-1;i++)active[i].remove();
+ document.body.append(fx);
+ setTimeout(()=>fx.remove(),motionOK()?620:580);
+}
 function restFx94(amount,nap){
  const label=document.querySelector('.playerTop>span:first-child');
  if(amount>0){
@@ -3716,13 +3931,7 @@ function restFx94(amount,nap){
    paintPlayerHp94();
    healTimer94=setTimeout(()=>{label?.removeAttribute('data-rest94');healAnim94=null;paintPlayerHp94()},920);
  }
- if(nap){
-   clearTimeout(napTimer94);
-   const stage=$('damageStage');stage.querySelector('#nap94')?.remove();
-   const mark=document.createElement('div'),tag=document.createElement('i');
-   mark.id='nap94';tag.textContent='ZZZ';mark.append(tag);stage.append(mark);
-   napTimer94=setTimeout(()=>mark.remove(),920)
- }
+ if(nap)slothConversionFx132(amount);
 }
 function playSlothNapSound(){
  // 低く息が震える、短いいびき音「ぐごぉぉぉ」。
@@ -3743,6 +3952,40 @@ function playSlothNapSound(){
   src.connect(filter).connect(gain).connect(a.destination);src.start(now);src.stop(now+dur);
   tone(72,.72,'sawtooth',.018);
  }catch(e){}
+}
+function playSlothBubbleSound133(){
+ // Two soft, hollow bubble pops ("poko, koron"), with quick pitch sweeps.
+ const a=ensureAudio();if(!a)return;
+ const play=()=>{
+  try{
+   const now=a.currentTime;
+   function pop(offset,dur,from,to,volume){
+    const start=now+offset,end=start+dur;
+    const o=a.createOscillator(),g=a.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(from,start);
+    o.frequency.exponentialRampToValueAtTime(to,start+dur*.68);
+    o.frequency.exponentialRampToValueAtTime(to*.88,end);
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.linearRampToValueAtTime(volume,start+.006);
+    g.gain.exponentialRampToValueAtTime(volume*.28,start+dur*.32);
+    g.gain.exponentialRampToValueAtTime(.0001,end);
+    o.connect(g);g.connect(a.destination);o.start(start);o.stop(end);
+    // A small, rapidly decaying resonance lends the wet, rounded attack.
+    const h=a.createOscillator(),hg=a.createGain();
+    h.type='sine';
+    h.frequency.setValueAtTime(from*1.67,start);
+    h.frequency.exponentialRampToValueAtTime(to*1.67,start+dur*.38);
+    hg.gain.setValueAtTime(.0001,start);
+    hg.gain.linearRampToValueAtTime(volume*.17,start+.004);
+    hg.gain.exponentialRampToValueAtTime(.0001,start+dur*.48);
+    h.connect(hg);hg.connect(a.destination);h.start(start);h.stop(start+dur*.48);
+   }
+   pop(0,.105,910,470,.092);
+   pop(.115,.155,1120,590,.078);
+  }catch(e){}
+ };
+ if(a.state==='suspended')a.resume().then(play).catch(()=>{});else play();
 }
 function playOuroborosSound(){
  // 電車が近づいて通過し、遠ざかるような重低音の風切り音。
@@ -4505,7 +4748,7 @@ async function move(dir,auto90=false){
       if(explosive&&up('overreaction'))noise(.18,460,.15);
     }
     triggerGreed();
-    if(nap92){playSlothNapSound();setLog('あなたはなまけている！','You are being lazy!')} 
+    if(nap92){playSlothBubbleSound133();setLog('あなたはなまけている！','You are being lazy!')} 
     else     setLog(`合体攻撃！ ${fmtDamage(damage)}ダメージ ×${attacks}回 / ${combo}コンボ`,`Merge attack! ${fmtDamage(damage)} damage ×${attacks} attacks / ${combo} Combo`)
   }else{
     if(skills.accumulation)baseAttack*=1.01;
@@ -4713,7 +4956,7 @@ async function win(){
 
   if(rebirthTask)await rebirthTask;
   score+=enemy.baseMaxHp;
-  if(prideActive){baseAttack*=3;deactivatePride(true)}
+  if(prideActive){baseAttack*=3;await deactivatePride(true)}
   floor++;
   best("floor",floor);
   playerHp=maxHp;
@@ -4989,7 +5232,8 @@ function apply(id){
 // Win advances floor before the reward UI opens. All reward rules refer to the
 // defeated floor instead; skill application still prepares the upcoming enemy.
 function rewardFloor124(){return Math.max(1,floor-1)}
-function rewardIsLevel124(){return rewardFloor124()%2===0}
+// Preserve the original reward sequence: level-up after odd-numbered clears.
+function rewardIsLevel124(){return rewardFloor124()%2===1}
 function available(){
   const cleared=rewardFloor124(),levels=rewardIsLevel124();
   return defs.filter(x=>{
@@ -5709,9 +5953,9 @@ if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the to
  $('tryMove').onclick=()=>attempt(step?'up':'left');
  $('tryMove').focus({preventScroll:true});
  }else{
-if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Clearing odd floors offers cards and repeatable skills; clearing even floors offers level-up skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階をクリアするとカードや繰り返し取れるスキル、偶数階をクリアするとレベルアップスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
- defs.slice(0,3).forEach(([name,desc])=>{
- const btn=document.createElement('button');btn.className='choice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
+if(en){ guide.innerHTML='<p>A 2-hit combo gives a 1.08× multiplier. You dealt 54 damage and defeated the enemy!</p><p>Choose a reward. Clearing odd floors offers level-up skills; clearing even floors offers cards and repeatable skills.</p><small>Practice rewards do not carry over to your run.</small>';}else{ guide.innerHTML='<p>2コンボで攻撃倍率が1.08倍に！ 54ダメージで敵を倒しました。</p><p>報酬を1つ選んでみよう。奇数階をクリアするとレベルアップスキル、偶数階をクリアするとカードや繰り返し取れるスキルが出ます。</p><small>練習用の選択です。本番には引き継がれません。</small>';}
+ defs.filter(d=>d[3]==='level').slice(0,3).forEach(([name,desc])=>{
+ const btn=document.createElement('button');btn.className='choice blueChoice';btn.innerHTML='<b>'+skillName(name)+'</b><small>'+skillDesc(name)+'</small>';
  btn.onclick=()=>{
  finish(name);
  };guide.append(btn);
