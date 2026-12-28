@@ -1043,8 +1043,8 @@ sloth:['もう少しだけ……','Five More Minutes','失ったHPの割合の�
 
 sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死ダメージ時に基礎攻撃力が2倍。手詰まり時はこのカードを消費し、盤面・ウロボロスを初期化して復活。','Lethal damage doubles your Base ATK. If you run out of moves, spend this card to revive and reset the board and Ouroboros.'],
 berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','受けたダメージを基礎攻撃力に加算。HP75%以下時の与ダメージが3倍に。','Add the damage you take to Base ATK. At 75% HP or less, deal 3× damage.'],
-chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数は通常合体数と同じ。合体1回につき、1コンボあたりの倍率上昇量を永続的に+1（自動合体も含む）。','Gain one extra attack per normal merge. Permanently add +1 to multiplier gain per combo for every merged pair, including automatic merges.'],
-overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍になり、基礎攻撃力も2倍になる。','When triggered, double Base ATK and deal 10× damage.'],
+chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','与ダメージをそのターンの合体数倍にし、合体数分コンボが増加。合体数×0.01を1コンボあたりの倍率上昇量に永続加算する。自動合体も合体数に含む。','Multiply damage by the number of merges this turn and increase combo by that number. Permanently add +0.01 to multiplier gain per combo for every merged pair, including automatic merges.'],
+overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍になり、基礎攻撃力も1%上昇する。','When triggered, increase Base ATK by 1% and deal 10× damage.'],
 multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','増殖前に最小値のタイルをすべて2倍にする。','Double all your lowest tiles before copying them.'],
 dependence:['もっと……もっと！','More… more!','発動時に基礎攻撃力がさらに1%上昇。コンボ受付時間の減少量が半減。','Gain an extra 1% Base ATK each time this skill activates. Halve the combo timer penalty.'],
 embryo:['鼓動が聞こえる','I can hear a heartbeat.','発動時にコンボ数×コンボ倍率分のHPを回復。','When this skill activates, recover HP equal to your combo count × your combo multiplier.'],
@@ -1054,7 +1054,7 @@ emperor:['朕が国家なり','I am the state.','最大値のタイルを作っ�
 grudge:['募る','It festers.','受けたダメージを基礎攻撃力に加算。','Add the damage you take to Base ATK.'],
 hunger:['飢餓の民よ','O starving masses.','与ダメージの倍率が空きマスの数×0.4になる。','Multiply damage by 0.4 × the number of empty spaces.'],
 mummy:['ミイラ取り','The mummy hunter becomes the mummy.','移動後、同じ数字を1組自動合体。自動合体による追加攻撃はない。','After each move, automatically merge one matching pair. This merge does not trigger an extra attack.'],
-greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.03倍にする。','Remove one more tile each time this triggers and multiply your combo multiplier by another 1.03.'],
+greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.02倍にする。','Remove one more tile each time this triggers and multiply your combo multiplier by another 1.02.'],
 accumulation:['溜めて溜めて放つ','Hold it… hold it… now!','攻撃せずに移動するたび、次の攻撃が2倍、4倍、8倍…と強くなる。','Every move without an attack doubles your next hit. The multiplier keeps climbing — 2×, 4×, 8×…'],
 gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率を0.01倍～9.0倍へ変更。よりハイリスクハイリターンになる','Raise the stakes. Damage rolls now range from 0.01× to 9×.'],
 colored:['苦行の果てにあなたは大いなる力を手に入れた','From hardship comes great power.','被ダメージの固定を解除。敵から受けるダメージを半減。与ダメージが常に10倍になり、毎ターン基礎攻撃力が2%上昇する。','Incoming damage is no longer fixed; halve enemy damage. Always deal 10× damage and increase Base ATK by 2% per turn.'],
@@ -1885,7 +1885,7 @@ const LANG={
     '恨み':['Grudge','Gain 1% Base ATK whenever you take damage.'],
     '空腹':['Hunger','Multiply damage by 0.25 × the number of empty spaces.'],
     'ミイラ':['Mummy','Deal 2× damage. Tiles only spawn when you merge. If no merge is possible, a copy of your lowest tile appears.'],
-    '強欲':['Greed','Your highest tile when you take this card sets the limit. Each tile that exceeds it vanishes and multiplies your combo multiplier by 1.03.'],
+    '強欲':['Greed','Your highest tile when you take this card sets the limit. Each tile that exceeds it vanishes and multiplies your combo multiplier by 1.02.'],
     '蓄積':['Accumulation','Gain 1% Base ATK each turn you go without attacking.'],
     'ギャンブラー':['Gambler','Roll for 0.1× to 3× damage. Longer combos improve your odds of a high roll.'],
     '色眼鏡':['Colored Glasses','Each enemy hit costs half your max HP.'],
@@ -2016,7 +2016,7 @@ const defs=[
 ['恨み','ダメージを受けるたび基礎攻撃力1%上昇。','grudge','card'],
 ['空腹','与えるダメージを空きマスの数×0.25倍にする。','hunger','card'],
 ['ミイラ','与えるダメージ2倍。合体が起きた時のみタイルが生成されるようになる。合体ができなくなった場合、盤面の最小値を1枚生成。','mummy','card'],
-['強欲','習得時の最大タイルを超えたタイルを消し、コンボ倍率を1.03倍する。','greed','card'],
+['強欲','習得時の最大タイルを超えたタイルを消し、コンボ倍率を1.02倍する。','greed','card'],
 ['蓄積','攻撃しなかったターン、基礎攻撃力1%上昇。','accumulation','card'],
 ['ギャンブラー','与えるダメージを0.1倍から3倍にする。コンボが多いほど高い倍率が出やすくなる','gambler','card'],
 ['色眼鏡','敵から受けるダメージを常に最大HPの二分の一にする。','colored','card'],
@@ -2417,12 +2417,12 @@ function triggerGreed(){
       seen.add(i);board[i]=0;removed++;
     }
     paintEffect({id:'greed',cells:[...seen],before:goldBefore});soft(880,.12);
-    if(motionOK())waitForGold(Math.pow(1.03,removed));
+    if(motionOK())waitForGold(Math.pow(1.02,removed));
   }
   if(removed){
     run90.greed=true;sins90();if((run90.greedy+=removed)>=5)got90(77);
-    greedMultiplier*=Math.pow(1.03,removed);
-    setLog(`強欲！基準値${fmt(greedRecord)}を超えた増加タイルを${removed}個消去、コンボ倍率×${Math.pow(1.03,removed).toFixed(2)}`,`Greed! Removed ${removed} boosted tile${removed===1?'':'s'} above threshold ${fmt(greedRecord)}. Combo ×${Math.pow(1.03,removed).toFixed(2)}`);
+    greedMultiplier*=Math.pow(1.02,removed);
+    setLog(`強欲！基準値${fmt(greedRecord)}を超えた増加タイルを${removed}個消去、コンボ倍率×${Math.pow(1.02,removed).toFixed(2)}`,`Greed! Removed ${removed} boosted tile${removed===1?'':'s'} above threshold ${fmt(greedRecord)}. Combo ×${Math.pow(1.02,removed).toFixed(2)}`);
     render()
   }
   return removed
@@ -4174,17 +4174,18 @@ function rest92(n){
 }
 function enemyBaseAttack113(atFloor){
  // F1 starts at 3. Through F50 multiply by 1.10 and then add 1.
- // From F51 onward (including F101+) multiply by 1.19 each floor.
+ // From F51 through F99 multiply by 1.19 each floor; from F100 multiply by 1.185.
  let atk=3;
  for(let f=2;f<=Math.min(atFloor,50);f++)atk=atk*1.1+1;
- if(atFloor>50)atk*=Math.pow(1.19,atFloor-50);
+ if(atFloor>50)atk*=Math.pow(1.19,Math.min(atFloor,99)-50);
+ if(atFloor>=100)atk*=Math.pow(1.185,atFloor-99);
  // Keep the unrounded growth curve; round only the displayed/fight value.
  return Math.max(1,Math.round(atk));
 }
 function spawnEnemy(){
   const prev92=enemy?.atk||0;
   let {foe:t,debut}=encounter(floor),
-      hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>100?1.4+floor/1000:1.4)),
+      hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>=100?1.185:1.4)),
       atk=enemyBaseAttack113(floor);
 
   if(skills.backwater)playerHp=up('backwater')?Math.max(1,maxHp/10):maxHp/2;
@@ -4766,7 +4767,8 @@ async function move(dir,auto90=false){
   const autoMerged=up('mummy') && autoPair();
   if(playing&&(g.length||autoMerged))award89('merge');
   const pairs=g.length+(autoMerged?1:0);
-  if(up('chainCannon')&&pairs)chainComboBonus147+=pairs;
+  const chainEnhanced=up('chainCannon');
+  if(chainEnhanced&&pairs)chainComboBonus147+=pairs*.01;
   if(pairs>=8)got90(21);
   countPairs90(pairs);
   if(autoMerged&&++run90.autoPairs>=100)got90(75);
@@ -4791,16 +4793,18 @@ async function move(dir,auto90=false){
 
   previousMax=Math.max(...before);
 
-  if(g.length){
-    if(skills.embryo)embryoTimeBonus+=50;
-    // Only Embryo changes combo count; enhanced Chain Cannon increases the multiplier slope.
-    combo+=skills.embryo?g.length:1;
-    if(skills.embryo&&up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
+  if(g.length||(chainEnhanced&&pairs)){
+    if(g.length&&skills.embryo)embryoTimeBonus+=50;
+    // Chain Cannon and Embryo use one merge-count rule, not two additive combo gains.
+    combo+=chainEnhanced?pairs:(skills.embryo?g.length:1);
+    if(g.length&&skills.embryo&&up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
     deadline=Date.now()+timeLimit();
     frozenRemaining=0;
     startTimer();
     comboVisual(combo);
+  }
 
+  if(g.length){
     if(skills.dependence&&combo>=2){baseAttack+=6;if(up('dependence'))baseAttack*=1.01}
     if(up('embryo')){
       const old=playerHp;playerHp=Math.min(maxHp,playerHp+combo*mult());
@@ -4809,7 +4813,7 @@ async function move(dir,auto90=false){
     processEmperor();
 
     const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
-    if(explosive&&up('overreaction'))baseAttack*=2;
+    if(explosive&&up('overreaction'))baseAttack*=1.01;
 
     const active=activeIndices();
     let sum=active.reduce((a,i)=>a+board[i],0),
@@ -4822,6 +4826,7 @@ async function move(dir,auto90=false){
     }
 
     if(explosive)damage*=up('overreaction')?10:3;
+    if(chainEnhanced)damage*=pairs;
     if(skills.mummy)damage*=2;
     if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?3:2;
     if(up('colored'))damage*=10;
@@ -4863,7 +4868,7 @@ async function move(dir,auto90=false){
     if(charged92)damage*=10;
     damage=Math.max(0,Math.round(damage));
 
-    let attacks=up('chainCannon')?g.length*2:g.length+(skills.chainCannon&&g.length>=3?1:0)+(skills.chainCannon&&g.length>=5?1:0);
+    let attacks=g.length+(skills.chainCannon&&!chainEnhanced&&g.length>=3?1:0)+(skills.chainCannon&&!chainEnhanced&&g.length>=5?1:0);
 
     const nap92=up('sloth')&&playerHp<maxHp&&Math.random()<napChance93();
     let healed92=0;
@@ -5810,8 +5815,8 @@ function mobileSkillStatus125(id){
   case 'sloth':return enhanced?T('サボり確率 ','Skip chance ')+val(napChance93()*100)+'%':T('合体なしのターンに回復 ','Heal on no-merge turns ')+val(activeIndices().reduce((sum,i)=>sum+board[i],0));
   case 'sacrifice':return T('致死ダメージから復活','Revive from lethal damage');
   case 'berserker':return T('HP75%以下の与ダメージ ','Damage at HP ≤75% ')+multiplier(enhanced?3:2)+(playerHp<=maxHp*.75?T(' · 発動中',' · Active'):'');
-  case 'chainCannon':return enhanced?T('永続倍率上昇量 +','Permanent gain per combo +')+val(chainComboBonus147)+T(' · 追加攻撃＝通常合体数',' · Extra hits = normal merges'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
-  case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3)+(enhanced?T(' · 基礎攻撃力 ×2',' · Base ATK ×2'):'');
+  case 'chainCannon':return enhanced?T('永続倍率上昇量 +','Permanent gain per combo +')+val(chainComboBonus147)+T(' · 与ダメージ・コンボ増加＝合体数に応じる',' · Damage and combo gain scale with merges'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
+  case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3)+(enhanced?T(' · 基礎攻撃力 +1%',' · Base ATK +1%'):'');
   case 'multiplication':return T('スキル選択後に最大3枚生成','Spawn up to 3 tiles after selection');
   case 'dependence':return enhanced?T('コンボ中の合体攻撃時 +6・さらに ×1.01','On combo merge attacks: +6, then ×1.01'):T('コンボ中の合体攻撃時 基礎攻撃力 +6','On combo merge attacks: Base ATK +6');
   case 'embryo':return enhanced?T('発動時の回復量 ','Heal on activation ')+val(combo*mult()):T('合体数に応じてコンボ増加','Combo rises by merge count');
