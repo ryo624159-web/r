@@ -236,6 +236,13 @@ body.prideAbsorb #prideOverlay115 .prideChain115 i{animation:prideLinkDissolve13
 .t4194304{background:#ef476f;color:#fff;font-size:clamp(13px,4.1vw,24px)}
 .t8388608{background:#073b4c;color:#fff;font-size:clamp(13px,4.1vw,22px)}
 .t16777216{background:#7209b7;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+/* v144: six additional fixed tile colors through 2^30 (1G). */
+.t33554432{background:#b35a35;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+.t67108864{background:#007c83;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+.t134217728{background:#af2f65;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+.t268435456{background:#3d3a91;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+.t536870912{background:#26313d;color:#fff;font-size:clamp(13px,4.1vw,22px)}
+.t1073741824{background:#f4d58d;color:#292119;font-size:clamp(13px,4.1vw,22px)}
 
 .tile.tileFxUp{animation:tileFxUp .44s ease-out;}
 .tile.tileFxDown{animation:tileFxDown .44s ease-out;}
@@ -3165,7 +3172,12 @@ function atlasBind108(){
  const finish=(cancelled=false)=>{
    if(!points.size){
      suppressUntil=performance.now()+350;
-     if(!cancelled&&!dragged&&tapNode)atlasSelectInput109(tapNode);
+     if(!cancelled&&!dragged&&tapNode){
+       // Atlas taps are handled here (native click is suppressed after a gesture).
+       const pressed=[...v.querySelectorAll('[data-atlas-node]')].find(b=>b.dataset.atlasNode===tapNode);
+       window.pressFeedback145?.(pressed);
+       atlasSelectInput109(tapNode)
+     }
      v.classList.remove('dragging');tapNode=null;gesture=null;
    }else resetGesture();
  };
@@ -6292,5 +6304,140 @@ guide.addEventListener('touchend',e=>{
 })();
 </script>
 
+
+<style id="pressFeedback145Style">
+/* This trace is used only if a pressed element vanishes during its immediate action.
+   It is never interactive and never occupies space in the layout. */
+.pressTrace145{
+ position:fixed;pointer-events:none;z-index:2147483000;box-sizing:border-box;
+ border:1px solid var(--press-edge145);box-shadow:inset 0 0 3px var(--press-glow145),0 0 5px var(--press-glow145);
+ background:transparent;animation:pressTrace145 var(--press-time145,120ms) ease-out both;
+}
+@keyframes pressTrace145{0%{opacity:.72;scale:.98}100%{opacity:0;scale:1}}
+@media(prefers-reduced-motion:reduce){@keyframes pressTrace145{0%{opacity:.6}100%{opacity:0}}}
+</style>
+<script>
+(()=>{
+ // Event delegation also reaches reward cards, achievements, tabs and details
+ // generated after the page loads. No listener changes the default click action.
+ const selector='button,summary,a[href],select,input[type="button"],input[type="submit"],input[type="reset"],input[type="checkbox"],input[type="radio"],[role="button"],[role="tab"],[role="switch"],[role="checkbox"],[role="radio"],[data-pressable]';
+ const effects=new WeakMap(),lastFeedback=new WeakMap();
+ const duration=140,peak=40/duration;
+ let pointer=null,trace=null,pressSerial=0;
+ function targetOf(node){
+   const control=node?.closest?.(selector);
+   if(!control||control.closest('[inert],[aria-disabled="true"]')||control.matches(':disabled'))return null;
+   // Native checkbox/radio label activation emits a click on its control; animate
+   // the whole label once rather than both the label and checkbox separately.
+   return control.matches('input[type="checkbox"],input[type="radio"]')?(control.closest('label')||control):control
+ }
+ function tint(el){
+   if(el.closest('.enhanced,.enhanced125'))return '#ff7684';
+   const tier=el.dataset.achievementTier;
+   if(tier==='normal')return '#f6d47a';
+   if(tier==='hidden')return '#c9a2ff';
+   if(tier==='true-hidden')return '#f5d6ff';
+   const kind=el.dataset.kind||el.dataset.group;
+   if(kind==='card'||el.matches('.goldChoice,.badge.gold'))return '#f6d47a';
+   if(kind==='level'||el.matches('.blueChoice,.badge.blue'))return '#81b8ff';
+   if(kind==='repeat'||el.matches('.greenChoice,.badge.green'))return '#80e4a0';
+   const summary=el.closest('.mobileSkillCard125');
+   if(summary){
+     const c=getComputedStyle(summary).getPropertyValue('--skill-color').trim();
+     if(/^#[0-9a-f]{6}$/i.test(c))return c
+   }
+   return '#d6e8ff'
+ }
+ const rgba=(hex,alpha)=>'rgba('+parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16)+','+alpha+')';
+ function visible(el){
+   return !!(el?.isConnected&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')
+ }
+ function clearTrace(){if(trace){trace.remove();trace=null}}
+ function showTrace(rect,radius,color,remaining,originalDialog){
+   if(remaining<18||rect.width<1||rect.height<1)return;
+   clearTrace();
+   const marker=document.createElement('div');trace=marker;
+   marker.className='pressTrace145';marker.setAttribute('aria-hidden','true');
+   Object.assign(marker.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',borderRadius:radius});
+   marker.style.setProperty('--press-edge145',rgba(color,.66));
+   marker.style.setProperty('--press-glow145',rgba(color,.35));
+   marker.style.setProperty('--press-time145',remaining+'ms');
+   // A dialog is in the browser's top layer. If the action switched dialogs,
+   // use its current active dialog rather than an overlay that could block it.
+   const host=(originalDialog?.open?originalDialog:null)||document.activeElement?.closest?.('dialog[open]')||[...document.querySelectorAll('dialog[open]')].at(-1)||document.body;
+   host.append(marker);
+   setTimeout(()=>{marker.remove();if(trace===marker)trace=null},remaining+24)
+ }
+ function press(node){
+   const el=targetOf(node);
+   if(!el||!visible(el))return false;
+   const start=performance.now(),serial=++pressSerial;
+   effects.get(el)?.cancel();
+   clearTrace();
+   const style=getComputedStyle(el),color=tint(el),rect=el.getBoundingClientRect(),radius=style.borderRadius,originalDialog=el.closest('dialog[open]');
+   const baseShadow=style.boxShadow==='none'?'':style.boxShadow+', ';
+   const shadow=alpha=>baseShadow+'inset 0 0 0 1px '+rgba(color,.72*alpha)+', 0 0 5px 0 '+rgba(color,.30*alpha);
+   // Individual scale does not replace transforms used to position game elements.
+   // Reduced-motion users still receive the edge flash without the scale change.
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const originalScale=style.scale||'none';
+   const scaleValues=originalScale==='none'?[1]:originalScale.split(/\s+/).map(Number);
+   const scale=amount=>reduced?originalScale:scaleValues.every(Number.isFinite)?scaleValues.map(n=>n*amount).join(' '):originalScale;
+   const frames=[
+     {offset:0,scale:scale(1),boxShadow:shadow(0),easing:'ease-out'},
+     {offset:peak,scale:scale(.98),boxShadow:shadow(1),easing:'ease-out'},
+     {offset:1,scale:scale(1),boxShadow:shadow(0)}
+   ];
+   let animation;
+   if(typeof el.animate==='function'){
+     try{
+       animation=el.animate(frames,{duration,fill:'none'});
+       effects.set(el,animation);
+       animation.onfinish=animation.oncancel=()=>{if(effects.get(el)===animation)effects.delete(el)}
+     }catch{}
+   }
+   lastFeedback.set(el,start);
+   // A reward selection or navigation may hide/remove the element synchronously.
+   // Its edge flash can finish on a tiny noninteractive trace without delaying action.
+   requestAnimationFrame(()=>{
+     if(serial!==pressSerial||lastFeedback.get(el)!==start)return;
+     if(!animation||!visible(el))showTrace(rect,radius,color,duration-(performance.now()-start),originalDialog)
+   });
+   return true
+ }
+ window.pressFeedback145=press;
+ // Track drag/cancel only to suppress feedback, never to suppress the actual input.
+ document.addEventListener('pointerdown',e=>{
+   if(!e.isTrusted||e.button!==0)return;
+   if(e.isPrimary===false){if(pointer)pointer.cancelled=true;return}
+   pointer={id:e.pointerId,x:e.clientX,y:e.clientY,cancelled:false,completed:0};
+ },{capture:true,passive:true});
+ document.addEventListener('pointermove',e=>{
+   if(pointer&&pointer.id===e.pointerId&&!pointer.completed&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>8)pointer.cancelled=true;
+ },{capture:true,passive:true});
+ function endPointer(e,cancelled){
+   if(pointer?.id!==e.pointerId)return;
+   pointer.cancelled ||=cancelled||Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>8;
+   pointer.completed=performance.now()
+ }
+ document.addEventListener('pointerup',e=>endPointer(e,false),{capture:true,passive:true});
+ document.addEventListener('pointercancel',e=>endPointer(e,true),{capture:true,passive:true});
+ document.addEventListener('click',e=>{
+   if(!e.isTrusted||e.defaultPrevented)return;
+   const el=targetOf(e.target);
+   if(!el)return;
+   // Atlas pointer and touch taps use the explicitly confirmed gesture handler.
+   // Native keyboard Enter/Space clicks still use this delegated route.
+   if(e.detail!==0&&el.closest('[data-atlas-node]'))return;
+   if(e.detail!==0&&pointer?.cancelled&&(!pointer.completed||performance.now()-pointer.completed<800))return;
+   press(e.target)
+ },{capture:true,passive:true});
+ document.addEventListener('change',e=>{
+   if(!e.isTrusted||!e.target?.matches?.('select'))return;
+   const el=targetOf(e.target);
+   if(el&&performance.now()-(lastFeedback.get(el)??-1000)>duration)press(el)
+ },{capture:true,passive:true});
+})();
+</script>
 </body>
 </html>
