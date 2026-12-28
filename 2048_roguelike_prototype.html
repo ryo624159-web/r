@@ -357,6 +357,17 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
    header/sidebar and skill buttons outside its hit-test region. */
 #upgrade,#discard{inset:auto;box-sizing:border-box;padding:8px;border-radius:12px}
 #upgrade .modal,#discard .modal,html.mobile119 #upgrade .modal,html.mobile119 #discard .modal{width:min(100%,490px);max-height:100%;box-sizing:border-box;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+/* Keep the board-preview control in the upper-right of the existing reward panel. */
+.rewardHead143{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 7px}
+.rewardHead143 h2,.modal .rewardHead143 h2{margin:0;text-align:left;line-height:1.2;overflow-wrap:anywhere;font-size:clamp(17px,5vw,24px)}
+.viewBoard143{border:1px solid #657991;border-radius:9px;background:#2a3749;color:#f3f6fb;font-weight:750;font-size:13px;white-space:nowrap;min-height:42px;padding:6px 10px;cursor:pointer;touch-action:manipulation}
+.viewBoard143:hover{background:#364960}
+.viewBoard143:focus-visible,#pauseBtn[data-reward-preview]:focus-visible{outline:2px solid #ffdb84;outline-offset:2px}
+#pauseBtn[data-reward-preview]{background:#25364b;color:#fff}
+/* Reuse the exact pause-button slot; never create a duplicate floating control. */
+html.mobile119 #pauseBtn[data-reward-preview]{font-size:12px;line-height:1.1;font-weight:800;white-space:nowrap}
+html.mobile119 #pauseBtn[data-reward-preview]::before{content:none;display:none}
+@media(max-width:350px){.rewardHead143{gap:6px}.viewBoard143{padding:5px 7px;font-size:12px}}
 .choice.enhanced,.badge.enhanced{border:2px solid #ff5365;box-shadow:inset 0 0 15px #e7314425,0 0 6px #ff344227;background:linear-gradient(120deg,#46212c,#272632);color:#fff}
 
 [hidden],#pauseMenu [hidden],#start [hidden],#gameover [hidden],#tour55 [hidden],#lesson [hidden]{display:none!important}
@@ -911,8 +922,8 @@ html.mobile119 #atk{min-width:max-content}
 <div class="overlay" id="easyConfirm89" role="dialog" aria-modal="true" aria-labelledby="easyConfirmTitle89"><div class="modal" style="text-align:center"><h2 id="easyConfirmTitle89">イージーモード</h2><div id="easyConfirmText89" style="margin:14px 0 20px;line-height:1.7;white-space:pre-line">敵の攻撃ダメージとコンボ数による受付時間の減少量が半減します。
 
 プレイ記録には反映されず、実績も解除されません。</div><button class="primary" id="easyConfirmClose89">閉じる</button></div></div>
-<div class="overlay" id="upgrade"><div class="modal"><h2>LEVEL UP!</h2><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
-<div class="overlay" id="discard"><div class="modal"><h2>カード枠が満杯</h2><div>捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
+<div class="overlay" id="upgrade"><div class="modal"><header class="rewardHead143"><h2>LEVEL UP!</h2><button type="button" id="viewBoard143" class="viewBoard143">盤面を見る</button></header><div id="floorRule">3枚から1つ選択</div><div class="choices" id="choices"></div></div></div>
+<div class="overlay" id="discard"><div class="modal"><header class="rewardHead143"><h2>カード枠が満杯</h2><button type="button" id="viewDiscardBoard143" class="viewBoard143">盤面を見る</button></header><div>捨てるカードを1枚選んでください。</div><div class="choices" id="discardChoices"></div><button class="primary" id="discardBack">← 戻る</button></div></div>
 <div class="overlay" id="gameover"><div class="modal"><h2>GAME OVER</h2><div id="final"></div><button class="primary" onclick="location.reload()">もう一度遊ぶ</button><button class="bookBtn" id="bookEnd">実績・図鑑</button></div></div>
 <dialog id="pauseMenu" aria-labelledby="pauseTitle">
  <div id="pauseMeta"></div>
@@ -1044,6 +1055,7 @@ extraction:['抽出中……','Extracting…','タイルの生成ターンは与
 hero:['勇ましく、美しい','Brave and beautiful.','毎ターン、基礎攻撃力が1%上昇。','Gain 1% Base ATK each turn.']
 };
 let offers=null,charge=0,spreadPending=false,armed=false;
+let rewardPreview143=null;
 function decorate(b,s,held=false){
  const id=s[2],en=currentLang==='en',data=upgrades[id];
  if(!data||!(unlocked.has(id)||(!held&&owned(id))))return;
@@ -1924,7 +1936,8 @@ function setLanguage(lang){
   if(enemy)$('enemyName').textContent=enemyDisplayName(enemy.name);
   if($('debut').style.display==='flex')showEncounter();
   $('langBtn').textContent=currentLang==='ja'?'English':'日本語';
-  $('pauseBtn').textContent=paused?(currentLang==='en'?'▶ Resume':'▶ 再開'):(currentLang==='en'?'⏸ Pause':'⏸ 一時停止');
+  rewardButtons143();
+  if(rewardPreview143)rewardPreview143.languageDirty=true;
 
   document.querySelector('#start .modal > div').textContent=currentLang==='en'?LANG.ui.startHelp:'数字を合体させて敵を倒そう。';
   $('startBtn').textContent=currentLang==='en'?LANG.ui.start:'ゲーム開始';refresh89();
@@ -1946,7 +1959,7 @@ function setLanguage(lang){
 
   renderSkills();
   if($('upgrade').style.display==='flex') showUpgrade();
-  if($('discard').style.display==='flex'){
+  if($('discard').style.display==='flex'||rewardPreview143?.discard){
     // Rebuild discard choices in the selected language.
     const box=$('discardChoices');
     box.querySelectorAll('.choice').forEach((b)=>{
@@ -3290,11 +3303,11 @@ function rank89(){
 }
 function planChoice89(){
  clearTimeout(choiceJob);
- if(!playing||paused||!earned.has(150)||prefs89.select==='off'||$('hint89')||!offers||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
+ if(rewardPreview143||!playing||paused||!earned.has(150)||prefs89.select==='off'||$('hint89')||!offers||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
  if(prefs89.select==='level'&&!rewardIsLevel124())return;
  const current=offers;
  choiceJob=setTimeout(()=>{
-   if(!playing||offers!==current||paused||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
+   if(rewardPreview143||!playing||offers!==current||paused||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
    if(document.hidden){planChoice89();return}
    const full=defs.filter(d=>d[3]==='card'&&owned(d[2])).length>=5;
    const available=current.filter(d=>!full||d[3]!=='card'||owned(d[2]));
@@ -5122,6 +5135,7 @@ function canMoves(){
 }
 
 function gameOver(){
+  if(rewardPreview143){rewardPreview143=null;rewardButtons143()}
   victorySpawn140=null;
   if(playing){award89('lost');if(floor===1)got90(117);if(floor===99)got90(120)}clearTimeout(moveJob);clearTimeout(choiceJob);
   sample();finishRun109('gameover');flushJournal();playing=false;document.body.classList.remove('playing119');
@@ -5413,8 +5427,51 @@ function guideEnhancement85(box){
  requestAnimationFrame(()=>{if(hint.isConnected)hint.scrollIntoView({block:'nearest'})})
 }
 
+function rewardButtons143(){
+ const back=!!rewardPreview143,button=$('pauseBtn');
+ button.toggleAttribute('data-reward-preview',back);
+ button.textContent=back?T('戻る','Back'):paused?T('▶ 再開','▶ Resume'):T('⏸ 一時停止','⏸ Pause');
+ button.setAttribute('aria-label',back?T('スキル選択に戻る','Back to skill selection'):paused?T('再開','Resume'):T('一時停止','Pause'));
+ for(const id of ['viewBoard143','viewDiscardBoard143'])$(id).textContent=T('盤面を見る','View board');
+}
+function showRewardBoard143(){
+ if(rewardPreview143||paused||!rewardSelection127()||document.querySelector('dialog[open]'))return false;
+ const upgrade=$('upgrade'),discard=$('discard');
+ const state={
+  upgrade:upgrade.style.display==='flex',discard:discard.style.display==='flex',
+  upgradeScroll:upgrade.querySelector('.modal').scrollTop,discardScroll:discard.querySelector('.modal').scrollTop,
+  languageDirty:false
+ };
+ // Leave offers, board, frozen combo timestamp and the pending victory spawn untouched.
+ rewardPreview143=state;
+ clearTimeout(choiceJob);choiceJob=0;clearTimeout(moveJob);moveJob=0;
+ clearInterval(timerId);timerId=null;touch=null;closeSkillInfo();
+ upgrade.style.display=discard.style.display='none';
+ rewardButtons143();refreshTimer();
+ window.mobileLabels119?.();
+ $('pauseBtn').focus({preventScroll:true});
+ return true
+}
+function returnRewardBoard143(){
+ const state=rewardPreview143;
+ if(!state||!playing||paused||document.querySelector('dialog[open]'))return false;
+ rewardPreview143=null;
+ const upgrade=$('upgrade'),discard=$('discard');
+ upgrade.style.display=state.upgrade?'flex':'none';
+ discard.style.display=state.discard?'flex':'none';
+ rewardButtons143();
+ // Language changes can refresh card text, but the existing offers array is reused.
+ if(state.languageDirty&&state.upgrade)showUpgrade();
+ else layoutReward128();
+ upgrade.querySelector('.modal').scrollTop=state.upgradeScroll;
+ discard.querySelector('.modal').scrollTop=state.discardScroll;
+ refreshTimer();window.mobileLabels119?.();
+ $(state.discard?'viewDiscardBoard143':'viewBoard143').focus({preventScroll:true});
+ planChoice89();
+ return true
+}
 function rewardSelection127(){
- return playing&&!canMove&&!!offers&&($('upgrade').style.display==='flex'||$('discard').style.display==='flex');
+ return !rewardPreview143&&playing&&!canMove&&!!offers&&($('upgrade').style.display==='flex'||$('discard').style.display==='flex');
 }
 function layoutReward128(){
  // Derive the bounds from the actual layout, not from a duplicate set of buttons.
@@ -5442,7 +5499,8 @@ function layoutReward128(){
 function showUpgrade(){
   // The reward already freezes combat. Re-rendering (e.g. language change) must not cancel an explicit pause.
   canMove=false;
-  $('pauseBtn').textContent=paused?T('▶ 再開','▶ Resume'):T('⏸ 一時停止','⏸ Pause');
+  if(rewardPreview143)return;
+  rewardButtons143();
   layoutReward128();
   const cleared=rewardFloor124(),levels=rewardIsLevel124();
   document.querySelector('#upgrade .modal h2').textContent=T(cleared+'階クリア！','FLOOR '+cleared+' CLEAR!');
@@ -5561,6 +5619,7 @@ function confirmMode(yes){
  $(yes?'cancelRestart':'continueRun').focus({preventScroll:true})
 }
 function togglePause(){
+ if(rewardPreview143)return;
  const selecting=rewardSelection127();
  if((!canMove&&!selecting)||book.open||$('mobileInfo119')?.open||$('auto89').open)return;
  if(!paused){
@@ -5572,12 +5631,12 @@ function togglePause(){
    }
    clearTimeout(choiceJob);clearTimeout(moveJob);
    clearInterval(timerId);timerId=null;refreshTimer();
-   $('pauseBtn').textContent=T('▶ 再開','▶ Resume');
+   rewardButtons143();
    $('pauseMeta').textContent='FLOOR '+floor+'  ·  SCORE '+fmt(score)+(mobileHeader123()&&$('mode89').textContent?'  ·  '+$('mode89').textContent:'');
    pauseLabels();pauseMenu.showModal();confirmMode(false)
  }else{
    if(!$('restartCheck').hidden){confirmMode(false);return}
-   paused=false;pauseMenu.close();$('pauseBtn').textContent=T('⏸ 一時停止','⏸ Pause');
+   paused=false;pauseMenu.close();rewardButtons143();
    if(selecting){
      // Return to the exact same reward/discard screen. Only auto-selection may resume;
      // the board, combo clock and movement stay frozen until enterBattle/resumeBattle.
@@ -5617,6 +5676,10 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true,once:true});
 
 document.addEventListener('keydown',e=>{
   if($('mobileInfo119')?.open||$('auto89').open||book.open||$('tour55')?.open||e.target.closest?.('#skillList')&&e.code==='Space')return;
+  if(rewardPreview143){
+    if(e.key==='Escape'){e.preventDefault();if(!e.repeat)returnRewardBoard143()}
+    return
+  }
   if(pauseMenu.open){
     if(e.code==='Space'&&e.target===$('continueRun')){
       e.preventDefault();if(!e.repeat)togglePause()
@@ -5675,7 +5738,8 @@ $('easyConfirmClose89').onclick=()=>{
 $('easy89').onclick=()=>{if(!playing&&earned.has('lost')){prefs89.easy=!prefs89.easy;save89();refresh89()}};
 $('configStart89').onclick=$('configPause89').onclick=openAuto89;
 $('restart').onclick=()=>{if(!canMove||book.open)return;if(!paused)togglePause();confirmMode(true)};
-$('pauseBtn').onclick=togglePause;
+$('pauseBtn').onclick=()=>rewardPreview143?returnRewardBoard143():togglePause();
+$('viewBoard143').onclick=$('viewDiscardBoard143').onclick=showRewardBoard143;
 
 board=empty();
 addRandom();
@@ -5833,7 +5897,7 @@ window.mobileLabels119=()=>{
  const n=defs.filter(d=>d[3]==='card'&&owned(d[2])).length;
  $('mobileSkills119').textContent=T('所持スキル ','Skills ')+n+'/5';
  $('mobileLog119').textContent=T('戦闘ログ','Battle log');
- $('mobileResume119').textContent=rewardSelection127()?T('スキル選択に戻る','Back to selection'):T('戦闘に戻る','Back to battle');
+ $('mobileResume119').textContent=rewardPreview143?T('盤面に戻る','Back to board'):rewardSelection127()?T('スキル選択に戻る','Back to selection'):T('戦闘に戻る','Back to battle');
  $('closeMobileInfo119').setAttribute('aria-label',T('閉じる','Close'));
  $('mobileLang119').textContent=T('English','日本語');
  $('mobileFull119').hidden=!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
@@ -5854,11 +5918,15 @@ $('mobileFull119').onclick=async()=>{
 };
 $('mobileLang119').onclick=()=>setLanguage(T('en','ja'));
 function showMobileInfo119(type){
- const selecting=rewardSelection127();
- if((!isMobile119()&&!selecting)||!playing||(!canMove&&!selecting)||paused||info119.open||book.open||$('auto89').open)return;
- togglePause();
- if(!paused)return;
- infoOwnPause119=true;pauseMenu.close();infoType119=type;
+ const selecting=rewardSelection127(),preview=!!rewardPreview143;
+ if((!isMobile119()&&!selecting&&!preview)||!playing||(!canMove&&!selecting&&!preview)||paused||info119.open||book.open||$('auto89').open)return;
+ if(preview){infoOwnPause119=false;closeSkillInfo()}
+ else{
+   togglePause();
+   if(!paused)return;
+   infoOwnPause119=true;pauseMenu.close();
+ }
+ infoType119=type;
  tabs125.hidden=type!=='skills';
  if(type==='skills'){setMobileSkillTab125('card')}
  else{infoBody119.classList.remove('mobileSkillBody125');infoBody119.removeAttribute('role');infoBody119.removeAttribute('aria-labelledby');infoBody119.replaceChildren(historyPanel)}
