@@ -1908,7 +1908,7 @@ const LANG={
     'コンボ延長':['Combo Extension','Greatly extend your combo timer.'],
     '基礎強化':['Base Attack Up','Increases Base ATK.'],
     'コンボ強化':['Combo Up','Each combo step adds an extra 0.10 to your multiplier per level.'],
-    '憤怒':['Anger','Multiply Base ATK by half your current combo multiplier. Reset your combo count, multiplier and timer. Base gain per combo becomes +0.03; permanent Chain Cannon gains remain.']
+    '憤怒':['Anger','Multiply Base ATK by half your current combo multiplier. Reset your combo count, multiplier and timer.']
   },
   enemies:{
     'ゴブリン':'Goblin','スライム':'Slime','オーガ':'Ogre','ゴーレム':'Golem','魔術師':'Mage','ハンター':'Hunter'
@@ -2040,7 +2040,7 @@ const defs=[
 ['コンボ延長','コンボ受付時間大幅増加','comboTime','level'],
 ['基礎強化','基礎攻撃力を上昇させます','baseUp','level'],
 ['コンボ強化','コンボ倍率の上昇量+0.10。','comboUp','level'],
-['憤怒','現在のコンボ倍率の半分を基礎攻撃力に掛ける。コンボ受付時間・コンボ倍率・コンボ数をリセット。1コンボあたりの基礎倍率上昇量は+0.03になる（連鎖砲の永続加算は維持）。','anger','repeat']
+['憤怒','現在のコンボ倍率の半分を基礎攻撃力に掛ける。コンボ受付時間・コンボ倍率・コンボ数を初期値に戻す。','anger','repeat']
 ];
 
 function $(x){return document.getElementById(x)}
@@ -4184,7 +4184,7 @@ function enemyBaseAttack113(atFloor){
 function spawnEnemy(){
   const prev92=enemy?.atk||0;
   let {foe:t,debut}=encounter(floor),
-      hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>100?floor/50:1.4)),
+      hp=floor===1?1000:Math.round(enemy.baseMaxHp*(floor>100?1.4+floor/1000:1.4)),
       atk=enemyBaseAttack113(floor);
 
   if(skills.backwater)playerHp=up('backwater')?Math.max(1,maxHp/10):maxHp/2;
