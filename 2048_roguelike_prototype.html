@@ -1043,13 +1043,13 @@ sloth:['もう少しだけ……','Five More Minutes','失ったHPの割合の�
 
 sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死ダメージ時に基礎攻撃力が2倍。手詰まり時はこのカードを消費し、盤面・ウロボロスを初期化して復活。','Lethal damage doubles your Base ATK. If you run out of moves, spend this card to revive and reset the board and Ouroboros.'],
 berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','受けたダメージを基礎攻撃力に加算。HP75%以下時の与ダメージが3倍に。','Add the damage you take to Base ATK. At 75% HP or less, deal 3× damage.'],
-chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数が合体数と同じになる。','Gain one extra attack for each pair you merge.'],
-overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍に。','Deal 10× damage when this skill activates.'],
+chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数とコンボ上昇量が合体数と同じになる。','Gain one extra attack and one combo count for each pair you merge.'],
+overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍になり、基礎攻撃力も2倍になる。','When triggered, double Base ATK and deal 10× damage.'],
 multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','増殖前に最小値のタイルをすべて2倍にする。','Double all your lowest tiles before copying them.'],
 dependence:['もっと……もっと！','More… more!','発動時に基礎攻撃力がさらに1%上昇。コンボ受付時間の減少量が半減。','Gain an extra 1% Base ATK each time this skill activates. Halve the combo timer penalty.'],
 embryo:['鼓動が聞こえる','I can hear a heartbeat.','発動時にコンボ数×コンボ倍率分のHPを回復。','When this skill activates, recover HP equal to your combo count × your combo multiplier.'],
 blessing:['あいつにも同じ痛みを','Let them feel it too.','さらに毎ターン、敵に敵の最大HPの2%のダメージを与える。','Each turn, also deal damage equal to 2% of the enemy’s max HP.'],
-backwater:['もっと追い込め','Push me further.','戦闘開始時のHPが10%に。敵から受けるダメージを通常の30%に軽減。','Start each battle at 10% HP. Take only 30% of normal enemy damage.'],
+backwater:['もっと追い込め','Push me further.','戦闘開始時のHPが10%に。与ダメージ倍率は最大HP÷現在HP。敵から受けるダメージを通常の30%に軽減。','Start each battle at 10% HP. Multiply damage by max HP ÷ current HP. Take only 30% of normal enemy damage.'],
 emperor:['朕が国家なり','I am the state.','最大値のタイルを作ったときにも発動し、盤面の合計を基礎攻撃力に加算するようになる','Matching the highest tile now counts, too. Each time this triggers, add the sum of all tiles to Base ATK.'],
 grudge:['募る','It festers.','受けたダメージを基礎攻撃力に加算。','Add the damage you take to Base ATK.'],
 hunger:['飢餓の民よ','O starving masses.','与ダメージの倍率が空きマスの数×0.4になる。','Multiply damage by 0.4 × the number of empty spaces.'],
@@ -1057,7 +1057,7 @@ mummy:['ミイラ取り','The mummy hunter becomes the mummy.','移動後、同�
 greed:['持ち得ないものが欲しいのだ','I want what I cannot have.','発動時にもう1枚消し、コンボ倍率をさらに1.03倍にする。','Remove one more tile each time this triggers and multiply your combo multiplier by another 1.03.'],
 accumulation:['溜めて溜めて放つ','Hold it… hold it… now!','攻撃せずに移動するたび、次の攻撃が2倍、4倍、8倍…と強くなる。','Every move without an attack doubles your next hit. The multiplier keeps climbing — 2×, 4×, 8×…'],
 gambler:['俺の魂を賭けよう','I wager my soul.','抽選倍率を0.01倍～9.0倍へ変更。よりハイリスクハイリターンになる','Raise the stakes. Damage rolls now range from 0.01× to 9×.'],
-colored:['苦行の果てにあなたは大いなる力を手に入れた','From hardship comes great power.','被ダメージの固定を解除。与ダメージが常に10倍に。','Incoming damage is no longer fixed. Always deal 10× damage.'],
+colored:['苦行の果てにあなたは大いなる力を手に入れた','From hardship comes great power.','被ダメージの固定を解除。敵から受けるダメージを半減。与ダメージが常に10倍になり、毎ターン基礎攻撃力が2%上昇する。','Incoming damage is no longer fixed; halve enemy damage. Always deal 10× damage and increase Base ATK by 2% per turn.'],
 extraction:['抽出中……','Extracting…','タイルの生成ターンは与ダメージ1.5倍。','Deal 1.5× damage on turns when tiles spawn.'],
 hero:['勇ましく、美しい','Brave and beautiful.','毎ターン、基礎攻撃力が1%上昇。','Gain 1% Base ATK each turn.']
 };
@@ -1879,7 +1879,7 @@ const LANG={
     '依存':['Dependence','Gain 6 Base ATK each turn during a combo. Slightly shorten the combo timer.'],
     '胚':['Embryo','Each merge adds 1 to your combo. Each time this skill activates, your combo timer gets longer.'],
     '呪福':['Cursed Blessing','Each turn, gain 3% Base ATK and lose 3% of your max HP.'],
-    '背水':['Last Stand','Start each battle at half HP. Multiply damage by max HP ÷ current HP ÷ 2.'],
+    '背水':['Last Stand','Start each battle at half HP. Multiply damage by max HP ÷ current HP.'],
     '帝王':['Emperor','When you set a new tile record on the board, add the new highest value to Base ATK.'],
     '恨み':['Grudge','Gain 1% Base ATK whenever you take damage.'],
     '空腹':['Hunger','Multiply damage by 0.25 × the number of empty spaces.'],
@@ -2010,7 +2010,7 @@ const defs=[
 ['依存','コンボ中、毎ターン基礎攻撃力+6。コンボ受付時間微減。','dependence','card'],
 ['胚','合体数分コンボ数が増加するようになり、スキルが発動するたびコンボ受付時間増加。','embryo','card'],
 ['呪福','毎ターン基礎攻撃力が3%上昇し、最大HPの3%のダメージを受ける。','blessing','card'],
-['背水','戦闘開始時、HPを半分にする。与えるダメージを最大HP÷現在HP÷2倍する。','backwater','card'],
+['背水','戦闘開始時、HPを半分にする。与ダメージ倍率は最大HP÷現在HP。','backwater','card'],
 ['帝王','最大値を更新したとき、盤面の最大値を基礎攻撃力に加算する。','emperor','card'],
 ['恨み','ダメージを受けるたび基礎攻撃力1%上昇。','grudge','card'],
 ['空腹','与えるダメージを空きマスの数×0.25倍にする。','hunger','card'],
@@ -4728,6 +4728,11 @@ function enemyDefeatVisual(){
   shake()
 }
 
+function backwaterMultiplier146(){
+ // Current HP may legally be fractional after a half-HP battle start.
+ return playerHp>0?maxHp/playerHp:1;
+}
+
 async function move(dir,auto90=false){
   if(!canMove||paused||!playing)return;
   ensureAudio();
@@ -4750,6 +4755,7 @@ async function move(dir,auto90=false){
 
   if(board.every((v,i)=>v===before[i]))return;
   turn90(dir,auto90);
+  if(up('colored'))baseAttack*=1.02; // exactly once per valid board move, before damage
   const merges=turnNewTiles.slice();
   best('tile',Math.max(...board));
   crown(g,Math.max(...before),merges.map(m=>m.i));
@@ -4781,11 +4787,10 @@ async function move(dir,auto90=false){
   previousMax=Math.max(...before);
 
   if(g.length){
-    if(skills.embryo){
-      embryoTimeBonus+=50;
-      combo+=g.length;
-      if(up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
-    }else combo++;
+    if(skills.embryo)embryoTimeBonus+=50;
+    // Both Embryo and enhanced Chain Cannon use the same merge-count combo rule.
+    combo+=(skills.embryo||up('chainCannon'))?g.length:1;
+    if(skills.embryo&&up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
     deadline=Date.now()+timeLimit();
     frozenRemaining=0;
     startTimer();
@@ -4798,6 +4803,9 @@ async function move(dir,auto90=false){
     }
     processEmperor();
 
+    const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
+    if(explosive&&up('overreaction'))baseAttack*=2;
+
     const active=activeIndices();
     let sum=active.reduce((a,i)=>a+board[i],0),
         h=skills.hunger?active.filter(i=>board[i]===0).length*(up('hunger') ? 0.4 : 0.25):1,
@@ -4808,7 +4816,6 @@ async function move(dir,auto90=false){
       damage=Math.floor(damage*(1-cut))
     }
 
-    const explosive=skills.overreaction&&g.some(v=>v>=previousMax);
     if(explosive)damage*=up('overreaction')?10:3;
     if(skills.mummy)damage*=2;
     if(skills.berserker&&playerHp<=maxHp*.75)damage*=up('berserker')?3:2;
@@ -4817,7 +4824,7 @@ async function move(dir,auto90=false){
     if(spent94)damage*=2**spent94;
     charge=0;
     if(armed)damage*=1.5;
-    if(skills.backwater)damage*=maxHp/Math.max(1,playerHp)/2;
+    if(skills.backwater)damage*=backwaterMultiplier146();
 
     let gamblerMultiplier=1;
     if(skills.gambler){
@@ -5055,6 +5062,7 @@ function enemyAttack(){
   if(up('backwater'))d=Math.ceil(d*.3);
   if(easyRun)d=Math.ceil(d/2);
   if(skills.envy)d=Math.ceil(d*1.3);
+  if(up('colored'))d=Math.ceil(d/2);
   if(d){
     bubble(d,'player');
     playPlayerHitSound();
@@ -5796,13 +5804,13 @@ function mobileSkillStatus125(id){
   case 'sloth':return enhanced?T('サボり確率 ','Skip chance ')+val(napChance93()*100)+'%':T('合体なしのターンに回復 ','Heal on no-merge turns ')+val(activeIndices().reduce((sum,i)=>sum+board[i],0));
   case 'sacrifice':return T('致死ダメージから復活','Revive from lethal damage');
   case 'berserker':return T('HP75%以下の与ダメージ ','Damage at HP ≤75% ')+multiplier(enhanced?3:2)+(playerHp<=maxHp*.75?T(' · 発動中',' · Active'):'');
-  case 'chainCannon':return enhanced?T('合体数に応じて追加攻撃','Extra hits per merge'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
-  case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3);
+  case 'chainCannon':return enhanced?T('追加攻撃回数・コンボ上昇量＝合体数','Extra hits and combo gain = merges'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
+  case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3)+(enhanced?T(' · 基礎攻撃力 ×2',' · Base ATK ×2'):'');
   case 'multiplication':return T('スキル選択後に最大3枚生成','Spawn up to 3 tiles after selection');
   case 'dependence':return enhanced?T('コンボ中の合体攻撃時 +6・さらに ×1.01','On combo merge attacks: +6, then ×1.01'):T('コンボ中の合体攻撃時 基礎攻撃力 +6','On combo merge attacks: Base ATK +6');
   case 'embryo':return enhanced?T('発動時の回復量 ','Heal on activation ')+val(combo*mult()):T('合体数に応じてコンボ増加','Combo rises by merge count');
   case 'blessing':return T('毎ターン 自傷3%'+(enhanced?' · 敵最大HPの2%追加':''),'Per turn: 3% self-damage'+(enhanced?' · 2% enemy max HP bonus':''));
-  case 'backwater':return T('現在の与ダメージ ','Current damage ')+multiplier(maxHp/Math.max(1,playerHp)/2);
+  case 'backwater':return T('現在の与ダメージ ','Current damage ')+multiplier(backwaterMultiplier146());
   case 'emperor':return T('累計基礎攻撃力加算 +','Total Base ATK added +')+val(emperorBonus);
   case 'grudge':return T('被ダメージごとに基礎攻撃力 +1%','Base ATK +1% per hit taken');
   case 'hunger':return T('空きマス '+activeIndices().filter(i=>!board[i]).length+' · 与ダメージ ','Empty spaces '+activeIndices().filter(i=>!board[i]).length+' · Damage ')+multiplier(activeIndices().filter(i=>!board[i]).length*(enhanced?.4:.25));
@@ -5810,7 +5818,7 @@ function mobileSkillStatus125(id){
   case 'greed':return T('基準値 ','Threshold ')+val(greedRecord)+T(' · コンボ倍率 ',' · Combo multiplier ')+multiplier(greedMultiplier);
   case 'accumulation':return enhanced?T('次の攻撃 ','Next attack ')+multiplier(2**charge)+T(' · 未攻撃 ',' · Charge ')+charge:T('攻撃なしで基礎攻撃力 +1%','Base ATK +1% without attacks');
   case 'gambler':return T('抽選倍率 ','Damage roll ')+(enhanced?'×0.01 – ×9':'×0.1 – ×3');
-  case 'colored':return enhanced?T('与ダメージ ×10','Damage ×10'):T('敵からの被ダメージ 最大HPの50%','Enemy damage: 50% of max HP');
+  case 'colored':return enhanced?T('与ダメージ ×10 · 敵からの被ダメージ半減 · 毎ターン基礎攻撃力 ×1.02','Damage ×10 · Enemy damage ×0.5 · Base ATK ×1.02 per turn'):T('敵からの被ダメージ 最大HPの50%','Enemy damage: 50% of max HP');
   case 'extraction':return enhanced?T('生成タイル ×4 · 生成ターンの攻撃 ×1.5','Spawned tiles ×4 · Spawn-turn damage ×1.5'):T('生成タイル ×4 · 生成2回に1回','Spawned tiles ×4 · Every other turn');
   case 'hero':return T('コンボ倍率加算 +','Combo multiplier bonus +')+val(heroBonus);
   case 'regen':return T('毎ターン回復 +','Heal per turn +')+val(2**n);
