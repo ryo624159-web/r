@@ -269,6 +269,7 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 .wrap h1{font-size:23px;letter-spacing:2px;margin-bottom:7px}
 .board{grid-template-columns:repeat(4,minmax(0,1fr));container-type:inline-size}
 .tile{min-width:0;font-size:min(8cqw,38px)}
+#board .tile.tileLarge126{font-size:min(7cqw,33.25px)}
 #side{position:absolute;right:12px;top:12px;width:352px;height:clamp(550px,calc(100dvh - 24px),760px);display:grid;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px}
 #side>*{margin:0}
 #side .skills,#side .history{overflow:auto;padding:14px;scrollbar-width:thin}
@@ -315,6 +316,10 @@ box-shadow:0 2px 6px rgba(0,0,0,.12)
 @keyframes zeroFade{65%{opacity:1}to{opacity:0;visibility:hidden}}
 </style><style>#upgrade .modal,#discard .modal{max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain}
 #upgrade,#discard{padding-top:52px}
+/* The reward panel is constrained to the playable area, leaving existing
+   header/sidebar and skill buttons outside its hit-test region. */
+#upgrade,#discard{inset:auto;box-sizing:border-box;padding:8px;border-radius:12px}
+#upgrade .modal,#discard .modal,html.mobile119 #upgrade .modal,html.mobile119 #discard .modal{width:min(100%,490px);max-height:100%;box-sizing:border-box;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
 .choice.enhanced,.badge.enhanced{border:2px solid #ff5365;box-shadow:inset 0 0 15px #e7314425,0 0 6px #ff344227;background:linear-gradient(120deg,#46212c,#272632);color:#fff}
 
 [hidden],#pauseMenu [hidden],#start [hidden],#gameover [hidden],#tour55 [hidden],#lesson [hidden]{display:none!important}
@@ -686,7 +691,10 @@ body:has(#archive[open]){overflow:hidden}
 #mobileSkillTabs125{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#101720;border-radius:11px}
 #mobileSkillTabs125[hidden]{display:none!important}
 #mobileSkillTabs125 button{min-width:0;min-height:44px;padding:5px 3px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a9b7c9;font-size:12px;font-weight:700;line-height:1.3;touch-action:manipulation}
-#mobileSkillTabs125 button[aria-selected=true]{color:#fff;background:#344258;border-color:#60738b}
+#mobileSkillTabs125 button[data-kind=card]{--tab-color:#e2b63d}
+#mobileSkillTabs125 button[data-kind=level]{--tab-color:#4d8cff}
+#mobileSkillTabs125 button[data-kind=repeat]{--tab-color:#43c96b}
+#mobileSkillTabs125 button[aria-selected=true]{color:var(--tab-color,#fff);background:#344258;border-color:var(--tab-color,#60738b)}
 #mobileInfoBody119.mobileSkillBody125{padding:2px;display:flex;flex-direction:column;gap:9px;text-align:left;scrollbar-width:thin}
 .mobileSkillCard125{flex:none;min-width:0;overflow:hidden;border:1px solid #3e4b5b;border-left:4px solid var(--skill-color);border-radius:12px;background:linear-gradient(105deg,var(--skill-tint),#232d3b 75%);color:#f2f6fb}
 .mobileSkillCard125.enhanced125{border:1px solid #f05d66;border-left-width:4px;box-shadow:inset 3px 0 0 var(--skill-color)}
@@ -749,6 +757,7 @@ html.mobile119:not(.touring) #boardArea119{display:grid;place-items:center;flex:
 html.mobile119:not(.touring) #boardArea119 .boardShell{width:min(100%,calc(100dvh - 230px));width:min(100cqw,100cqh);aspect-ratio:1;max-height:100%;margin:0}
 html.mobile119:not(.touring) #board{width:100%;height:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));container-type:inline-size}
 html.mobile119:not(.touring) #board .tile{min-width:0;min-height:0;aspect-ratio:1;font-size:clamp(14px,8cqw,42px)}
+html.mobile119:not(.touring) #board .tile.tileLarge126{font-size:clamp(12.25px,7cqw,36.75px)}
 html.mobile119:not(.touring) .wrap>#log{display:block;flex:none;margin:0;min-height:0;height:24px;padding:3px 8px;line-height:18px;font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 html.mobile119:not(.touring) #mobileTools119{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
 #mobileTools119 button{min-height:44px;border-radius:10px;background:#25364b;border:1px solid #436079;color:#f3f6fb;font-weight:800;font-size:13px;padding:5px}
@@ -795,7 +804,7 @@ html.mobile119 #debut .modal,html.mobile119 #lesson .modal{max-height:calc(100dv
 #skillList button.badge{color:white;cursor:pointer;touch-action:manipulation;border:1px solid #ffffff27;line-height:1.45}
 #skillList button.enhanced{border-color:#ff6374}
 #skillList button:is(:hover,:focus-visible,[aria-expanded=true]){outline:2px solid #ffdb84;outline-offset:1px}
-#skillInfo{position:fixed;z-index:9;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:13px 15px;text-align:left;background:#19222f;border:1px solid #64748b;border-radius:13px;color:#f4f7fb;font-size:14px;line-height:1.55;box-shadow:0 10px 35px #0009;pointer-events:none;overflow-wrap:anywhere}
+#skillInfo{position:fixed;z-index:18;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:13px 15px;text-align:left;background:#19222f;border:1px solid #64748b;border-radius:13px;color:#f4f7fb;font-size:14px;line-height:1.55;box-shadow:0 10px 35px #0009;pointer-events:none;overflow-wrap:anywhere}
 #skillInfo b{display:block;color:#ffdb84;font-size:16px;margin-bottom:5px}
 #skillInfo div{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff30;color:#ffb9bf}
 #skillInfo small{display:block;color:#9ed6ff;margin-top:6px;font-size:13px}
@@ -1291,64 +1300,82 @@ const skillArt=(()=>{
      })
    })
  }
+ let mummyVeil129=null,mummyVeilCtx129=null;
+ const mummyWeights129=[.42,2.15,.85,1.12,.48,2.05,.68,1.28,.36,2.3,1.04,.53];
+ function mummyTrailPath129(ctx,p){ctx.beginPath();ctx.moveTo(p.x0,p.y0);ctx.quadraticCurveTo(p.mx,p.my,p.x1,p.y1)}
+ function mummyLuminousVeil129(ctx,trails,s,w,h){
+   if(!trails.length)return;
+   if(!mummyVeil129){mummyVeil129=document.createElement('canvas');mummyVeilCtx129=mummyVeil129.getContext('2d')}
+   const veil=mummyVeil129,vc=mummyVeilCtx129;
+   if(!vc||!trails.length)return;
+   const d=Math.max(1,ctx.getTransform().a),pw=Math.round(w*d),ph=Math.round(h*d);
+   if(veil.width!==pw||veil.height!==ph){veil.width=pw;veil.height=ph}
+   vc.setTransform(d,0,0,d,0,0);vc.clearRect(0,0,w,h);
+   vc.lineCap='round';vc.lineJoin='round';
+   vc.shadowColor='rgba(26,168,255,.98)';vc.shadowBlur=Math.max(14,s*.28)*d;
+   vc.strokeStyle='#00bfff';
+   for(const p of trails){vc.lineWidth=Math.max(12,s*(.19+.055*p.weight));vc.globalAlpha=p.fade*.9;mummyTrailPath129(vc,p);vc.stroke()}
+   vc.shadowColor='rgba(104,238,255,.95)';vc.shadowBlur=Math.max(8,s*.14)*d;
+   vc.strokeStyle='#7beaff';
+   for(const p of trails){vc.lineWidth=Math.max(7,s*(.075+.05*p.weight));vc.globalAlpha=p.fade*.72;mummyTrailPath129(vc,p);vc.stroke()}
+   ctx.save();ctx.globalAlpha=.73;ctx.drawImage(veil,0,0,w,h);ctx.restore()
+ }
  function mummy(a,b){
-   const anchor=grid().children[a],target=grid().children[b],duration=350;
-   add(duration,(c,time,w,h)=>{
+   const anchor=grid().children[a],target=grid().children[b],duration=330;
+   const ease=p=>{p=clamp(p);return p*p*(3-2*p)};
+   add(duration,(ctx,time,w,h)=>{
      const ms=time*duration;
-     if(!anchor.isConnected||!target.isConnected||ms<72)return;
+     if(!anchor.isConnected||!target.isConnected||ms<60||ms>=duration)return;
      const [x,y]=center(a),[u,v]=center(b),s=size(),len=Math.hypot(u-x,v-y);
      if(!len||!s)return;
      const ux=(u-x)/len,uy=(v-y)/len,nx=-uy,ny=ux;
-     const ease=p=>{p=clamp(p);return p*p*(3-2*p)};
-     const outline=(cx,cy,inset=0)=>{
-       const side=Math.max(1,s-2*inset);
-       c.beginPath();if(c.roundRect)c.roundRect(cx-side/2,cy-side/2,side,side,Math.min(10,side*.13));else c.rect(cx-side/2,cy-side/2,side,side)
-     };
-     // The transparent tile-shaped film is itself the source of the light strands.
-     // Never draw an extra opaque rectangle; keep everything inside the board.
-     c.beginPath();c.rect(0,0,w,h);c.clip();
-     c.lineCap='round';c.lineJoin='round';
-     const film=ease((ms-72)/34)*(1-ease((ms-132)/64));
+     function outline(cx,cy,inset=0){
+       const side=Math.max(1,s-2*inset);ctx.beginPath();
+       if(ctx.roundRect)ctx.roundRect(cx-side/2,cy-side/2,side,side,Math.min(10,side*.13));else ctx.rect(cx-side/2,cy-side/2,side,side)
+     }
+     ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.lineCap='round';ctx.lineJoin='round';
+     const d=Math.max(1,ctx.getTransform().a);
+     const film=ease((ms-60)/23)*(1-ease((ms-100)/48));
      if(film>0){
-       c.save();
-       outline(x,y,1);
-       const g=c.createLinearGradient(x-ux*s*.7,y-uy*s*.7,x+ux*s*.7,y+uy*s*.7);
-       g.addColorStop(0,'#a4e8ff16');g.addColorStop(.5,'#b0f3ff48');g.addColorStop(1,'#efffff24');
-       c.globalAlpha=film;c.fillStyle=g;c.fill();
-       c.globalAlpha=film*.74;stroke(c,'#d5f9ff',Math.max(1,s*.017));
-       c.clip();
-       // A subtle moving light band across the same tile, not a separate projectile.
-       const scan=(clamp((ms-72)/105)-.5)*s*1.55;
-       const cx=x+ux*scan,cy=y+uy*scan,r=s*.11;
-       const band=c.createLinearGradient(cx-ux*r,cy-uy*r,cx+ux*r,cy+uy*r);
-       band.addColorStop(0,'#b2eeff00');band.addColorStop(.5,'#dcfbff9e');band.addColorStop(1,'#b2eeff00');
-       c.globalAlpha=film*.55;c.fillStyle=band;c.fillRect(x-s/2,y-s/2,s,s);
-       c.restore()
+       outline(x,y,2);ctx.globalAlpha=film*.13;ctx.fillStyle='#a5eaff';ctx.fill();
+       ctx.save();ctx.shadowColor='rgba(34,200,255,.85)';ctx.shadowBlur=s*.25*d;ctx.globalAlpha=film*.54;stroke(ctx,'#70e5ff',Math.max(4,s*.085));ctx.restore();
+       ctx.globalAlpha=film*.9;stroke(ctx,'#17537a',Math.max(2.6,s*.045));ctx.globalAlpha=film;stroke(ctx,'#e2fcff',Math.max(1.4,s*.020))
      }
-     // A roughly 5x5 array starts throughout the original face, then bends gently
-     // towards the receiver. This leaves a recognizable rectangular collection
-     // of light during the transformation and distinct streaks during absorption.
-     for(let j=0;j<25;j++){
-       const col=j%5,row=Math.floor(j/5),delay=(j*7%11)*2;
-       const sx=x+((col-2)*.155+Math.sin(j*2.3)*.023)*s;
-       const sy=y+((row-2)*.155+Math.cos(j*1.7)*.023)*s;
-       const head=ease((ms-125-delay)/145),tail=ease((ms-147-delay)/145);
-       const fade=ease((ms-76-j%4*4)/38)*(1-ease((ms-287)/63));
+     const trails=[];
+     for(let j=0;j<12;j++){
+       const col=j%3,row=Math.floor(j/3),delay=(j%4)*5;
+       const sx=x+ux*(col-1)*s*.20+nx*(row-1.5)*s*.19,sy=y+uy*(col-1)*s*.20+ny*(row-1.5)*s*.19;
+       const head=ease((ms-82-delay)/133),tail=ease((ms-120-delay)/133);
+       const fade=ease((ms-60-delay)/25)*(1-ease((ms-235)/36));
        if(fade<=0||tail>=1)continue;
-       const extent=s*(.075+.022*(j%4)),bend=s*(.06+.038*(j%3))*Math.sin(j*2.4);
-       const path=p=>[sx+(u-sx)*p+nx*bend*Math.sin(Math.PI*p),sy+(v-sy)*p+ny*bend*Math.sin(Math.PI*p)];
-       const [x0,y0]=path(tail),[hx,hy]=path(head),[mx,my]=path((head+tail)/2);
-       const x1=hx+ux*extent*(1-head),y1=hy+uy*extent*(1-head);
-       c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(mx+ux*extent*.45*(1-head),my+uy*extent*.45*(1-head),x1,y1);
-       c.globalAlpha=fade*.14;stroke(c,'#6fd8ff',Math.max(1.8,s*.037));
-       c.globalAlpha=fade*(.38+.075*(j%5));stroke(c,j%3===0?'#f4ffff':'#a5eaff',Math.max(.7,s*(.009+.003*(j%3))));
+       const breadth=(row-1.5)*s*.085,bend=(row-1.5)*s*.075+(col-1)*s*.03;
+       const path=q=>[sx+(u+nx*breadth-sx)*q+nx*bend*Math.sin(Math.PI*q),sy+(v+ny*breadth-sy)*q+ny*bend*Math.sin(Math.PI*q)];
+       const [hx,hy]=path(head),[tx,ty]=path(tail),[mx,my]=path((head+tail)*.5);
+       const extent=s*(.14+.025*col)*(1-head),weight=mummyWeights129[j];
+       trails.push({x0:tx-ux*extent*.45,y0:ty-uy*extent*.45,mx,my,x1:hx+ux*extent,y1:hy+uy*extent,fade,j,weight})
      }
-     // A short illuminated edge and small central glow at the receiver.
-     const gather=Math.sin(Math.PI*clamp((ms-252)/98));
+     mummyLuminousVeil129(ctx,trails,s,w,h);
+     // Preserve the soft light on the whole bundle; vary the glow of each line too.
+     ctx.save();ctx.shadowColor='rgba(0,190,255,.90)';ctx.shadowBlur=Math.max(7,s*.17)*d;
+     for(const p of trails){mummyTrailPath129(ctx,p);ctx.globalAlpha=p.fade*.24;stroke(ctx,'#37caff',Math.max(.675,s*.021*p.weight))}
+     ctx.shadowColor='rgba(114,238,255,.95)';ctx.shadowBlur=Math.max(4,s*.08)*d;
+     for(const p of trails){mummyTrailPath129(ctx,p);ctx.globalAlpha=p.fade*.35;stroke(ctx,'#7feaff',Math.max(.5,s*.01505*p.weight))}
+     ctx.restore();
+     // Strong strands are drawn first; lighter, hairline threads weave over them.
+     for(const p of [...trails].sort((a,b)=>b.weight-a.weight)){
+       const q=p.weight;
+       // Each individual filament has a constant width along its entire path.
+       // Only the thickness relative to the other filaments is different.
+       mummyTrailPath129(ctx,p);
+       ctx.globalAlpha=p.fade*(q>1.7?.65:.44);stroke(ctx,'#124b77',Math.max(.385,s*.0217*q));
+       ctx.globalAlpha=p.fade*.96;stroke(ctx,'#43d8ff',Math.max(.2975,s*.01645*q));
+       ctx.globalAlpha=p.fade;stroke(ctx,q>1.7?'#ffffff':'#d6faff',Math.max(.175,s*.0084*q));
+     }
+     const gather=ease((ms-200)/25)*(1-ease((ms-255)/75));
      if(gather>0){
-       c.globalAlpha=gather*.24;glow(c,u,v,s*.36,'#a3edff');
-       outline(u,v,2);c.globalAlpha=gather*.56;stroke(c,'#b5edff',Math.max(2,s*.04));
-       c.globalAlpha=gather*.8;stroke(c,'#f0ffff',Math.max(.9,s*.013))
+       outline(u,v,2);ctx.save();ctx.shadowColor='rgba(34,200,255,.9)';ctx.shadowBlur=s*.25*d;
+       ctx.globalAlpha=gather*.58;stroke(ctx,'#70e5ff',Math.max(4,s*.09));ctx.restore();
+       ctx.globalAlpha=gather*.8;stroke(ctx,'#155784',Math.max(3.5,s*.057));ctx.globalAlpha=gather*.95;stroke(ctx,'#77e7ff',Math.max(2.1,s*.034));ctx.globalAlpha=gather;stroke(ctx,'#f0ffff',Math.max(1,s*.015))
      }
    })
  }
@@ -1752,7 +1779,7 @@ const LANG={
     '弱者':['Weakling','Halve your max HP. Add half the HP lost to Base ATK.'],
     '錬金術師':['Alchemist','Remove all tiles with the lowest value and add their total to Base ATK.'],
     '反転':['Reversal','Swap the highest and lowest tile values on the board.'],
-    '暴食':['Gluttony','Devour one of your highest tiles and add 1.2× its value to Base ATK.'],
+    '暴食':['Gluttony','Devour one of your highest tiles and add 3× its value to Base ATK.'],
     '死神':['Reaper','Halve enemy HP and double enemy ATK.'],
     '爆弾':['Bomb','Destroy every tile except one of the highest. Add twice the total value destroyed to Base ATK.'],
     '勇者':['Hero','Take 1.3× damage. Your combo multiplier increases by 0.01 each turn.'],
@@ -1882,7 +1909,7 @@ const defs=[
 ['弱者','最大HPを半分にし、減ったHPの半分を基礎攻撃力に加える。','weakling','repeat'],
 ['錬金術師','取得時、最小のタイルを全て消し、消した合計を基礎攻撃力へ加算する。','alchemist','repeat'],
 ['反転','取得時、盤面の最大タイルと最小タイルの値を入れ替える。','reversal','repeat'],
-['暴食','取得時、最大のタイルを1つ消し、その値の1.2倍を基礎攻撃力へ加える。','gluttony','repeat'],
+['暴食','取得時、最大のタイルを1つ消し、その値の3倍を基礎攻撃力へ加える。','gluttony','repeat'],
 ['死神','敵HPが半分、敵の攻撃力が2倍になる。','reaper','repeat'],
 ['爆弾','盤面の最大のタイルを1つだけ残して破壊。破壊した数の合計の2倍を基礎攻撃力に加算する。','bomb','repeat'],
 ['傲慢','次のフロアのみ、縦横一列ずつを鎖で封じて3×3盤面にする。フロアクリア時、基礎攻撃力が3倍になる。','pride','repeat'],
@@ -2988,7 +3015,7 @@ function rank89(){
 }
 function planChoice89(){
  clearTimeout(choiceJob);
- if(!playing||!earned.has(150)||prefs89.select==='off'||$('hint89')||!offers)return;
+ if(!playing||paused||!earned.has(150)||prefs89.select==='off'||$('hint89')||!offers||$('upgrade').style.display!=='flex'||$('discard').style.display==='flex')return;
  if(prefs89.select==='level'&&!rewardIsLevel124())return;
  const current=offers;
  choiceJob=setTimeout(()=>{
@@ -3749,22 +3776,12 @@ function rest92(n){
  return 0
 }
 function enemyBaseAttack113(atFloor){
- // Calibrated to Vitality-first expected max HP / target hits at F50, F100 and F200.
- // Each level-up offers 3 of 5 skills; choosing Vitality whenever offered gives p = 0.6.
- const a1=3,a50=1927,a100=12227009,a200=331881295990513;
- let atk;
- if(atFloor<=50){
-   // Add 1 after each multiplicative step. Calibrate the multiplier to keep F50 at 1,927.
-   const r=1.108991007017821;
-   atk=a1;
-   for(let f=2;f<=atFloor;f++)atk=atk*r+1;
- }else if(atFloor<=100){
-   atk=a50*Math.pow(a100/a50,(atFloor-50)/50);
- }else{
-   // Continue the F101–200 growth rate after F200 as well.
-   atk=a100*Math.pow(a200/a100,(atFloor-100)/100);
- }
- // Round the final value only, not each step, to avoid compounding rounding error.
+ // F1 starts at 3. Through F50 multiply by 1.10 and then add 1.
+ // From F51 onward (including F101+) multiply by 1.19 each floor.
+ let atk=3;
+ for(let f=2;f<=Math.min(atFloor,50);f++)atk=atk*1.1+1;
+ if(atFloor>50)atk*=Math.pow(1.19,atFloor-50);
+ // Keep the unrounded growth curve; round only the displayed/fight value.
  return Math.max(1,Math.round(atk));
 }
 function spawnEnemy(){
@@ -3857,6 +3874,7 @@ function renderPride115(){
    overlay.appendChild(strip);
  }
 }
+function tileValueClass126(v){return v?'t'+v+(v>=1000?' tileLarge126':''):''}
 function renderTiles(values,effects){
   let b=$('board');
   b.classList.toggle('prideBoard',prideActive||prideVisual);
@@ -3864,7 +3882,7 @@ function renderTiles(values,effects){
   values.forEach((v,i)=>{
     let d=document.createElement('div');
     let fx=effects.filter(e=>e.i===i);
-    d.className='tile '+(v?'t'+v:'')+(i===mageTarget?' mageTarget':'')+(i===hunterTarget?' hunterTarget':'')+(prideVisualLocked(i)?' prideLocked':'');
+    d.className='tile '+tileValueClass126(v)+(i===mageTarget?' mageTarget':'')+(i===hunterTarget?' hunterTarget':'')+(prideVisualLocked(i)?' prideLocked':'');
     if(fx.length){
       let types=[...new Set(fx.map(e=>e.type))];
       if(!v&&types.includes('hunger'))d.classList.add('hungerMist');
@@ -4067,24 +4085,23 @@ function showTravel(grid,paths,previous,pair){
       const face=document.createElement('div'),shell=document.createElement('div');
       shell.setAttribute('aria-hidden','true');
       shell.style.cssText='position:absolute;pointer-events:none;z-index:1;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
-      face.className='tile t'+v;face.textContent=fmt(v);
+      face.className='tile '+tileValueClass126(v);face.textContent=fmt(v);
       face.style.width='100%';face.style.height='100%';shell.append(face);grid.append(shell);
       const real=tiles[i];
+      // Retain the ordinary 78ms slide; then expose final board values quickly.
+      // A new tile spawned at the source must not stay hidden for the full effect.
       if(real.textContent){
-        const reveal=source?310:350;
-        real.animate([{opacity:0},{opacity:0,offset:source ? .72 : .78},{opacity:1,filter:source?'none':'brightness(1.18)',offset:.92},{opacity:1,filter:'none'}],{duration:reveal});
+        const reveal=source?145:208;
+        real.animate([{opacity:0},{opacity:0,offset:source?.48:.60},{opacity:1,offset:.94},{opacity:1}],{duration:reveal});
       }
       const frames=source?[
-        {opacity:1,offset:0},
-        {opacity:1,offset:.46},
-        {opacity:.56,offset:.68},
-        {opacity:.16,offset:.86},
-        {opacity:0}
+        {opacity:1,offset:0},{opacity:1,offset:.48},
+        {opacity:.55,offset:.68},{opacity:.12,offset:.90},{opacity:0}
       ]:[
-        {opacity:1,offset:0},{opacity:1,offset:.76},
-        {opacity:.60,filter:'brightness(1.12)',offset:.86},{opacity:0}
+        {opacity:1,offset:0},{opacity:1,offset:.60},
+        {opacity:.65,offset:.75},{opacity:0}
       ];
-      const anim=shell.animate(frames,{duration:source?158:350,fill:'forwards'});
+      const anim=shell.animate(frames,{duration:source?145:208,fill:'forwards'});
       anim.onfinish=anim.oncancel=()=>shell.remove();
       tiles[i]=face
     }
@@ -4112,7 +4129,7 @@ function showTravel(grid,paths,previous,pair){
     for(const from of sources){
       const [a,b]=positions[from];
       const face=document.createElement('div');
-      face.className='tile t'+previous[from];
+      face.className='tile '+tileValueClass126(previous[from]);
       face.textContent=fmt(previous[from]);
       face.setAttribute('aria-hidden','true');
       Object.assign(face.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',pointerEvents:'none',zIndex:2});
@@ -4876,7 +4893,7 @@ function apply(id){
     if(v.length){
       let mx=Math.max(...v),i=board.indexOf(mx);
       board[i]=0;
-      baseAttack+=mx*1.2
+      baseAttack+=mx*3
     }
     recordSin90('gluttony');
   }
@@ -5018,11 +5035,37 @@ function guideEnhancement85(box){
  requestAnimationFrame(()=>{if(hint.isConnected)hint.scrollIntoView({block:'nearest'})})
 }
 
+function rewardSelection127(){
+ return playing&&!canMove&&!!offers&&($('upgrade').style.display==='flex'||$('discard').style.display==='flex');
+}
+function layoutReward128(){
+ // Derive the bounds from the actual layout, not from a duplicate set of buttons.
+ const wrap=document.querySelector('.wrap'),wr=wrap.getBoundingClientRect();
+ const mobile=document.documentElement.classList.contains('mobile119')&&!document.documentElement.classList.contains('touring');
+ const landscape=mobile&&matchMedia('(orientation:landscape) and (max-height:520px)').matches;
+ const pause=$('pauseBtn').getBoundingClientRect(),tools=$('mobileTools119').getBoundingClientRect();
+ let left=wr.left+4,right=wr.right-4,top=wr.top+4,bottom=wr.bottom-4;
+ if(mobile&&!landscape){
+   top=Math.max(top,pause.bottom+5);
+   bottom=Math.min(bottom,tools.top-5)
+ }else if(landscape){
+   const field=$('boardArea119').getBoundingClientRect();
+   left=Math.max(left,field.left);right=Math.min(right,field.right)
+ }else{
+   const side=$('side')?.getBoundingClientRect();
+   if(side&&side.width>0)right=Math.min(right,side.left-6);
+ }
+ left=Math.max(0,left);top=Math.max(0,top);right=Math.min(innerWidth,right);bottom=Math.min(innerHeight,bottom);
+ if(right<=left||bottom<=top)return;
+ for(const id of ['upgrade','discard']){
+   Object.assign($(id).style,{left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px'});
+ }
+}
 function showUpgrade(){
-  // スキル選択中はゲームを停止したままにする
-  paused=false;
+  // The reward already freezes combat. Re-rendering (e.g. language change) must not cancel an explicit pause.
   canMove=false;
-  $('pauseBtn').textContent=currentLang==='en'?'⏸ Pause':'⏸ 一時停止';
+  $('pauseBtn').textContent=paused?T('▶ 再開','▶ Resume'):T('⏸ 一時停止','⏸ Pause');
+  layoutReward128();
   const cleared=rewardFloor124(),levels=rewardIsLevel124();
   document.querySelector('#upgrade .modal h2').textContent=T(cleared+'階クリア！','FLOOR '+cleared+' CLEAR!');
   $('floorRule').textContent=levels?T('レベルアップスキル',LANG.ui.even):T('カードスキル・使い切りスキル',LANG.ui.odd);
@@ -5053,6 +5096,7 @@ function showUpgrade(){
 }
 
 function choose(s){
+  if(paused||!rewardSelection127()||$('discard').style.display==='flex')return;
   clearTimeout(choiceJob);dismissHint89();
   if(s[3]==='card'&&!owned(s[2])&&defs.filter(x=>x[3]==='card'&&owned(x[2])).length>=5){
     let box=$('discardChoices');
@@ -5065,6 +5109,7 @@ function choose(s){
 
       decorate(b,d,true);
       b.onclick=()=>{
+        if(paused||!rewardSelection127()||$('discard').style.display!=='flex')return;
         if(d[2]==='accumulation')charge=0;
         if(d[2]==='backwater'&&up('backwater'))playerHp=maxHp;
         if(d[2]==='emperor')baseAttack-=emperorBonus,emperorBonus=0;
@@ -5078,7 +5123,7 @@ function choose(s){
       box.appendChild(b)
     });
 
-    $('discard').style.display='flex';
+    layoutReward128();$('discard').style.display='flex';
     return
   }
 
@@ -5107,7 +5152,7 @@ function finishChoose(s){
   enterBattle();
 }
 function skipSkill(){
-  if(rewardIsLevel124())return;
+  if(paused||!rewardSelection127()||$('discard').style.display==='flex'||rewardIsLevel124())return;
   clearTimeout(choiceJob);dismissHint89();
   spread();
   setLog('今回はスキルを取得しなかった！',LANG.ui.noSkill);
@@ -5115,14 +5160,15 @@ function skipSkill(){
 }
 
 $('discardBack').onclick=()=>{
+  if(paused||!rewardSelection127())return;
   $('discard').style.display='none';
-  $('upgrade').style.display='flex'
+  $('upgrade').style.display='flex';layoutReward128();planChoice89()
 };
 
 const pauseMenu=$('pauseMenu');
 function pauseLabels(){
  const texts={
-  pauseTitle:['一時停止中','Paused'],continueRun:['▶ ゲームに戻る','▶ Resume'],
+  pauseTitle:['一時停止中','Paused'],continueRun:rewardSelection127()?['▶ スキル選択に戻る','▶ Back to selection']:['▶ ゲームに戻る','▶ Resume'],
   pauseSkills:['スキル図鑑','Skills'],pauseFoes:['敵図鑑','Enemies'],pauseRecords:['実績・プレイ記録','Records'],
   pauseRestart:['↻ リスタート','↻ Restart'],restartTitle:['冒険を終了しますか？','End this run?'],
   restartNote:['現在の進行状況を破棄してタイトルに戻ります。図鑑と実績は残ります。','Return to the title and discard this run. Your collection and records will be kept.'],
@@ -5137,21 +5183,31 @@ function confirmMode(yes){
  $(yes?'cancelRestart':'continueRun').focus({preventScroll:true})
 }
 function togglePause(){
- if(!canMove||book.open)return;
+ const selecting=rewardSelection127();
+ if((!canMove&&!selecting)||book.open||$('mobileInfo119')?.open||$('auto89').open)return;
  if(!paused){
    closeSkillInfo();touch=null;paused=true;
-   freezeStarted=Date.now();
-   frozenRemaining=combo&&deadline?Math.max(0,deadline-freezeStarted):0;
+   // Rewards are already frozen. Do not overwrite the original freeze timestamp or remaining combo time.
+   if(!selecting){
+     freezeStarted=Date.now();
+     frozenRemaining=combo&&deadline?Math.max(0,deadline-freezeStarted):0;
+   }
+   clearTimeout(choiceJob);clearTimeout(moveJob);
    clearInterval(timerId);timerId=null;refreshTimer();
    $('pauseBtn').textContent=T('▶ 再開','▶ Resume');
    $('pauseMeta').textContent='FLOOR '+floor+'  ·  SCORE '+fmt(score)+(mobileHeader123()&&$('mode89').textContent?'  ·  '+$('mode89').textContent:'');
-   pauseMenu.showModal();confirmMode(false)
+   pauseLabels();pauseMenu.showModal();confirmMode(false)
  }else{
    if(!$('restartCheck').hidden){confirmMode(false);return}
+   paused=false;pauseMenu.close();$('pauseBtn').textContent=T('⏸ 一時停止','⏸ Pause');
+   if(selecting){
+     // Return to the exact same reward/discard screen. Only auto-selection may resume;
+     // the board, combo clock and movement stay frozen until enterBattle/resumeBattle.
+     refreshTimer();planChoice89();return;
+   }
    if(combo&&deadline)deadline=Date.now()+frozenRemaining;
-   freezeStarted=0;frozenRemaining=0;paused=false;
-   pauseMenu.close();schedule89();$('pauseBtn').textContent=T('⏸ 一時停止','⏸ Pause');
-   refreshTimer();if(combo)startTimer()
+   freezeStarted=0;frozenRemaining=0;
+   schedule89();refreshTimer();if(combo)startTimer()
  }
 }
 $('continueRun').onclick=togglePause;
@@ -5188,7 +5244,7 @@ document.addEventListener('keydown',e=>{
     }
     return
   }
-  if(e.code==='Space' && canMove){
+  if(e.code==='Space' && (canMove||(rewardSelection127()&&!e.target.closest?.('button')))){
     e.preventDefault();
     if(!e.repeat)togglePause();
     return
@@ -5271,19 +5327,8 @@ const slots=['.stats','.playerPanel','.skills','#pauseBtn','#restart'].map(selec
 const info119=$('mobileInfo119'),infoBody119=$('mobileInfoBody119');
 const tabs125=$('mobileSkillTabs125'),tabButtons125=[...tabs125.querySelectorAll('button')];
 let infoType119='',infoOwnPause119=false,mobileSkillTab125='card';
-// Skill identity colors are independent of category and enhancement state.
-const skillColors125={
- envy:'#f276ac',sloth:'#9e9bd0',sacrifice:'#f2cf9d',berserker:'#ff756b',
- chainCannon:'#ff9d55',overreaction:'#ff694d',multiplication:'#73e3a3',dependence:'#c991e8',
- embryo:'#b6f3d0',blessing:'#cf92d6',backwater:'#f04e67',emperor:'#ffcb35',
- grudge:'#bd8bfa',hunger:'#b49bd6',mummy:'#b8eeff',greed:'#ffd232',
- accumulation:'#5cd8ff',gambler:'#6fd8b9',colored:'#b5cef8',extraction:'#79c8ff',
- hero:'#ff9574',magician:'#d195ff',lust:'#ff6cb6',ouroboros:'#ed5c70',
- mushroom:'#adff61',devil:'#ff5358',chaos:'#ee65ff',weakling:'#ff8a9b',
- alchemist:'#ffce47',reversal:'#62ecff',gluttony:'#f85275',reaper:'#bc8bff',
- bomb:'#ffd536',pride:'#aebbc8',cleanse:'#6defff',anger:'#ff8116',
- regen:'#82e29b',maxHp:'#56c28a',comboTime:'#6fb9ef',baseUp:'#eab45e',comboUp:'#b49cfa'
-};
+// Match the established category colors on the skill selection screen.
+const skillColors127={card:'#e2b63d',level:'#4d8cff',repeat:'#43c96b'};
 const levelIcons125={regen:'✚',maxHp:'♥',comboTime:'◷',baseUp:'⚔',comboUp:'⇧'};
 function num125(value,places=2){
  if(!Number.isFinite(value))return value===Infinity?'∞':'—';
@@ -5356,7 +5401,7 @@ function renderMobileSkills125(){
  infoBody119.setAttribute('role','tabpanel');
  infoBody119.setAttribute('aria-labelledby',tabButtons125.find(b=>b.dataset.kind===kind).id);
  const content=arr.map(d=>{
-  const [name,,id]=d,enhanced=up(id),color=skillColors125[id]||'#c8d3e0';
+  const [name,,id]=d,enhanced=up(id),color=skillColors127[kind]||'#c8d3e0';
   const row=mobileSkillText125('details','mobileSkillCard125'+(enhanced?' enhanced125':''));
   row.dataset.skillId=id;row.style.setProperty('--skill-color',color);row.style.setProperty('--skill-tint',color+'26');
   const summary=mobileSkillText125('summary','');
@@ -5393,7 +5438,7 @@ function arrange(){
  const phone=isMobile119();
  const mobile=phone&&(!document.documentElement.classList.contains('touring')||!desktop.matches);
  document.documentElement.classList.toggle('mobile119',phone);
- if(info119.open&&!mobile){info119.close()}
+ if(info119.open&&!mobile&&!rewardSelection127()){info119.close()}
  if(!mobile){
   const [stats,hp,list,pause,restart]=slots.map(x=>x.el);
   side.append(stats,hp,list,historyPanel,pause,restart);
@@ -5402,13 +5447,14 @@ function arrange(){
   if(!(info119.open&&infoType119==='log'))historyPanel.remove();
  }
  window.mobileLabels119?.();
+ if(rewardSelection127())layoutReward128();
 }
 desktop.addEventListener('change',arrange);phoneLandscape119.addEventListener('change',arrange);arrange();
 window.mobileLabels119=()=>{
  const n=defs.filter(d=>d[3]==='card'&&owned(d[2])).length;
  $('mobileSkills119').textContent=T('所持スキル ','Skills ')+n+'/5';
  $('mobileLog119').textContent=T('戦闘ログ','Battle log');
- $('mobileResume119').textContent=T('戦闘に戻る','Back to battle');
+ $('mobileResume119').textContent=rewardSelection127()?T('スキル選択に戻る','Back to selection'):T('戦闘に戻る','Back to battle');
  $('closeMobileInfo119').setAttribute('aria-label',T('閉じる','Close'));
  $('mobileLang119').textContent=T('English','日本語');
  $('mobileFull119').hidden=!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
@@ -5429,7 +5475,8 @@ $('mobileFull119').onclick=async()=>{
 };
 $('mobileLang119').onclick=()=>setLanguage(T('en','ja'));
 function showMobileInfo119(type){
- if(!isMobile119()||!playing||!canMove||paused||info119.open||book.open)return;
+ const selecting=rewardSelection127();
+ if((!isMobile119()&&!selecting)||!playing||(!canMove&&!selecting)||paused||info119.open||book.open||$('auto89').open)return;
  togglePause();
  if(!paused)return;
  infoOwnPause119=true;pauseMenu.close();infoType119=type;
@@ -5438,6 +5485,16 @@ function showMobileInfo119(type){
  else{infoBody119.classList.remove('mobileSkillBody125');infoBody119.removeAttribute('role');infoBody119.removeAttribute('aria-labelledby');infoBody119.replaceChildren(historyPanel)}
  mobileLabels119();info119.showModal();infoBody119.scrollTop=0;
  $('closeMobileInfo119').focus({preventScroll:true});
+}
+// Recompute on orientation/viewport changes and layout changes, so the real
+// controls stay reachable even when Safari's viewport changes.
+const refreshRewardLayout128=()=>{if(rewardSelection127())layoutReward128()};
+window.addEventListener('resize',refreshRewardLayout128);
+window.addEventListener('scroll',refreshRewardLayout128,{passive:true});
+window.visualViewport?.addEventListener('resize',refreshRewardLayout128);
+if(typeof ResizeObserver==='function'){
+ const rewardObserver128=new ResizeObserver(refreshRewardLayout128);
+ for(const el of [document.querySelector('.wrap'),$('boardArea119'),$('mobileTools119'),$('pauseBtn'),side])rewardObserver128.observe(el);
 }
 $('mobileSkills119').onclick=()=>showMobileInfo119('skills');
 $('mobileLog119').onclick=()=>showMobileInfo119('log');
@@ -5449,7 +5506,7 @@ info119.addEventListener('close',()=>{
  infoBody119.removeAttribute('role');infoBody119.removeAttribute('aria-labelledby');
  infoBody119.replaceChildren();
  infoType119='';arrange();
- if(infoOwnPause119&&playing&&canMove&&paused)togglePause();
+ if(infoOwnPause119&&playing&&(canMove||rewardSelection127())&&paused)togglePause();
  infoOwnPause119=false
 });
 // Cancel page-level panning only on the mobile battle surface, never in dialogs.
