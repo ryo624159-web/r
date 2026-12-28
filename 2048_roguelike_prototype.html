@@ -1043,7 +1043,7 @@ sloth:['もう少しだけ……','Five More Minutes','失ったHPの割合の�
 
 sacrifice:['さらなる生贄はあなたを不死にする','A further sacrifice grants immortality.','致死ダメージ時に基礎攻撃力が2倍。手詰まり時はこのカードを消費し、盤面・ウロボロスを初期化して復活。','Lethal damage doubles your Base ATK. If you run out of moves, spend this card to revive and reset the board and Ouroboros.'],
 berserker:['痛みが闘争心を掻き立てる','Pain fuels the fight.','受けたダメージを基礎攻撃力に加算。HP75%以下時の与ダメージが3倍に。','Add the damage you take to Base ATK. At 75% HP or less, deal 3× damage.'],
-chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数とコンボ上昇量が合体数と同じになる。','Gain one extra attack and one combo count for each pair you merge.'],
+chainCannon:['連鎖、連鎖、連鎖','Chain, chain, chain.','追加攻撃の回数は通常合体数と同じ。合体1回につき、1コンボあたりの倍率上昇量を永続的に+1（自動合体も含む）。','Gain one extra attack per normal merge. Permanently add +1 to multiplier gain per combo for every merged pair, including automatic merges.'],
 overreaction:['破壊的反応を観測','Destructive reaction detected.','発動時の与ダメージが10倍になり、基礎攻撃力も2倍になる。','When triggered, double Base ATK and deal 10× damage.'],
 multiplication:['世界を数字で埋め尽くせ','Fill the world with numbers.','増殖前に最小値のタイルをすべて2倍にする。','Double all your lowest tiles before copying them.'],
 dependence:['もっと……もっと！','More… more!','発動時に基礎攻撃力がさらに1%上昇。コンボ受付時間の減少量が半減。','Gain an extra 1% Base ATK each time this skill activates. Halve the combo timer penalty.'],
@@ -1861,6 +1861,7 @@ let board=[],playerHp=initialHp,maxHp=initialHp,floor=1,score=0,enemy=null,baseA
 let skills={regen:0,maxHp:0,comboTime:0,baseUp:0,comboUp:0,sacrifice:false,magician:false,ouroboros:false,mushroom:false,devil:false,chaos:false,weakling:false,berserker:false,chainCannon:false,overreaction:false,multiplication:false,dependence:false,embryo:false,blessing:false,backwater:false,emperor:false,grudge:false,hunger:false,mummy:false,greed:false,lust:false,accumulation:0,alchemist:0,reversal:0,gluttony:0,reaper:0,gambler:0,bomb:0,anger:0,pride:0};
 
 let hpWithoutVitality=initialHp,levelBaseUpFactor=1,frozenRemaining=0,angerComboMode=false;
+let chainComboBonus147=0; // Permanent within the current run, even after card loss or Anger.
 let prideActive=false,prideVisual=false,prideRow=-1,prideCol=-1,healAnim94=null,prideReleaseJob111=0;
 let currentLang='ja';
 
@@ -1906,8 +1907,8 @@ const LANG={
     '生命力強化':['Vitality','Increase your max HP.'],
     'コンボ延長':['Combo Extension','Greatly extend your combo timer.'],
     '基礎強化':['Base Attack Up','Increases Base ATK.'],
-    'コンボ強化':['Combo Up','Each combo step adds an extra 0.03 to your multiplier.'],
-    '憤怒':['Anger','Multiply Base ATK by half your current combo multiplier. Reset your combo count, multiplier and timer.']
+    'コンボ強化':['Combo Up','Each combo step adds an extra 0.10 to your multiplier per level.'],
+    '憤怒':['Anger','Multiply Base ATK by half your current combo multiplier. Reset your combo count, multiplier and timer. Base gain per combo becomes +0.03; permanent Chain Cannon gains remain.']
   },
   enemies:{
     'ゴブリン':'Goblin','スライム':'Slime','オーガ':'Ogre','ゴーレム':'Golem','魔術師':'Mage','ハンター':'Hunter'
@@ -2038,8 +2039,8 @@ const defs=[
 ['生命力強化','最大HPを増加させる','maxHp','level'],
 ['コンボ延長','コンボ受付時間大幅増加','comboTime','level'],
 ['基礎強化','基礎攻撃力を上昇させます','baseUp','level'],
-['コンボ強化','コンボ倍率の上昇量+0.03。','comboUp','level'],
-['憤怒','現在のコンボ倍率の半分を基礎攻撃力に掛ける。コンボ受付時間・コンボ倍率・コンボ数を初期値に戻す。','anger','repeat']
+['コンボ強化','コンボ倍率の上昇量+0.10。','comboUp','level'],
+['憤怒','現在のコンボ倍率の半分を基礎攻撃力に掛ける。コンボ受付時間・コンボ倍率・コンボ数をリセット。1コンボあたりの基礎倍率上昇量は+0.03になる（連鎖砲の永続加算は維持）。','anger','repeat']
 ];
 
 function $(x){return document.getElementById(x)}
@@ -4388,8 +4389,11 @@ function timeLimit(){
   return Math.max(0.01,t)
 }
 
+function comboGain147(){
+  return (angerComboMode ? .03 : .08)+skills.comboUp*.1+chainComboBonus147;
+}
 function mult(){
-  let comboGain=angerComboMode?.03:(.08+skills.comboUp*.03);
+  let comboGain=comboGain147();
   let m=(1+Math.max(0,combo-1)*comboGain+heroBonus)*greedMultiplier;
   if(skills.magician)m*=2;
   return m
@@ -4762,6 +4766,7 @@ async function move(dir,auto90=false){
   const autoMerged=up('mummy') && autoPair();
   if(playing&&(g.length||autoMerged))award89('merge');
   const pairs=g.length+(autoMerged?1:0);
+  if(up('chainCannon')&&pairs)chainComboBonus147+=pairs;
   if(pairs>=8)got90(21);
   countPairs90(pairs);
   if(autoMerged&&++run90.autoPairs>=100)got90(75);
@@ -4788,8 +4793,8 @@ async function move(dir,auto90=false){
 
   if(g.length){
     if(skills.embryo)embryoTimeBonus+=50;
-    // Both Embryo and enhanced Chain Cannon use the same merge-count combo rule.
-    combo+=(skills.embryo||up('chainCannon'))?g.length:1;
+    // Only Embryo changes combo count; enhanced Chain Cannon increases the multiplier slope.
+    combo+=skills.embryo?g.length:1;
     if(skills.embryo&&up('embryo'))merges.forEach(t=>ascend(t.i,t.v));
     deadline=Date.now()+timeLimit();
     frozenRemaining=0;
@@ -5679,6 +5684,7 @@ pauseMenu.addEventListener('cancel',e=>{e.preventDefault();togglePause()});
 function start(){
   if(playing||first89)return;
   floorRecordNotified142=false;
+  chainComboBonus147=0;
   playing=true;document.body.classList.add('playing119');easyRun=prefs89.easy;
   refresh89();
   if(recordsEnabled121()){journal.plays++;beginRun109();noteEnemy();sample();changed(true)}
@@ -5804,7 +5810,7 @@ function mobileSkillStatus125(id){
   case 'sloth':return enhanced?T('サボり確率 ','Skip chance ')+val(napChance93()*100)+'%':T('合体なしのターンに回復 ','Heal on no-merge turns ')+val(activeIndices().reduce((sum,i)=>sum+board[i],0));
   case 'sacrifice':return T('致死ダメージから復活','Revive from lethal damage');
   case 'berserker':return T('HP75%以下の与ダメージ ','Damage at HP ≤75% ')+multiplier(enhanced?3:2)+(playerHp<=maxHp*.75?T(' · 発動中',' · Active'):'');
-  case 'chainCannon':return enhanced?T('追加攻撃回数・コンボ上昇量＝合体数','Extra hits and combo gain = merges'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
+  case 'chainCannon':return enhanced?T('永続倍率上昇量 +','Permanent gain per combo +')+val(chainComboBonus147)+T(' · 追加攻撃＝通常合体数',' · Extra hits = normal merges'):T('3・5合体で追加攻撃','Extra hits at 3 / 5 merges');
   case 'overreaction':return T('条件達成時の与ダメージ ','Damage when triggered ')+multiplier(enhanced?10:3)+(enhanced?T(' · 基礎攻撃力 ×2',' · Base ATK ×2'):'');
   case 'multiplication':return T('スキル選択後に最大3枚生成','Spawn up to 3 tiles after selection');
   case 'dependence':return enhanced?T('コンボ中の合体攻撃時 +6・さらに ×1.01','On combo merge attacks: +6, then ×1.01'):T('コンボ中の合体攻撃時 基礎攻撃力 +6','On combo merge attacks: Base ATK +6');
@@ -5825,13 +5831,13 @@ function mobileSkillStatus125(id){
   case 'maxHp':return T('現在の最大HP ','Current max HP ')+val(maxHp);
   case 'comboTime':return T('受付時間の基本加算 +','Base combo time bonus +')+val(n*.3)+'s';
   case 'baseUp':return T('現在の基礎攻撃力 ','Current Base ATK ')+fmtAtk123(baseAttack);
-  case 'comboUp':return T('コンボごとの倍率加算 +','Multiplier gain per combo +')+val(angerComboMode?.03:.08+n*.03);
+  case 'comboUp':return T('コンボごとの倍率加算 +','Multiplier gain per combo +')+val(comboGain147());
   case 'magician':return owned(id)?T('コンボ倍率 ×2 · 受付時間 ×0.4','Combo multiplier ×2 · Timer ×0.4'):T('効果終了','Effect ended');
   case 'ouroboros':return T('現在の最小生成値 ','Current minimum spawn ')+val(minimumSpawn116());
   case 'chaos':return skills.chaos?T('発動中 · 消滅1枚 / 生成最大2枚','Active · Remove 1 / Spawn up to 2'):T('効果終了','Effect ended');
   case 'pride':return prideActive?T('発動中 · 3×3盤面','Active · 3×3 board'):T('効果終了','Effect ended');
   case 'reaper':return T('敵攻撃力 ','Enemy ATK ')+multiplier(2**n)+T(' · 基準HP ',' · Base HP ')+multiplier(2**-n);
-  case 'anger':return angerComboMode?T('コンボ倍率上昇量 +0.03','Combo multiplier gain +0.03'):T('効果適用済み','Applied');
+  case 'anger':return angerComboMode?T('基礎倍率上昇量 +0.03 · 現在 +','Base gain per combo +0.03 · Current +')+val(comboGain147()):T('効果適用済み','Applied');
   default:return T('取得時に効果適用済み','Applied on acquisition');
  }
 }
