@@ -105,7 +105,7 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
 .slothFx132{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden;contain:layout paint;user-select:none}
 .slothFx132 .slothOrigin132{position:absolute;left:var(--sx);top:var(--sy);width:0;height:0}
 .slothFx132 .slothSleep132,.slothFx132 .slothAmount132{position:absolute;left:0;top:0;display:block;white-space:nowrap;font-weight:950;line-height:1;text-align:center;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
-.slothFx132 .slothSleep132{font-style:italic;font-size:clamp(28px,8vw,46px);color:#f7ecff;text-shadow:0 2px 3px #33214b,0 0 7px #a37ce9,0 0 15px #9c65ff;animation:slothSleep132 .58s ease-out both}
+.slothFx132 .slothSleep132{font-style:italic;font-size:56px;color:#f7ecff;text-shadow:0 2px 3px #33214b,0 0 7px #a37ce9,0 0 15px #9c65ff;animation:slothSleep132 .58s ease-out both}
 .slothFx132 .slothAmount132{font-size:clamp(24px,7vw,39px);color:#a6ffce;text-shadow:0 2px 3px #073a29,0 0 6px #2ee78b,0 0 16px #20ce7999;animation:slothHeal132 .58s linear both}
 @keyframes slothSleep132{
   0%{opacity:.8;transform:translate(-50%,-50%) scale(.8)}
@@ -119,7 +119,7 @@ h1{text-align:center;margin:0 0 10px;font-size:30px}
   100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.22)}
 }
 @media(prefers-reduced-motion:reduce){
-  .slothFx132 .slothSleep132{animation:none;transform:translate(-50%,-110%);font-size:clamp(20px,5vw,28px)}
+  .slothFx132 .slothSleep132{animation:none;transform:translate(-50%,-110%);font-size:56px}
   .slothFx132 .slothAmount132{animation:none;transform:translate(-50%,20%);font-size:clamp(20px,5vw,28px)}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -362,27 +362,36 @@ body.intro89 .wrap,body.intro89 #langBtn,body.intro89 #start .modal>:not(#startB
 body.intro89 #start{background:radial-gradient(ellipse at center,#202c3a,#0d1117 72%)}
 body.intro89 #start .modal{border:0;background:transparent;padding:18px;width:min(360px,92vw);box-shadow:none}
 body.intro89 #startBtn{margin:0;min-height:58px;letter-spacing:.05em;font-size:18px;background:linear-gradient(#ffda83,#f2ad3b);box-shadow:0 4px 0 #91611d,0 8px 32px #ffc25020}
-#notice89{position:fixed;z-index:100001;top:max(52px,env(safe-area-inset-top));left:12px;width:max-content;max-width:min(310px,85vw);padding:12px 20px 12px 15px;background:linear-gradient(110deg,#352b1e,#131b27 80%);border:1px solid #bd904a;border-left:4px solid #ffcb61;border-radius:12px;box-shadow:0 5px 24px #0007;pointer-events:none;text-align:left;color:#fff}
+:root{
+ --achievementGoldFill137:linear-gradient(110deg,#352b1e,#131b27 80%);
+ --achievementGoldEdge137:#bd904a;--achievementGoldAccent137:#ffcb61;--achievementGoldText137:#ffd079;--achievementGoldSub137:#ffedcb;
+ --achievementHiddenFill137:linear-gradient(110deg,#392546,#171a2c 80%);
+ --achievementHiddenEdge137:#9e78cc;--achievementHiddenAccent137:#c4a0ff;--achievementHiddenText137:#d6baff;--achievementHiddenSub137:#eadbff;
+ --achievementTrueFill137:linear-gradient(110deg,#292039,#141c2e 78%);
+ --achievementTrueEdge137:linear-gradient(115deg,#ff8fa8,#ffd379 22%,#a9efb1 43%,#8adfff 62%,#bd9aff 83%,#ff8fa8);
+ --achievementTrueText137:#ffdaed;--achievementTrueSub137:#eae5ff
+}
+#notice89{position:fixed;z-index:100001;top:max(52px,env(safe-area-inset-top));left:12px;width:max-content;max-width:min(310px,85vw);padding:12px 20px 12px 15px;background:var(--achievementGoldFill137);border:1px solid var(--achievementGoldEdge137);border-left:4px solid var(--achievementGoldAccent137);border-radius:12px;box-shadow:0 5px 24px #0007;pointer-events:none;text-align:left;color:#fff}
 #notice89 small,#notice89 strong,#notice89 span{display:block}
-#notice89 small{letter-spacing:.12em;color:#ffd079;font-weight:800;font-size:11px}
+#notice89 small{letter-spacing:.12em;color:var(--achievementGoldText137);font-weight:800;font-size:11px}
 #notice89 strong{font-size:17px;margin:3px 0}
-#notice89 span{font-size:12px;color:#ffedcb}
+#notice89 span{font-size:12px;color:var(--achievementGoldSub137)}
 /* Achievement notification tier: regular and skill-unlock retain the original gold. */
 #notice89[data-achievement-tier="hidden"]{
- background:linear-gradient(110deg,#392546,#171a2c 80%);
- border-color:#9e78cc;border-left-color:#c4a0ff;
+ background:var(--achievementHiddenFill137);
+ border-color:var(--achievementHiddenEdge137);border-left-color:var(--achievementHiddenAccent137);
  box-shadow:0 5px 24px #0007,0 0 16px #a479db30;
 }
-#notice89[data-achievement-tier="hidden"] small{color:#d6baff}
-#notice89[data-achievement-tier="hidden"] span{color:#eadbff}
+#notice89[data-achievement-tier="hidden"] small{color:var(--achievementHiddenText137)}
+#notice89[data-achievement-tier="hidden"] span{color:var(--achievementHiddenSub137)}
 #notice89[data-achievement-tier="true-hidden"]{
- background:linear-gradient(110deg,#292039,#141c2e 78%) padding-box,
-  linear-gradient(115deg,#ff8fa8,#ffd379 22%,#a9efb1 43%,#8adfff 62%,#bd9aff 83%,#ff8fa8) border-box;
+ background:var(--achievementTrueFill137) padding-box,
+  var(--achievementTrueEdge137) border-box;
  border-color:transparent;
  box-shadow:0 5px 24px #0009,0 0 20px #b495ff48;
 }
-#notice89[data-achievement-tier="true-hidden"] small{color:#ffdaed}
-#notice89[data-achievement-tier="true-hidden"] span{color:#eae5ff}
+#notice89[data-achievement-tier="true-hidden"] small{color:var(--achievementTrueText137)}
+#notice89[data-achievement-tier="true-hidden"] span{color:var(--achievementTrueSub137)}
 #notice89[data-achievement-tier="record"]{
  background:linear-gradient(110deg,#163c50,#131b27 80%);
  border-color:#519fbe;border-left-color:#83e2ff;box-shadow:0 5px 24px #0007,0 0 16px #51c9f030;
@@ -598,6 +607,46 @@ body.luckGold .comboReadout{
 .atlasDetail .detailProgress b{display:block;color:#a8d6f0;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .atlasDetail progress{display:block;width:100%;height:7px;margin-top:6px;accent-color:#82b4d1}
 .atlasDetail .detailReward{border-top:1px solid #364656;padding-top:8px;color:#f5cd80!important}
+
+/* Completed achievement cards and details share the exact notification tier palette.
+   Locked nodes retain their original discovery/visibility styling. */
+#archive .atlasNode.done[data-achievement-tier="normal"],#archive .atlasDetail[data-achievement-tier="normal"]{
+ --tierFill137:var(--achievementGoldFill137);--tierEdge137:var(--achievementGoldEdge137);
+ --tierInk137:var(--achievementGoldText137);--tierSub137:var(--achievementGoldSub137);
+ --tierBadge137:#41351f;--tierIcon137:#29231a;--tierGlow137:#ffcb6166
+}
+#archive .atlasNode.done[data-achievement-tier="hidden"],#archive .atlasDetail[data-achievement-tier="hidden"]{
+ --tierFill137:var(--achievementHiddenFill137);--tierEdge137:var(--achievementHiddenEdge137);
+ --tierInk137:var(--achievementHiddenText137);--tierSub137:var(--achievementHiddenSub137);
+ --tierBadge137:#3c2c50;--tierIcon137:#251d35;--tierGlow137:#c4a0ff66
+}
+#archive .atlasNode.done[data-achievement-tier="true-hidden"],#archive .atlasDetail[data-achievement-tier="true-hidden"]{
+ --tierFill137:var(--achievementTrueFill137);--tierEdge137:transparent;
+ --tierInk137:var(--achievementTrueText137);--tierSub137:var(--achievementTrueSub137);
+ --tierBadge137:#392b48;--tierIcon137:#211c33;--tierGlow137:#b495ff70
+}
+#archive .atlasNode.done[data-achievement-tier],#archive .atlasDetail[data-achievement-tier]{
+ background:var(--tierFill137);border:2px solid var(--tierEdge137);
+ box-shadow:0 3px 7px #0004,0 0 9px var(--tierGlow137)
+}
+#archive .atlasNode.done[data-achievement-tier="true-hidden"],#archive .atlasDetail[data-achievement-tier="true-hidden"]{
+ background:var(--achievementTrueFill137) padding-box,var(--achievementTrueEdge137) border-box;
+ border-color:transparent
+}
+#archive .atlasNode.done[data-achievement-tier]{color:var(--tierInk137)}
+#archive .atlasNode.done[data-achievement-tier] .nodeIcon{color:var(--tierInk137);background:var(--tierIcon137)}
+#archive .atlasNode.done[data-achievement-tier] .nodeCopy small{color:var(--tierSub137)}
+#archive .atlasDetail[data-achievement-tier] h3{color:var(--tierInk137)}
+#archive .atlasDetail[data-achievement-tier] .detailCategory{color:var(--tierSub137)}
+#archive .atlasDetail[data-achievement-tier] .detailStatus.done{background:var(--tierBadge137);color:var(--tierSub137)}
+#archive .atlasDetail[data-achievement-tier] .detailReward{color:var(--tierInk137)!important}
+#archive .atlasNode.done[data-achievement-tier]:hover,#archive .atlasNode.done[data-achievement-tier]:focus-visible{box-shadow:0 3px 7px #0004,0 0 15px 2px var(--tierGlow137);border-color:var(--tierEdge137)}
+#archive .atlasNode.done[data-achievement-tier].fresh{animation:atlasTierGlow137 1.35s ease-out both}
+@keyframes atlasTierGlow137{
+ 0%,25%{box-shadow:0 0 22px 6px var(--tierGlow137)}
+ 100%{box-shadow:0 3px 7px #0004,0 0 9px var(--tierGlow137)}
+}
+
 .atlasHint{position:absolute;bottom:8px;left:8px;pointer-events:none;border-radius:5px;background:#111b27e8;color:#9aabba;font-size:10px;padding:4px 6px;max-width:calc(100% - 16px)}
 @keyframes atlasNodeGlow{0%,25%{box-shadow:0 0 24px 7px #f6cf76aa;border-color:#fff2c9}100%{box-shadow:0 3px 7px #0004}}
 @keyframes atlasPathGlow{0%{stroke:#f6d78f;opacity:.3;stroke-width:5}60%{stroke:#ffedc2;opacity:1;stroke-width:4}100%{stroke-width:2.5}}
@@ -2885,8 +2934,24 @@ function atlasProgress108(n){
  if(live[id])return [...live[id],T('今回のプレイ','This run')];
  return null;
 }
-function atlasDetailHTML108(){
- const n=atlasTrees108[atlasTree108].find(n=>n.id===atlasSelect108&&atlasVisible108(n));
+function atlasSelected137(){
+ return atlasTrees108[atlasTree108].find(n=>n.id===atlasSelect108&&atlasVisible108(n));
+}
+function atlasTier137(n){
+ if(!n||!atlasEarned108(n.id))return '';
+ return achievementNoticeTier114(atlasGoal108.get(n.id));
+}
+function atlasTierAttr137(n){
+ const tier=atlasTier137(n);
+ return tier?' data-achievement-tier="'+tier+'"':'';
+}
+function atlasRefreshDetail137(){
+ const el=$('atlasDetail108');if(!el)return;
+ const n=atlasSelected137(),tier=atlasTier137(n);
+ if(tier)el.dataset.achievementTier=tier;else delete el.dataset.achievementTier;
+ el.innerHTML=atlasDetailHTML108(n);
+}
+function atlasDetailHTML108(n=atlasSelected137()){
  if(!n)return '<p>'+T('実績を選択すると詳細を確認できます。','Select an achievement to see details.')+'</p>';
  const g=atlasGoal108.get(n.id),state=atlasStatus108(n),secret=state==='secret',p=atlasProgress108(n);
  const status={done:T('達成済み','Completed'),next:T('次の目標','Next goal'),later:T('未達成','Incomplete'),secret:T('隠し実績','Hidden achievement')};
@@ -2908,7 +2973,7 @@ function achievementHTML(){
  const next=atlasTrees108[atlasTree108].some(n=>!n.ref&&atlasVisible108(n)&&!atlasEarned108(n.id)&&atlasPrereq108(n));
  return '<div class="atlasSummary"><span>'+T('実績達成','Completed')+'</span><progress max="'+Math.max(1,n)+'" value="'+done+'"></progress><strong>'+done+' / '+n+' · '+Math.round(done/Math.max(1,n)*100)+'%</strong></div><nav class="atlasTabs" aria-label="'+T('実績ツリー','Achievement trees')+'">'+tabs+'</nav><div class="atlasTools"><button data-atlas-zoom="-1" aria-label="'+T('縮小','Zoom out')+'">−</button><span class="atlasZoom" id="atlasZoom108">100%</span><button data-atlas-zoom="1" aria-label="'+T('拡大','Zoom in')+'">＋</button><button data-atlas-reset>'+T('初期位置','Reset view')+'</button><button data-atlas-next '+(next?'':'disabled')+'>'+T('次の目標','Next goal')+'</button><button class="atlasFullscreenButton109" data-atlas-full aria-pressed="'+atlasFull109+'">'+(atlasFull109?T('全画面解除','Exit full view'):T('全画面','Full view'))+'</button>'+(atlasFull109?'<button data-atlas-details>'+ (atlasDetailOpen109?T('詳細を隠す','Hide details'):T('詳細を表示','Show details'))+'</button>':'')+'<button class="atlasNew" data-atlas-new '+(recent?'':'disabled')+'>'+T('新着','New')+(recent?' '+recent:'')+'</button></div>'+
  (atlasTree108===4?'<div class="atlasJump"><button data-atlas-jump="a164">'+T('カード所持','Card mastery')+'</button><button data-atlas-jump="a163">'+T('使い切り','One-time mastery')+'</button><button data-atlas-jump="a92">'+T('複合','Combinations')+'</button></div>':'')+
- '<div class="atlasMain"><div class="atlasView" id="atlasView108" tabindex="0" aria-label="'+T('実績ツリー。ドラッグまたは矢印キーで移動、ホイールで拡大縮小','Achievement tree. Drag or arrow keys to pan; wheel to zoom')+'"><div class="atlasWorld" id="atlasWorld108"></div><div class="atlasHint">'+T('1本指で移動 / 2本指で拡大縮小','Drag to pan / pinch or wheel')+'</div></div><aside class="atlasDetail" id="atlasDetail108" aria-live="polite" '+(atlasFull109&&!atlasDetailOpen109?'hidden':'')+'>'+atlasDetailHTML108()+'</aside></div>';
+ '<div class="atlasMain"><div class="atlasView" id="atlasView108" tabindex="0" aria-label="'+T('実績ツリー。ドラッグまたは矢印キーで移動、ホイールで拡大縮小','Achievement tree. Drag or arrow keys to pan; wheel to zoom')+'"><div class="atlasWorld" id="atlasWorld108"></div><div class="atlasHint">'+T('1本指で移動 / 2本指で拡大縮小','Drag to pan / pinch or wheel')+'</div></div><aside class="atlasDetail" id="atlasDetail108" aria-live="polite"'+atlasTierAttr137(atlasSelected137())+' '+(atlasFull109&&!atlasDetailOpen109?'hidden':'')+'>'+atlasDetailHTML108()+'</aside></div>';
 }
 function atlasRenderWorld108(){
  const world=$('atlasWorld108');if(!world)return;
@@ -2918,7 +2983,7 @@ function atlasRenderWorld108(){
  world.style.width=width+'px';world.style.height=height+'px';world.dataset.w=width;world.dataset.h=height;
  const badges=visible.map(n=>{
    const state=atlasStatus108(n),fresh=atlasFresh108===n.id,opened=!!atlasFresh108&&n.parents.includes(atlasFresh108)&&atlasPrereq108(n)&&state!=='done';
-   return '<button class="atlasNode '+state+(fresh?' fresh':opened?' freshNext':'')+'" data-atlas-node="'+n.id+'" aria-current="'+(atlasSelect108===n.id)+'" style="left:'+n.x+'px;top:'+n.y+'px" aria-label="'+atlasEsc108(atlasName108(n)+' '+atlasSub108(n))+'"><span class="nodeIcon" aria-hidden="true">'+atlasEsc108(atlasIcon108(n,atlasTree108))+'</span><span class="nodeCopy"><b>'+atlasEsc108(atlasName108(n))+'</b><small>'+atlasEsc108(atlasSub108(n))+'</small></span></button>';
+   return '<button class="atlasNode '+state+(fresh?' fresh':opened?' freshNext':'')+'" data-atlas-node="'+n.id+'"'+atlasTierAttr137(n)+' aria-current="'+(atlasSelect108===n.id)+'" style="left:'+n.x+'px;top:'+n.y+'px" aria-label="'+atlasEsc108(atlasName108(n)+' '+atlasSub108(n))+'"><span class="nodeIcon" aria-hidden="true">'+atlasEsc108(atlasIcon108(n,atlasTree108))+'</span><span class="nodeCopy"><b>'+atlasEsc108(atlasName108(n))+'</b><small>'+atlasEsc108(atlasSub108(n))+'</small></span></button>';
  }).join('');
  let lines='';
  for(const n of visible)for(const p of n.parents){
@@ -2935,7 +3000,7 @@ function atlasRenderWorld108(){
    lines+='<path class="atlasLine '+state+'" d="'+d+'"/>';
  }
  world.innerHTML='<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'+lines+'</svg>'+atlasLabels108[atlasTree108].map(([x,y,j,e])=>'<span class="atlasLane" style="left:'+x+'px;top:'+y+'px">'+T(j,e)+'</span>').join('')+badges;
- $('atlasDetail108').innerHTML=atlasDetailHTML108();
+ atlasRefreshDetail137();
  atlasApply108();
 }
 function atlasCurrent108(){
@@ -2960,7 +3025,7 @@ function atlasFocus108(id,center=true){
  const v=$('atlasView108'),n=atlasTrees108[atlasTree108].find(n=>n.id===String(id)&&atlasVisible108(n));if(!v||!n)return false;
  atlasSelect108=n.id;atlasCurrent108().selected=n.id;
  for(const b of v.querySelectorAll('[data-atlas-node]'))b.setAttribute('aria-current',String(b.dataset.atlasNode===n.id));
- $('atlasDetail108').innerHTML=atlasDetailHTML108();
+ atlasRefreshDetail137();
  if(center){const s=atlasCurrent108();s.x=v.clientWidth/2-(n.x+71)*s.z;s.y=v.clientHeight/2-(n.y+37)*s.z;atlasApply108()}
  return true;
 }
@@ -4525,7 +4590,7 @@ function comboVisual(c){
 function bubble(n,type='enemy',explosive=false){
   let p=type==='player'?$('playerDamageStage'):$('damageStage'),d=document.createElement('div');
   d.className='dmg '+(type==='player'?'pdmg':'');
-  d.textContent='-'+fmtDamage(n);
+  d.textContent=(type==='player'?'-':'')+fmtDamage(n);
   if(explosive)d.classList.add('blast');
   p.appendChild(d);
   setTimeout(()=>d.remove(),1100)
