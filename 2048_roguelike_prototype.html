@@ -802,65 +802,75 @@ body:has(#archive[open]){overflow:hidden}
 .mobileSkillDetail125 strong{color:#ffadb5}
 .mobileSkillEmpty125{text-align:center;color:#a9b7c9;padding:34px 8px;font-size:14px}
 #mobileSkillTabs125 button:focus-visible,.mobileSkillCard125 summary:focus-visible{outline:2px solid #c0e0ff;outline-offset:-3px}
-html.mobile119:not(.touring),html.mobile119:not(.touring) body{height:100%;overflow:hidden;overscroll-behavior:none}
-html.mobile119:not(.touring) .wrap{
+html.mobile119,html.mobile119 body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.mobile119 .wrap{
  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(100%,520px);height:100vh;height:100dvh;
  min-height:0;max-height:none;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
  display:flex;flex-direction:column;gap:5px;overflow:hidden;touch-action:none;overscroll-behavior:none;isolation:isolate
 }
-html.mobile119:not(.touring) .wrap>h1,html.mobile119:not(.touring) .wrap>.help,html.mobile119:not(.touring) .wrap>.restart,html.mobile119:not(.touring) .wrap>.skills,html.mobile119:not(.touring) .wrap>#side{display:none!important}
-html.mobile119:not(.touring) body.playing119 #langBtn{display:none}
-html.mobile119:not(.touring) .wrap #mode89{display:none!important}
-/* v123: the mobile header is a single, unboxed readout, separate from the cards.
-   The existing desktop/tutorial stat cards and skill-driven effects remain intact. */
-html.mobile119:not(.touring) .wrap>.stats{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:44px;margin:0;padding-right:52px;gap:6px;container-type:inline-size}
-html.mobile119:not(.touring) .wrap>.stats .card:nth-child(3){display:none}
-html.mobile119:not(.touring) .wrap>.stats .card{background:transparent;border:0;padding:0;min-height:0;line-height:1}
-html.mobile119:not(.touring) .wrap>.stats .card:first-child{display:flex;align-items:center;flex:0 0 auto;text-align:left;white-space:nowrap}
-html.mobile119:not(.touring) .wrap>.stats .card:first-child .label{display:none}
-html.mobile119:not(.touring) #floor{font-size:clamp(22px,6.4vw,32px);font-size:clamp(21px,8cqw,32px);font-weight:650;letter-spacing:-.03em;color:#fff;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-html.mobile119:not(.touring) #floor::after{content:' F';font:inherit}
-html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2){display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;min-width:0;margin-left:auto;gap:clamp(4px,1.8vw,9px);gap:clamp(4px,2.4cqw,9px);text-align:right;white-space:nowrap}
-html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2) .label{font-size:clamp(10px,3.15vw,15px);font-size:clamp(10px,4.1cqw,15px);font-weight:500;letter-spacing:0}
-html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2):not(.grudgeMist) .label{color:#aeb2bb}
-html.mobile119:not(.touring) #atk{font-size:clamp(16px,5.1vw,25px);font-size:clamp(16px,6.9cqw,25px);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
-html.mobile119:not(.touring) .wrap>.stats .card:nth-child(2):not(.grudgeMist) #atk{color:#ffd07e}
-html.mobile119:not(.touring) #pauseBtn{display:grid;place-items:center;position:absolute;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;padding:0;font-size:0;z-index:10;background:#25364b;border:0;border-radius:11px;color:#fff}
-html.mobile119:not(.touring) #pauseBtn::before{content:'Ⅱ';display:grid;place-items:center;width:21px;height:21px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-weight:900;line-height:1}
+html.mobile119 .wrap>h1,html.mobile119 .wrap>.help,html.mobile119 .wrap>.restart,html.mobile119 .wrap>.skills,html.mobile119 .wrap>#side{display:none!important}
+html.mobile119 body.playing119 #langBtn{display:none}
+html.mobile119 .wrap #mode89{display:none!important}
+/* The mobile header is shared by actual battle and its guided tutorial. */
+html.mobile119 .wrap>.stats{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:44px;margin:0;padding-right:52px;gap:6px;container-type:inline-size}
+html.mobile119 .wrap>.stats .card:nth-child(3){display:none}
+html.mobile119 .wrap>.stats .card{background:transparent;border:0;padding:0;min-height:0;line-height:1}
+html.mobile119 .wrap>.stats .card:first-child{display:flex;align-items:center;flex:0 0 auto;text-align:left;white-space:nowrap}
+html.mobile119 .wrap>.stats .card:first-child .label{display:none}
+html.mobile119 #floor{font-size:clamp(22px,6.4vw,32px);font-size:clamp(21px,8cqw,32px);font-weight:650;letter-spacing:-.03em;color:#fff;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.mobile119 #floor::after{content:' F';font:inherit}
+html.mobile119 .wrap>.stats .card:nth-child(2){display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;min-width:0;margin-left:auto;gap:clamp(4px,1.8vw,9px);gap:clamp(4px,2.4cqw,9px);text-align:right;white-space:nowrap}
+html.mobile119 .wrap>.stats .card:nth-child(2) .label{font-size:clamp(10px,3.15vw,15px);font-size:clamp(10px,4.1cqw,15px);font-weight:500;letter-spacing:0}
+html.mobile119 .wrap>.stats .card:nth-child(2):not(.grudgeMist) .label{color:#aeb2bb}
+html.mobile119 #atk{font-size:clamp(16px,5.1vw,25px);font-size:clamp(16px,6.9cqw,25px);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+html.mobile119 .wrap>.stats .card:nth-child(2):not(.grudgeMist) #atk{color:#ffd07e}
+html.mobile119 #pauseBtn{display:grid;place-items:center;position:absolute;top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;padding:0;font-size:0;z-index:10;background:#25364b;border:0;border-radius:11px;color:#fff}
+html.mobile119 #pauseBtn::before{content:'Ⅱ';display:grid;place-items:center;width:21px;height:21px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-weight:900;line-height:1}
 @media(max-width:340px){
- html.mobile119:not(.touring) .wrap>.stats{gap:3px;padding-right:49px}
- html.mobile119:not(.touring) #floor{font-size:21px}
- html.mobile119:not(.touring) #atk{font-size:16px}
+ html.mobile119 .wrap>.stats{gap:3px;padding-right:49px}
+ html.mobile119 #floor{font-size:21px}
+ html.mobile119 #atk{font-size:16px}
 }
-html.mobile119:not(.touring) .wrap>.panel{flex:none;margin:0;padding:6px 8px;border-radius:11px}
-html.mobile119:not(.touring) .enemyTop,html.mobile119:not(.touring) .playerTop{font-size:clamp(12px,3.6vw,15px);gap:5px;white-space:nowrap}
-html.mobile119:not(.touring) .hpbar,html.mobile119:not(.touring) .playerHpBar{height:10px;margin-top:4px}
-html.mobile119:not(.touring) .comboHeader{font-size:clamp(11px,3.5vw,14px);gap:4px;white-space:nowrap}
-html.mobile119:not(.touring) .comboNum{font-size:20px}
-html.mobile119:not(.touring) .comboBar{height:5px;margin-top:3px}
-html.mobile119:not(.touring) #chargePower:not([hidden]){font-size:clamp(10px,3.4vw,14px);gap:1px}
-html.mobile119:not(.touring) #boardArea119{display:grid;place-items:center;flex:1 1 0;min-height:0;min-width:0;container-type:size}
-html.mobile119:not(.touring) #boardArea119 .boardShell{width:min(100%,calc(100dvh - 230px));width:min(100cqw,100cqh);aspect-ratio:1;max-height:100%;margin:0}
-html.mobile119:not(.touring) #board{width:100%;height:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));container-type:inline-size}
-html.mobile119:not(.touring) #board .tile{min-width:0;min-height:0;aspect-ratio:1;font-size:clamp(14px,8cqw,42px)}
-html.mobile119:not(.touring) #board .tile.tileLarge126{font-size:clamp(12.25px,7cqw,36.75px)}
-html.mobile119:not(.touring) .wrap>#log{display:block;flex:none;margin:0;min-height:0;height:24px;padding:3px 8px;line-height:18px;font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-html.mobile119:not(.touring) #mobileTools119{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
+html.mobile119 .wrap>.panel{flex:none;margin:0;padding:6px 8px;border-radius:11px}
+html.mobile119 .enemyTop,html.mobile119 .playerTop{font-size:clamp(12px,3.6vw,15px);gap:5px;white-space:nowrap}
+html.mobile119 .hpbar,html.mobile119 .playerHpBar{height:10px;margin-top:4px}
+html.mobile119 .comboHeader{font-size:clamp(11px,3.5vw,14px);gap:4px;white-space:nowrap}
+html.mobile119 .comboNum{font-size:20px}
+html.mobile119 .comboBar{height:5px;margin-top:3px}
+html.mobile119 #chargePower:not([hidden]){font-size:clamp(10px,3.4vw,14px);gap:1px}
+html.mobile119 #boardArea119{display:grid;place-items:center;flex:1 1 0;min-height:0;min-width:0;container-type:size}
+html.mobile119 #boardArea119 .boardShell{width:min(100%,calc(100dvh - 230px));width:min(100cqw,100cqh);aspect-ratio:1;max-height:100%;margin:0}
+html.mobile119 #board{width:100%;height:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));container-type:inline-size}
+html.mobile119 #board .tile{min-width:0;min-height:0;aspect-ratio:1;font-size:clamp(14px,8cqw,42px)}
+html.mobile119 #board .tile.tileLarge126{font-size:clamp(12.25px,7cqw,36.75px)}
+html.mobile119 .wrap>#log{display:block;flex:none;margin:0;min-height:0;height:24px;padding:3px 8px;line-height:18px;font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+html.mobile119 #mobileTools119{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
 #mobileTools119 button{min-height:44px;border-radius:10px;background:#25364b;border:1px solid #436079;color:#f3f6fb;font-weight:800;font-size:13px;padding:5px}
 html.mobile119 #mobilePause119{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
 html.mobile119 #mobilePause119>button:only-child,html.mobile119 #mobilePause119>button[hidden]+button{grid-column:1/-1}
 html.mobile119 .overlay .modal,html.mobile119 #pauseMenu,html.mobile119 #auto89{max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 html.mobile119 #debut .modal,html.mobile119 #lesson .modal{max-height:calc(100dvh - 72px)}
 @media(orientation:landscape) and (max-height:520px){
- html.mobile119:not(.touring) .wrap{width:100%;max-width:1000px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;align-items:stretch;gap:4px 12px}
- html.mobile119:not(.touring) #boardArea119{grid-column:1;grid-row:1/7}
- html.mobile119:not(.touring) .wrap>.stats{grid-column:2;grid-row:1}
- html.mobile119:not(.touring) .wrap>.enemy{grid-column:2;grid-row:2}
- html.mobile119:not(.touring) .wrap>.comboPanel{grid-column:2;grid-row:3}
- html.mobile119:not(.touring) .wrap>.playerPanel{grid-column:2;grid-row:4}
- html.mobile119:not(.touring) .wrap>#log{grid-column:2;grid-row:5;align-self:start}
- html.mobile119:not(.touring) #mobileTools119{grid-column:2;grid-row:6}
+ html.mobile119 .wrap{width:100%;max-width:1000px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;align-items:stretch;gap:4px 12px}
+ html.mobile119 #boardArea119{grid-column:1;grid-row:1/7}
+ html.mobile119 .wrap>.stats{grid-column:2;grid-row:1}
+ html.mobile119 .wrap>.enemy{grid-column:2;grid-row:2}
+ html.mobile119 .wrap>.comboPanel{grid-column:2;grid-row:3}
+ html.mobile119 .wrap>.playerPanel{grid-column:2;grid-row:4}
+ html.mobile119 .wrap>#log{grid-column:2;grid-row:5;align-self:start}
+ html.mobile119 #mobileTools119{grid-column:2;grid-row:6}
 }
+
+/* v142: long Base ATK readouts overflow without changing the board or header size. */
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;overflow:visible}
+.stats .card{min-width:0;position:relative;overflow:visible}
+.stats .card:nth-child(2){z-index:1}
+.stats .card:first-child,.stats .card:nth-child(3){z-index:2}
+#atk{white-space:nowrap;overflow:visible;text-overflow:clip;min-width:0;font-variant-numeric:tabular-nums}
+html.mobile119 .wrap>.stats .card:first-child{z-index:3;background:#0d1117;box-shadow:0 0 0 3px #0d1117}
+html.mobile119 .wrap>.stats .card:nth-child(2){min-width:0;overflow:visible;justify-content:flex-end}
+html.mobile119 .wrap>.stats .card:nth-child(2) .label,html.mobile119 #atk{flex:0 0 auto;white-space:nowrap}
+html.mobile119 #atk{min-width:max-content}
 </style>
 </head>
 <body>
@@ -1225,9 +1235,9 @@ function rescue(){
  setLog('生贄を捧げ、あなたは生き返った。','Your sacrifice brings you back to life.');
  return true;
 }
-function spawnDue(){
+function spawnDue(chaos=!!skills.chaos){
  // Chaos always gets its two spawn attempts, even with Mummy and Extraction.
- return !skills.extraction||skills.chaos||spawnCount%2===0
+ return !skills.extraction||chaos||spawnCount%2===0
 }
 function prime(){
  armed=up('extraction')&&spawnDue();
@@ -1876,7 +1886,7 @@ const LANG={
     '再生':['Regeneration','Recover 2 HP per turn at Lv. 1. Healing doubles with each level.'],
     '生命力強化':['Vitality','Increase your max HP.'],
     'コンボ延長':['Combo Extension','Greatly extend your combo timer.'],
-    '基礎強化':['Base Attack Up','Multiply your current Base ATK by 1.2.'],
+    '基礎強化':['Base Attack Up','Increases Base ATK.'],
     'コンボ強化':['Combo Up','Each combo step adds an extra 0.03 to your multiplier.'],
     '憤怒':['Anger','Multiply Base ATK by half your current combo multiplier. Reset your combo count, multiplier and timer.']
   },
@@ -2007,7 +2017,7 @@ const defs=[
 ['再生','Lv1で毎ターン2回復。Lvごとに回復量2倍。','regen','level'],
 ['生命力強化','最大HPを増加させる','maxHp','level'],
 ['コンボ延長','コンボ受付時間大幅増加','comboTime','level'],
-['基礎強化','現在の基礎攻撃力を1.2倍。','baseUp','level'],
+['基礎強化','基礎攻撃力を上昇させます','baseUp','level'],
 ['コンボ強化','コンボ倍率の上昇量+0.03。','comboUp','level'],
 ['憤怒','現在のコンボ倍率の半分を基礎攻撃力に掛ける。コンボ受付時間・コンボ倍率・コンボ数を初期値に戻す。','anger','repeat']
 ];
@@ -2226,40 +2236,39 @@ function minimumSpawn116(){
   // Only the baseline set without Extraction receives the new ×4 multiplier.
   return Math.max(minSpawnValue*2,ouroborosPlainMinimum116*(skills.extraction?4:1),2);
 }
-function spawnCandidates(){
+function spawnCandidates(chaos=!!skills.chaos){
   const minimum=minimumSpawn116();
   // Chaos still uses real board values, but never offers an invalid low value.
   let boardValues=[...new Set(board.filter(Boolean))]
     .map(v=>skills.extraction?v*4:v)
     .filter(v=>v>=minimum);
-  if(skills.chaos&&boardValues.length)return boardValues;
+  if(chaos&&boardValues.length)return boardValues;
 
   return [...Array(9).fill(minimum),minimum*2]
 }
 
-function spawnTileAt(i){
+function spawnTileAt(i,chaos=!!skills.chaos){
   if(i<0||i>=16||board[i]||prideLocked(i))return false;
-  let c=spawnCandidates();
+  let c=spawnCandidates(chaos);
   if(!c.length)return false;
   let v=c[Math.floor(Math.random()*c.length)];
   if(v<minimumSpawn116())return false;
   const mx=Math.max(...board);board[i]=v;crown([v],mx,[i]);
-  chaosStatic(i);
+  if(chaos)chaosStatic(i);
   turnNewTiles.push({i,v});
   return true
 }
 
-function addRandom(){
-  let chaos=!!skills.chaos;
+function addRandom(chaos=!!skills.chaos){
   let n=chaos?2:1;
   for(let z=0;z<n;z++){
-    const due=spawnDue();
+    const due=spawnDue(chaos);
     spawnCount++;
     if(!due)continue;
     let e=activeIndices().filter(i=>!board[i]);
     if(!e.length)continue;
     let i=e[Math.floor(Math.random()*e.length)];
-    spawnTileAt(i)
+    spawnTileAt(i,chaos)
   }
 }
 
@@ -2271,14 +2280,14 @@ function canMerge(){
   return false
 }
 
-function addMummyMergeTile(){
+function addMummyMergeTile(chaos=!!skills.chaos){
   let e=activeIndices().filter(i=>!board[i]);
   if(!e.length)return false;
   let i=e[Math.floor(Math.random()*e.length)];
-  return spawnTileAt(i)
+  return spawnTileAt(i,chaos)
 }
 
-function spawnMummyMinTile(){
+function spawnMummyMinTile(chaos=!!skills.chaos){
   let vals=board.filter(Boolean),e=activeIndices().filter(i=>!board[i]);
   if(!vals.length||!e.length)return false;
   // If the old board minimum is below the newly raised floor, use the
@@ -2286,11 +2295,44 @@ function spawnMummyMinTile(){
   const v=Math.max(minimumSpawn116(),Math.min(...vals)*(skills.extraction?4:1));
   let i=e[Math.floor(Math.random()*e.length)];
   const oldMax=Math.max(...board);board[i]=v;crown([v],oldMax,[i]);
-  chaosStatic(i);
+  if(chaos)chaosStatic(i);
   turnNewTiles.push({i,v,mummy:true});
   return true
 }
 
+let victorySpawn140=null;
+function spawnAfterMove140(merged,chaos=!!skills.chaos,autoMerged=false){
+ if(chaos||!skills.mummy){
+  // Chaos's two attempts always override Mummy. Otherwise one attempt.
+  addRandom(chaos);
+ }else{
+  // A successful enhanced Mummy merge can remove the last available
+  // directional merge. Test the board now, not the board before autoPair().
+  const needsMin=(!merged||autoMerged)&&!canMerge();
+  if(!merged&&!needsMin)return;
+  // A Mummy-ineligible turn does not advance the Extraction cycle.
+  const due=spawnDue(false);
+  if(skills.extraction)spawnCount++;
+  if(due){
+   if(needsMin)spawnMummyMinTile(false);
+   else addMummyMergeTile(false)
+  }
+ }
+}
+function resolveVictorySpawn140(){
+ const pending=victorySpawn140;
+ if(!pending)return false;
+ victorySpawn140=null; // consume exactly once, even on repeated UI events
+ const before=board.slice();
+ // The selected/discarded skills, Ouroboros cutoff, and playable cells
+ // are now final. Only this deferred normal spawn is sampled here.
+ turnNewTiles=[];
+ spawnAfterMove140(pending.merged,false,pending.autoMerged);
+ processEmperor();
+ triggerGreed();
+ queueBoardDiff(before,board);
+ return true
+}
 function removeRandom(){
   let e=board.map((v,i)=>v?i:-1).filter(i=>i>=0);
   if(e.length){
@@ -2628,6 +2670,7 @@ function award89(id){
  if(notices89.length===1)notify89()
 }
 function floorRecordDetail117(n){return T(total(n)+'階に到達','Reached floor '+total(n))}
+let floorRecordNotified142=false;
 function floorRecordNotice117(n){
  // One record notice at a time. On rapidly advancing floors, refresh its
  // latest value instead of building an indefinite backlog of old records.
@@ -2640,6 +2683,8 @@ function floorRecordNotice117(n){
    }
    return
  }
+ if(floorRecordNotified142)return;
+ floorRecordNotified142=true;
  notices89.push({kind:'floorRecord',floor:n});
  if(notices89.length===1)notify89()
 }
@@ -3283,7 +3328,7 @@ function bestMove89(){
  }
  return dir
 }
-const autoMoveInterval133=400;
+const autoMoveInterval133=500;
 function schedule89(delay=autoMoveInterval133){
  clearTimeout(moveJob);
  if(!prefs89.auto||!earned.has(100)||!playing||!canMove||paused)return;
@@ -3294,7 +3339,7 @@ function schedule89(delay=autoMoveInterval133){
      const dir=bestMove89();
      if(dir)await move(dir,true)
    }
-   // Target 400 ms between move starts, including computation/rendering time.
+   // Target 500 ms between move starts, including computation/rendering time.
    // Never queue overlapping moves or catch up a backlog after a long animation.
    if(moveJob===job)schedule89(Math.max(0,autoMoveInterval133-(performance.now()-tick)))
  },delay);
@@ -3847,6 +3892,7 @@ function paintEffect(event){
 
 async function enterBattle(){
  offers=null;
+ resolveVictorySpawn140();
  ensureBoardNotEmpty();
  if(activeBoardHasTiles()&&!canMoves()&&!rescue()){$('upgrade').style.display='none';render();gameOver();return}
  if(rebirthTask)await rebirthTask;
@@ -4147,8 +4193,8 @@ function fmt(n){
   return String(n);
 }
 
-function mobileHeader123(){const root=document.documentElement;return root.classList.contains('mobile119')&&!root.classList.contains('touring')}
-function fmtAtk123(n){return mobileHeader123()&&Number.isFinite(n)&&n>=0&&n<1000000?Math.round(n).toLocaleString('en-US'):fmt(n)}
+function mobileHeader123(){return document.documentElement.classList.contains('mobile119')}
+function fmtAtk123(n){return Number.isFinite(n)?Math.max(0,Math.round(n)).toLocaleString('en-US',{notation:'standard',maximumFractionDigits:0}):n===Infinity?'∞':'—'}
 function fmtDamage(n){return Math.max(0,Math.round(n)).toLocaleString('en-US')}
 
 function queueTileEffect(indices,type){
@@ -4849,17 +4895,16 @@ async function move(dir,auto90=false){
     if(h92)restFx94(h92,false);
     if(h92){playSlothNapSound();recordSin90('sloth');setLog('あなたはなまけている！','You are being lazy!')}
   }
-  if(skills.chaos||!skills.mummy){
-    // Chaos's two random spawns override Mummy's conditional spawn rule.
-    addRandom()
-  }else if(g.length || autoMerged || !canMerge()){
-    // Both Mummy spawn paths share one Extraction cycle per eligible move.
-    const due=spawnDue();
-    if(skills.extraction)spawnCount++;
-    if(due){
-      if(g.length || autoMerged)addMummyMergeTile();
-      else spawnMummyMinTile()
-    }
+  const merged140=!!(g.length||autoMerged);
+  // Enhanced Blessing's later passive damage can also finish the enemy.
+  const willClear140=enemy.hp<=0||(up('blessing')&&enemy.hp<=Math.ceil(enemy.maxHp*.02));
+  if(willClear140&&!skills.chaos){
+    // The ordinary tile associated with a winning move belongs to the
+    // next-floor setup, after the reward's skill ownership is resolved.
+    victorySpawn140={merged:merged140,autoMerged:!!autoMerged};
+  }else{
+    // Keep the active Chaos effect on its own turn, including winning turns.
+    spawnAfterMove140(merged140,!!skills.chaos,!!autoMerged)
   }
 
   processEmperor();
@@ -5077,6 +5122,7 @@ function canMoves(){
 }
 
 function gameOver(){
+  victorySpawn140=null;
   if(playing){award89('lost');if(floor===1)got90(117);if(floor===99)got90(120)}clearTimeout(moveJob);clearTimeout(choiceJob);
   sample();finishRun109('gameover');flushJournal();playing=false;document.body.classList.remove('playing119');
   $('final').textContent=currentLang==='en'?`Floor Reached: ${floor}　Score: ${score}`:`到達フロア: ${floor}　スコア: ${score}`;
@@ -5172,7 +5218,8 @@ function apply(id){
         maxHp=hpWithoutVitality;
         playerHp=Math.min(playerHp,maxHp);
       }else if(target==='baseUp'){
-        baseAttack/=Math.pow(1.2,oldLv);
+        // Inverse of the cumulative affine level upgrade x ↦ 1.4x + 2.
+        baseAttack=Math.max(1,(baseAttack+5)/levelBaseUpFactor-5);
         levelBaseUpFactor=1
       }
 
@@ -5271,8 +5318,8 @@ function apply(id){
   }
 
   if(id==='baseUp'){
-    baseAttack*=1.2;
-    levelBaseUpFactor*=1.2
+    baseAttack=baseAttack*1.4+2;
+    levelBaseUpFactor*=1.4
   }
 
 
@@ -5552,6 +5599,7 @@ pauseMenu.addEventListener('cancel',e=>{e.preventDefault();togglePause()});
 
 function start(){
   if(playing||first89)return;
+  floorRecordNotified142=false;
   playing=true;document.body.classList.add('playing119');easyRun=prefs89.easy;
   refresh89();
   if(recordsEnabled121()){journal.plays++;beginRun109();noteEnemy();sample();changed(true)}
@@ -5692,7 +5740,7 @@ function mobileSkillStatus125(id){
   case 'regen':return T('毎ターン回復 +','Heal per turn +')+val(2**n);
   case 'maxHp':return T('現在の最大HP ','Current max HP ')+val(maxHp);
   case 'comboTime':return T('受付時間の基本加算 +','Base combo time bonus +')+val(n*.3)+'s';
-  case 'baseUp':return T('現在のレベルによる倍率 ','Current level factor ')+multiplier(levelBaseUpFactor);
+  case 'baseUp':return T('現在の基礎攻撃力 ','Current Base ATK ')+fmtAtk123(baseAttack);
   case 'comboUp':return T('コンボごとの倍率加算 +','Multiplier gain per combo +')+val(angerComboMode?.03:.08+n*.03);
   case 'magician':return owned(id)?T('コンボ倍率 ×2 · 受付時間 ×0.4','Combo multiplier ×2 · Timer ×0.4'):T('効果終了','Effect ended');
   case 'ouroboros':return T('現在の最小生成値 ','Current minimum spawn ')+val(minimumSpawn116());
@@ -5767,7 +5815,7 @@ tabButtons125.forEach(b=>{
 });
 function arrange(){
  const phone=isMobile119();
- const mobile=phone&&(!document.documentElement.classList.contains('touring')||!desktop.matches);
+ const mobile=phone;
  document.documentElement.classList.toggle('mobile119',phone);
  if(info119.open&&!mobile&&!rewardSelection127()){info119.close()}
  if(!mobile){
@@ -5866,6 +5914,15 @@ new MutationObserver(records=>{
 #practice{width:min(100%,42dvh,310px);margin:12px auto 0;grid-template-columns:repeat(4,minmax(0,1fr))}
 #practice .tile{font-size:min(5dvh,30px);min-width:0}
 #practice .focusTile{outline:3px solid #fff6a7;outline-offset:-3px}
+.practiceHeader142{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px;font-size:14px;color:#aeb2bb}
+.practiceHeader142>b{font-size:23px;color:white;font-weight:650}
+.practiceHeader142 strong{font-size:20px;color:#ffd07e}
+#lesson .practicePanel142{text-align:left;padding:6px 8px;margin:5px 0;border-radius:11px;font-size:12px}
+#lesson .practicePanel142 .hpbar,#lesson .practicePanel142 .playerHpBar{height:9px;margin-top:4px}
+#lesson .practicePanel142 .comboBar{height:5px;margin-top:3px}
+html.mobile119 #practice{width:min(100%,44dvh,340px);margin:5px auto;touch-action:none}
+html.mobile119 #lesson .modal{padding:11px}
+html.mobile119 #lesson p{font-size:13px;line-height:1.45;margin:8px 0}
 #lesson .choice{display:block;width:100%;margin:8px 0;text-align:left}
 #learn,#exitLesson{background:#343e4a;color:white;border:1px solid #546170;border-radius:10px;padding:10px;cursor:pointer}
 #learn{width:100%;margin-top:10px;font-weight:bold}
@@ -5878,6 +5935,8 @@ html.touring,html.touring body{overflow:hidden}
 #tour55{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0;background:transparent;color:#f7faff;overflow:hidden}
 .touring #log{font-size:0}
 .touring #log::before{content:attr(data-example);font-size:12px}
+html.mobile119.touring .wrap>#log{font-size:0}
+html.mobile119.touring .wrap>#log::before{font-size:11px}
 #tour55::backdrop{background:transparent}
 #tourSpot{position:absolute;border-radius:14px;border:2px solid #fff1ad;box-shadow:0 0 18px 2px #ffbd4299,0 0 0 200vmax #030916cb,inset 0 0 12px #ffcd4538;pointer-events:none}
 #tourThread{position:absolute;height:1.5px;background:#ffed9e;transform-origin:left center;box-shadow:0 0 7px #ffd14a}
@@ -5890,6 +5949,14 @@ html.touring,html.touring body{overflow:hidden}
 #tour55 button:disabled{opacity:.4;cursor:default}
 #tour55 nav,#tourNote footer,#tourNote header{display:flex;gap:8px;align-items:center;justify-content:space-between}
 #tour55 nav{position:absolute;top:8px;left:12px;right:12px}
+html.mobile119 #tourNote{padding:8px 11px;touch-action:pan-y;overscroll-behavior:contain}
+html.mobile119 #tourNote nav{position:static;margin-bottom:4px;gap:6px}
+html.mobile119 #tourNote nav button{font-size:11px;min-height:27px;padding:3px 8px}
+html.mobile119 #tourNote h2{font-size:17px;margin:4px 0 3px}
+html.mobile119 #tourNote p{font-size:13px;line-height:1.4;margin:0 0 6px}
+html.mobile119 #tourNote footer button{font-size:12px;min-height:34px;padding:4px 8px}
+html.mobile119 #tourNote header{font-size:11px}
+html.mobile119 #tour55 #tourSkip{font-size:11px;min-height:26px}
 #tourNote header{color:#ffda8a;font-size:12px;font-weight:700;letter-spacing:.07em}
 #tourNote h2{font-size:20px;color:white;margin:8px 0 5px;line-height:1.3}
 #tourNote p{font-size:15px;color:#e1e9f4;line-height:1.6;margin:0 0 14px}
@@ -5913,7 +5980,7 @@ const modal=$('lesson'),guide=$('guide');
 let step,cells,touch,chosen;
 const tour=$('tour55'),wrap=document.querySelector('.wrap'),note=$('tourNote');
 let page55=0,restartLabel;
-const screens=[
+const desktopScreens55=[
  ['.board','盤面','矢印キー・WASD・スワイプでタイルを動かします。同じ数字を重ねると合体し、敵を攻撃します。','Board','Swipe or use the arrow keys or WASD to move the tiles. Merge matching numbers to attack.'],
  ['.enemy','敵のHP','左が敵の名前、右が残りHPと最大HPです。緑のバーを削り切ると次の階へ進みます。','Enemy HP','The enemy’s name is on the left, with current and max HP on the right. Empty the green bar to reach the next floor.'],
  ['.comboPanel','コンボと残り時間','左はコンボ数、中央はダメージ倍率です。時間が尽きる前に合体を続けましょう。','Combo and timer','Your combo count is on the left and your damage multiplier is in the middle. Keep merging before time runs out!'],
@@ -5926,10 +5993,62 @@ const screens=[
  ['#pauseBtn','一時停止','考える時間が欲しいときは、ここを押すかスペースキーで一時停止できます。ポーズ中は図鑑や実績を確認したり、リスタートしたりできます。','Pause','Need time to think? Tap here or press Space to pause. You can browse your collection, check your records or restart while paused.'],
  ['#restart','リスタート','今の冒険を終了し、タイトルに戻ります。では、練習用の盤面で最初の合体を試しましょう。','Restart','This ends the current run and returns to the title. Now try your first merge on the practice board.']
 ];
+const mobileScreens142=[
+ ['#floor','現在の階層','左上の数字が、いま戦っている階です。敵を倒すと次の階へ進みます。','Floor','The number at the top left is your current floor. Defeat the enemy to advance.'],
+ ['#atk','基礎攻撃力','階層表示の右にある数字です。基礎攻撃力 × 盤面の数字の合計 × コンボ倍率が基本ダメージになります。','Base attack','The value to the right of the floor is your Base ATK. Base ATK × tile total × combo multiplier determines basic damage.'],
+ desktopScreens55[1],desktopScreens55[2],
+ ['#board','盤面','盤面を上下左右にスワイプしてタイルを動かします。同じ数字を合体すると敵を攻撃できます。','Board','Swipe the board up, down, left or right. Merge matching tiles to attack the enemy.'],
+ desktopScreens55[3],
+ ['#mobileSkills119','所持スキル','ここを押すと所持スキルを確認できます。カード・レベル・使い切りのタブを切り替え、スキルを押すと詳細が開きます。カードは最大5枚です。','Skills','Tap to view your skills. Switch between card, level and one-time skills, and tap a skill for details. You can hold up to five cards.'],
+ ['#mobileLog119','戦闘ログ','HPの下には直近の行動が表示されます。戦闘ログを押すと、それ以前の敵の行動やスキル発動も確認できます。','Battle log','The latest action appears below your HP. Tap Battle log to review earlier enemy actions and skill activations.'],
+ ['#pauseBtn','一時停止','右上の一時停止ボタンから、実績や図鑑、設定、リスタートを利用できます。それでは実際にタイルを合体してみましょう。','Pause','Tap the pause button in the top right to access achievements, the collection, settings or restart. Now try merging tiles.']
+];
+let screens=desktopScreens55;
+const tourNav142=tour.querySelector('nav');
+function syncTourScreens142(){
+ const next=isMobile119()?mobileScreens142:desktopScreens55;
+ if(screens!==next){
+  const previous=screens[page55]?.[0];screens=next;
+  page55=Math.max(0,screens.findIndex(item=>item[0]===previous));
+ }
+ if(isMobile119()){if(tourNav142.parentNode!==note)note.prepend(tourNav142)}
+ else if(tourNav142.parentNode!==tour)tour.insertBefore(tourNav142,note);
+}
+function layoutMobileTour142(target){
+ // The battle surface stays at its actual size and position throughout the tour.
+ wrap.style.removeProperty('transform');
+ const r=target.getBoundingClientRect(),w=tour.clientWidth,h=tour.clientHeight,pad=8,gap=11;
+ const x=Math.max(0,r.left),y=Math.max(0,r.top),right=Math.min(w,r.right),bottom=Math.min(h,r.bottom);
+ const widths=[y-gap-pad,h-bottom-gap-pad,x-gap-pad,w-right-gap-pad];
+ // Portrait favors vertical placement; landscape can place beside the board.
+ const side=w>h*1.23&&(Math.max(widths[2],widths[3])>=190)&&Math.max(widths[2],widths[3])>Math.max(widths[0],widths[1]);
+ const index=side?(widths[2]>=widths[3]?2:3):(widths[0]>=widths[1]?0:1);
+ const area=Math.max(48,widths[index]);
+ const nw=side?Math.min(360,area):Math.min(380,w-2*pad);
+ note.style.width=nw+'px';
+ note.style.maxHeight=(side?h-2*pad:area)+'px';
+ const nh=note.offsetHeight;
+ const clamp=(v,l,u)=>Math.max(l,Math.min(v,Math.max(l,u)));
+ let nx,ny,ax,ay,bx,by;
+ if(index===0||index===1){
+  nx=clamp((x+right-nw)/2,pad,w-pad-nw);
+  ny=index===0?Math.max(pad,y-gap-nh):Math.min(h-pad-nh,bottom+gap);
+  ax=(x+right)/2;ay=index===0?y-2:bottom+2;
+  bx=clamp(ax,nx+10,nx+nw-10);by=index===0?ny+nh:ny;
+ }else{
+  nx=index===2?x-gap-nw:right+gap;ny=clamp((y+bottom-nh)/2,pad,h-pad-nh);
+  ax=index===2?x-2:right+2;ay=(y+bottom)/2;
+  bx=index===2?nx+nw:nx;by=clamp(ay,ny+10,ny+nh-10);
+ }
+ Object.assign(note.style,{left:nx+'px',top:ny+'px'});
+ Object.assign($('tourSpot').style,{left:(x-2)+'px',top:(y-2)+'px',width:(right-x+4)+'px',height:(bottom-y+4)+'px'});
+ Object.assign($('tourThread').style,{left:ax+'px',top:ay+'px',width:Math.hypot(bx-ax,by-ay)+'px',transform:'rotate('+Math.atan2(by-ay,bx-ax)+'rad)'});
+}
 function layout55(){
  if(!tour.open)return;
  const sel=screens[page55][0],el=sel==='#log'&&desktop.matches?historyPanel:document.querySelector(sel);
  const target=['#floor','#atk','#score'].includes(sel)?el.parentElement:el;
+ if(isMobile119()){layoutMobileTour142(target);return}
  const w=tour.clientWidth,h=tour.clientHeight,top=62,pad=14,gap=42,area=h-top-pad;
  const clamp=(x,l,r)=>Math.max(l,Math.min(x,r));
  wrap.style.transform='none';
@@ -5961,6 +6080,7 @@ function layout55(){
  Object.assign($('tourThread').style,{width:Math.hypot(bx-ax,by-ay)+'px',transform:'rotate('+Math.atan2(by-ay,bx-ax)+'rad)'});
 }
 function show55(){
+ syncTourScreens142();
  const en=currentLang==='en',item=screens[page55],last=page55===screens.length-1;
  $('tourLang').textContent=en?'日本語':'English';
  $('tourClose').textContent=en?'Title':'タイトルへ';
@@ -5980,7 +6100,7 @@ function show55(){
  note.scrollTop=0;layout55();
 }
 function tourStart(){
- restartLabel=$('restart').textContent;$('start').style.display='none';page55=0;document.documentElement.classList.add('touring');arrange();
+ restartLabel=$('restart').textContent;$('start').style.display='none';screens=isMobile119()?mobileScreens142:desktopScreens55;page55=0;document.documentElement.classList.add('touring');arrange();
  refresh89();tour.showModal();show55();$('tourNext').focus({preventScroll:true});
 }
 function tourEnd(practice){
@@ -6003,8 +6123,9 @@ tour.addEventListener('keydown',e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();e.stopPropagation();if(!e.repeat)advance55(e.key==='ArrowRight'?1:-1);
 });
-window.addEventListener('resize',()=>{if(tour.open)requestAnimationFrame(layout55)});
-desktop.addEventListener('change',()=>{if(tour.open)requestAnimationFrame(layout55)});
+const refreshTour142=()=>{if(tour.open)requestAnimationFrame(()=>{const old=screens;syncTourScreens142();if(old!==screens)show55();else layout55()})};
+window.addEventListener('resize',refreshTour142);
+desktop.addEventListener('change',refreshTour142);phoneLandscape119.addEventListener('change',refreshTour142);
 
 function localize(){
  const en=currentLang==='en';
@@ -6036,6 +6157,21 @@ function draw(){
  $('lessonStep').textContent=['01 / 03　合体と攻撃','02 / 03　コンボ','03 / 03　スキル選択','練習クリア'][step];
  if(step<2){
 if(en){ guide.innerHTML='<p>'+(step===0?'Move left to merge the two 2s in the top row. Merging matching tiles attacks the enemy.':'You dealt 40 damage and lost 2 HP to the counterattack. Move up to merge the two 4s.')+'</p><div class="readout"><b>Enemy HP '+(step?54:94)+'</b><span>You '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑ Move up (W)':'← Move left (A)')+'</button><p id="tip">'+(step?'In a run, each timeout costs one combo. The timer is frozen during practice.':'You can also use arrow keys, WASD or swipe on the board.')+'</p>';}else{ guide.innerHTML='<p>'+(step===0?'左に動かして、上の段の 2 と 2 を合体させよう。同じ数字が重なると敵を攻撃できます。':'40ダメージ！ 敵の反撃でHPが2減りました。次は上に動かして、縦に並んだ 4 を合体させよう。')+'</p><div class="readout"><b>練習敵 HP '+(step?54:94)+'</b><span>自分 HP '+(step?initialHp-2:initialHp)+'/'+initialHp+'</span><b>COMBO '+step+'</b></div><div id="practice" class="board"></div><button class="primary" id="tryMove">'+(step?'↑　上に動かす（W）':'←　左に動かす（A）')+'</button><p id="tip">'+(step?'本番では時間切れでコンボが1ずつ減ります。練習中は時間が止まっています。':'矢印キー・WASD・盤面のスワイプでも操作できます。')+'</p>';}
+ if(isMobile119()){
+  $('tryMove').textContent=step?T('↑　上に動かす','↑ Move up'):T('←　左に動かす','← Move left');
+  if(!step)$('tip').textContent=T('盤面を指1本でスワイプしても操作できます。','You can also swipe the board with one finger.');
+  const head=document.createElement('div');head.className='practiceHeader142';
+  head.innerHTML='<b>1 F</b><span>'+T('基礎攻撃力','BASE ATK')+' <strong>5</strong></span>';
+  const enemyHp=step?54:94,ownHp=step?initialHp-2:initialHp;
+  const enemyPanel=document.createElement('div');enemyPanel.className='panel practicePanel142';
+  enemyPanel.innerHTML='<div class="enemyTop"><span>'+T('練習敵','Practice enemy')+'</span><span>'+enemyHp+' / 94</span></div><div class="hpbar"><div class="hp" style="width:'+enemyHp/94*100+'%;background:#68c782"></div></div>';
+  const comboPanel=document.createElement('div');comboPanel.className='panel practicePanel142';
+  comboPanel.innerHTML='<div class="comboHeader"><b>COMBO '+step+'</b><span class="mult">×1.00</span><span>'+(step?'2.0s':'-')+'</span></div><div class="comboBar"><div class="comboFill" style="width:'+(step?100:0)+'%"></div></div>';
+  const hpPanel=document.createElement('div');hpPanel.className='panel practicePanel142';
+  hpPanel.innerHTML='<div class="playerTop"><span>PLAYER HP</span><span>'+ownHp+' / '+initialHp+'</span></div><div class="playerHpBar"><div class="hp" style="width:'+ownHp/initialHp*100+'%;background:#68c782;border-radius:99px"></div></div>';
+  guide.querySelector('.readout').replaceWith(head,enemyPanel,comboPanel);
+  $('practice').after(hpPanel);
+ }
  $('practice').innerHTML=cells.map((v,i)=>'<div class="tile t'+v+([0,step?4:1].includes(i)?' focusTile':'')+'">'+(v||'')+'</div>').join('');
  $('tryMove').onclick=()=>attempt(step?'up':'left');
  $('tryMove').focus({preventScroll:true});
@@ -6054,7 +6190,7 @@ function finish(name){
  chosen=name;
  const en=currentLang==='en';
  step=3;$('lessonStep').textContent=en?'Tutorial complete':'練習クリア';
-if(en){ guide.innerHTML='<p>Acquired: '+skillName(name)+'!</p><p>Damage = base ATK × sum of all tiles × combo multiplier. Keep high tiles on the board to hit harder.</p><p>Check HP and skills on the right on desktop or below the board on mobile. You can hold up to five cards.</p><button class="primary" id="realRun">Start run</button><button class="choice" id="retryLesson">Practice again</button>';}else{ guide.innerHTML='<p>「'+skillName(name)+'」を獲得！</p><p>本番の基本ダメージは、基礎攻撃力 × 盤面の数字の合計 × コンボ倍率です。大きな数字を残すほど、次の攻撃も強くなります。</p><p>自分のHPと獲得スキルはPCでは右側、スマホでは盤面の下で確認できます。カードは最大5枚です。</p><button class="primary" id="realRun">本番を始める</button><button class="choice" id="retryLesson">もう一度練習する</button>';}
+if(en){ guide.innerHTML='<p>Acquired: '+skillName(name)+'!</p><p>Damage = base ATK × sum of all tiles × combo multiplier. Keep high tiles on the board to hit harder.</p><p>On desktop, check HP and skills on the right. On mobile, your HP is below the board; tap Skills to open your collection. You can hold up to five cards.</p><button class="primary" id="realRun">Start run</button><button class="choice" id="retryLesson">Practice again</button>';}else{ guide.innerHTML='<p>「'+skillName(name)+'」を獲得！</p><p>本番の基本ダメージは、基礎攻撃力 × 盤面の数字の合計 × コンボ倍率です。大きな数字を残すほど、次の攻撃も強くなります。</p><p>PCでは自分のHPと獲得スキルは右側に表示されます。スマホではHPは盤面の下にあり、所持スキルはボタンを押して確認できます。カードは最大5枚です。</p><button class="primary" id="realRun">本番を始める</button><button class="choice" id="retryLesson">もう一度練習する</button>';}
  $('realRun').onclick=()=>{modal.style.display='none';introDone89();start()};$('retryLesson').onclick=openLesson;
 
  guide.parentElement.scrollTop=0;
